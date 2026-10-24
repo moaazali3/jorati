@@ -1,0 +1,64 @@
+name: medication_reminder
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: any
+  flutter_bloc: any
+  equatable: any
+  freezed_annotation: any
+  json_annotation: any
+  get_it: any
+  injectable: any
+  go_router: any
+  flutter_local_notifications: any
+  timezone: any
+  flutter_timezone: any
+  workmanager: any
+  permission_handler: 11.3.1
+  dio: any
+  connectivity_plus: any
+  fpdart: any
+  shared_preferences: any
+  flutter_secure_storage: any
+  intl: any
+  drift: 2.14.0
+  drift_dev: 2.14.0
+  sqlcipher_flutter_libs: ^0.7.0+eol
+  sqlite3_flutter_libs: 0.5.42
+  sqlite3: ^2.9.4
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  device_info_plus: any
+  pdf: any
+  printing: any
+  share_plus: any
+  fl_chart: any
+  animations: 2.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: any
+  freezed: any
+  json_serializable: any
+  injectable_generator: any
+  very_good_analysis: any
+  bloc_test: any
+  mocktail: any
+
+dependency_overrides:
+  archive: ^4.1.0
+
+flutter:
+  generate: true
+  uses-material-design: true

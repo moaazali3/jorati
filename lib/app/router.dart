@@ -1,0 +1,104 @@
+import 'package:go_router/go_router.dart';
+import 'package:medication_reminder/app/shell_scaffold.dart';
+import 'package:medication_reminder/features/adherence/presentation/pages/adherence_screen.dart';
+import 'package:medication_reminder/features/alarm/presentation/pages/alarm_screen.dart';
+import 'package:medication_reminder/features/caregivers/presentation/pages/caregivers_screen.dart';
+import 'package:medication_reminder/features/inventory/presentation/pages/inventory_screen.dart';
+import 'package:medication_reminder/features/medication/presentation/pages/add_edit_medication_screen.dart';
+import 'package:medication_reminder/features/medication/presentation/pages/medication_list_screen.dart';
+import 'package:medication_reminder/features/onboarding/presentation/pages/onboarding_screen.dart';
+import 'package:medication_reminder/features/schedule/presentation/pages/today_timeline_screen.dart';
+import 'package:medication_reminder/features/settings/presentation/pages/settings_screen.dart';
+
+GoRouter? _router;
+
+GoRouter get router => _router ??= _createRouter('/onboarding');
+
+void prepareRouter(String initialLocation) {
+  _router ??= _createRouter(initialLocation);
+}
+
+void openAlarmRoute(String eventId) {
+  router.go('/alarm?eventId=${Uri.encodeQueryComponent(eventId)}');
+}
+
+GoRouter _createRouter(String initialLocation) => GoRouter(
+  initialLocation: initialLocation,
+  routes: [
+    GoRoute(
+      path: '/onboarding',
+      builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: '/alarm',
+      builder: (context, state) => AlarmScreen(
+        eventId: state.uri.queryParameters['eventId'] ?? '',
+      ),
+    ),
+    GoRoute(
+      path: '/medications/add',
+      builder: (context, state) => const AddEditMedicationScreen(),
+    ),
+    GoRoute(
+      path: '/medications/edit/:medicationId',
+      builder: (context, state) => AddEditMedicationScreen(
+        medicationId: state.pathParameters['medicationId'],
+      ),
+    ),
+    GoRoute(
+      path: '/adherence',
+      builder: (context, state) => const AdherenceScreen(),
+    ),
+    GoRoute(
+      path: '/sync',
+      builder: (context, state) => const CaregiversScreen(),
+    ),
+    ShellRoute(
+      builder: (context, state, child) {
+        var index = 0;
+        final location = state.uri.toString();
+        if (location.startsWith('/medications')) {
+          index = 1;
+        } else if (location.startsWith('/inventory')) {
+          index = 2;
+        } else if (location.startsWith('/settings')) {
+          index = 3;
+        }
+        return ShellScaffold(
+          currentIndex: index,
+          onTapTab: (newIndex) {
+            switch (newIndex) {
+              case 0:
+                context.go('/home');
+              case 1:
+                context.go('/medications');
+              case 2:
+                context.go('/inventory');
+              case 3:
+                context.go('/settings');
+            }
+          },
+          child: child,
+        );
+      },
+      routes: [
+        GoRoute(
+          path: '/home',
+          builder: (context, state) => const TodayTimelineScreen(),
+        ),
+        GoRoute(
+          path: '/medications',
+          builder: (context, state) => const MedicationListScreen(),
+        ),
+        GoRoute(
+          path: '/inventory',
+          builder: (context, state) => const InventoryScreen(),
+        ),
+        GoRoute(
+          path: '/settings',
+          builder: (context, state) => const SettingsScreen(),
+        ),
+      ],
+    ),
+  ],
+);
