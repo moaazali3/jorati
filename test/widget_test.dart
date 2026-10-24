@@ -22,6 +22,17 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    // Skip/Continue on name prompt screen
+    final continueButton = find.text('Continue');
+    final skipButton = find.text('Skip');
+    if (skipButton.evaluate().isNotEmpty) {
+      await tester.tap(skipButton);
+      await tester.pumpAndSettle();
+    } else if (continueButton.evaluate().isNotEmpty) {
+      await tester.tap(continueButton);
+      await tester.pumpAndSettle();
+    }
+
     expect(
       find.text('Your reminder can ring like an alarm'),
       findsOneWidget,

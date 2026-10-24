@@ -221,75 +221,128 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
 
   Widget _buildMedicationFormPicker(AppLocalizations l10n) {
     final colors = Theme.of(context).colorScheme;
-    const forms = _MedicationForm.values;
+    const primaryForms = [
+      _MedicationForm.tablet,
+      _MedicationForm.capsule,
+      _MedicationForm.syrup,
+      _MedicationForm.injection,
+      _MedicationForm.inhaler,
+      _MedicationForm.drops,
+    ];
+    const remainingForms = [
+      _MedicationForm.cream,
+      _MedicationForm.other,
+    ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.medicationFormPrompt,
-          style: Theme.of(context).textTheme.titleSmall,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
         ),
         const SizedBox(height: 10),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          itemCount: forms.length,
+          itemCount: primaryForms.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 1.12,
+            crossAxisCount: 3,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 1.05,
           ),
           itemBuilder: (context, index) {
-            final form = forms[index];
+            final form = primaryForms[index];
             final selected = _selectedForm == form;
             return Semantics(
               button: true,
               selected: selected,
               label: _formLabel(l10n, form),
               child: Material(
-                color: selected ? colors.secondaryContainer : colors.surface,
+                color: selected
+                    ? const Color(0xFF005F49).withValues(alpha: 0.12)
+                    : colors.surface,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(16),
                   side: BorderSide(
-                    color: selected ? colors.primary : colors.outlineVariant,
-                    width: selected ? 2 : 1,
+                    color: selected
+                        ? const Color(0xFF005F49)
+                        : colors.outlineVariant.withValues(alpha: 0.8),
+                    width: selected ? 2.5 : 1,
                   ),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () => _selectMedicationForm(form),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 7,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        _formIcon(
-                          form,
-                          selected ? colors.primary : colors.onSurfaceVariant,
+                  child: Stack(
+                    children: [
+                      if (selected)
+                        const PositionedDirectional(
+                          top: 8,
+                          end: 8,
+                          child: Icon(
+                            Icons.check_circle_rounded,
+                            size: 18,
+                            color: Color(0xFF005F49),
+                          ),
                         ),
-                        const SizedBox(height: 5),
-                        Text(
-                          _formLabel(l10n, form),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.labelSmall
-                              ?.copyWith(
-                                fontWeight: selected
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 10,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Center(
+                              child: _formIcon(
+                                form,
+                                selected
+                                    ? const Color(0xFF005F49)
+                                    : colors.onSurfaceVariant,
                               ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              _formLabel(l10n, form),
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: selected
+                                    ? FontWeight.w800
+                                    : FontWeight.w600,
+                                color: selected
+                                    ? const Color(0xFF005F49)
+                                    : colors.onSurface,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             );
           },
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: remainingForms.map((form) {
+            final selected = _selectedForm == form;
+            return ChoiceChip(
+              label: Text(_formLabel(l10n, form)),
+              selected: selected,
+              onSelected: (_) => _selectMedicationForm(form),
+            );
+          }).toList(),
         ),
       ],
     );
@@ -298,27 +351,27 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
   Widget _formIcon(_MedicationForm form, Color color) {
     if (form == _MedicationForm.tablet) {
       return Container(
-        width: 24,
-        height: 24,
+        width: 30,
+        height: 30,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: color, width: 2),
+          border: Border.all(color: color, width: 2.5),
         ),
-        child: Center(child: Container(width: 16, height: 2, color: color)),
+        child: Center(child: Container(width: 20, height: 2.5, color: color)),
       );
     }
     if (form == _MedicationForm.capsule) {
       return Container(
-        width: 27,
-        height: 16,
+        width: 34,
+        height: 18,
         decoration: BoxDecoration(
-          border: Border.all(color: color, width: 2),
-          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color, width: 2.5),
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
           children: [
             Expanded(child: Container()),
-            Container(width: 1.5, color: color),
+            Container(width: 2, color: color),
             Expanded(child: Container()),
           ],
         ),
@@ -333,7 +386,202 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
       _MedicationForm.other => Icons.more_horiz_rounded,
       _ => Icons.medication_outlined,
     };
-    return Icon(icon, size: 25, color: color);
+    return Icon(icon, size: 28, color: color);
+  }
+
+  Widget _buildNameQuickSuggestions(AppLocalizations l10n) {
+    final suggestions = [
+      ('بنادول', _MedicationForm.tablet, '500 mg'),
+      ('ميتفورمين', _MedicationForm.tablet, '500 mg'),
+      ('كونكور', _MedicationForm.tablet, '5 mg'),
+      ('أسبرين', _MedicationForm.tablet, '81 mg'),
+      ('أوميبريزول', _MedicationForm.capsule, '20 mg'),
+      ('فيتامين د', _MedicationForm.drops, '1000 IU'),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.quickSuggestions,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: suggestions.map((s) {
+            final isSelected = _nameController.text.trim() == s.$1;
+            return ActionChip(
+              label: Text(s.$1),
+              avatar: Icon(
+                isSelected
+                    ? Icons.check_circle_rounded
+                    : Icons.add_circle_outline_rounded,
+                size: 16,
+                color: isSelected ? const Color(0xFF005F49) : null,
+              ),
+              backgroundColor: isSelected
+                  ? const Color(0xFF005F49).withValues(alpha: 0.12)
+                  : null,
+              side: BorderSide(
+                color: isSelected
+                    ? const Color(0xFF005F49)
+                    : Theme.of(context).colorScheme.outlineVariant,
+              ),
+              onPressed: () {
+                setState(() {
+                  _nameController.text = s.$1;
+                  _selectMedicationForm(s.$2);
+                  _strengthController.text = s.$3;
+                });
+              },
+            );
+          }).toList(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDoseAmountStepper(AppLocalizations l10n) {
+    final currentVal = double.tryParse(_doseAmountController.text) ?? 1.0;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: Theme.of(context)
+              .colorScheme
+              .outlineVariant
+              .withValues(alpha: 0.6),
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.doseAmount,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+                Text(
+                  _unitLabel(l10n, _selectedDoseUnit),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton.filledTonal(
+            onPressed: currentVal > 0.5
+                ? () {
+                    final next = (currentVal <= 1.0)
+                        ? (currentVal - 0.5)
+                        : (currentVal - 1.0);
+                    final formatted = next == next.roundToDouble()
+                        ? next.toStringAsFixed(0)
+                        : next.toStringAsFixed(1);
+                    setState(() => _doseAmountController.text = formatted);
+                  }
+                : null,
+            icon: const Icon(Icons.remove_rounded, size: 24),
+            style: IconButton.styleFrom(
+              minimumSize: const Size(48, 48),
+            ),
+            tooltip: l10n.decrementDose,
+          ),
+          const SizedBox(width: 14),
+          SizedBox(
+            width: 52,
+            child: Text(
+              _doseAmountController.text.isEmpty
+                  ? '1'
+                  : _doseAmountController.text,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFF005F49),
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          IconButton.filled(
+            onPressed: () {
+              final next = (currentVal < 1.0)
+                  ? (currentVal + 0.5)
+                  : (currentVal + 1.0);
+              final formatted = next == next.roundToDouble()
+                  ? next.toStringAsFixed(0)
+                  : next.toStringAsFixed(1);
+              setState(() => _doseAmountController.text = formatted);
+            },
+            icon: const Icon(Icons.add_rounded, size: 24),
+            style: IconButton.styleFrom(
+              backgroundColor: const Color(0xFF005F49),
+              foregroundColor: Colors.white,
+              minimumSize: const Size(48, 48),
+            ),
+            tooltip: l10n.incrementDose,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMealTimingSelector(AppLocalizations l10n) {
+    final options = [
+      l10n.instructionMealAfter,
+      l10n.instructionMealBefore,
+      l10n.instructionMealWith,
+      l10n.waterGuidance,
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.mealTimingPrompt,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: options.map((opt) {
+            final isSelected = _instructionsController.text == opt;
+            return ChoiceChip(
+              label: Text(opt),
+              selected: isSelected,
+              selectedColor: const Color(0xFF005F49).withValues(alpha: 0.15),
+              labelStyle: TextStyle(
+                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
+                color: isSelected ? const Color(0xFF005F49) : null,
+              ),
+              onSelected: (selected) {
+                setState(() {
+                  _instructionsController.text = selected ? opt : '';
+                });
+              },
+            );
+          }).toList(),
+        ),
+      ],
+    );
   }
 
   Widget _buildDoseUnitPicker(AppLocalizations l10n) {
@@ -809,14 +1057,16 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                         decoration: InputDecoration(
                           labelText: '${l10n.medicationName} *',
                           hintText: 'Paracetamol',
+                          prefixIcon: const Icon(Icons.medication_rounded),
                         ),
                         validator: (v) => v == null || v.trim().isEmpty
                             ? l10n.medicationNameRequired
                             : null,
                         onChanged: (_) => setState(() {}),
                       ),
-                      const SizedBox(height: 12),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 10),
+                      _buildNameQuickSuggestions(l10n),
+                      const SizedBox(height: 20),
                       _buildMedicationFormPicker(l10n),
                       if (_selectedForm == _MedicationForm.other) ...[
                         const SizedBox(height: 12),
@@ -828,34 +1078,17 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                           ),
                         ),
                       ],
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
                       TextFormField(
                         controller: _strengthController,
-                        decoration: InputDecoration(
-                          labelText: l10n.strength,
+                        decoration: const InputDecoration(
+                          labelText: 'تركيز الدواء (Strength)',
                           hintText: '500 mg',
+                          prefixIcon: Icon(Icons.fitness_center_rounded),
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: _doseAmountController,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: InputDecoration(
-                          labelText: l10n.doseAmount,
-                          hintText: '1',
-                        ),
-                        validator: (v) {
-                          if (v != null && v.isNotEmpty) {
-                            final amount = double.tryParse(v);
-                            if (amount == null || amount <= 0) {
-                              return l10n.invalidDoseAmount;
-                            }
-                          }
-                          return null;
-                        },
-                      ),
+                      const SizedBox(height: 16),
+                      _buildDoseAmountStepper(l10n),
                       const SizedBox(height: 16),
                       _buildDoseUnitPicker(l10n),
                       if (_selectedDoseUnit == _DoseUnit.other) ...[
@@ -868,7 +1101,6 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                           ),
                         ),
                       ],
-
                       const SizedBox(height: 24),
                     ],
                     if (_activeStep == 1) ...[
@@ -921,7 +1153,8 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                       const SizedBox(height: 16),
 
                       _buildScheduleSpecificFields(),
-
+                      const SizedBox(height: 16),
+                      _buildMealTimingSelector(l10n),
                       const SizedBox(height: 16),
 
                       if (_scheduleType != ScheduleType.selectedDates &&
@@ -1022,7 +1255,7 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                   alpha: 0.12,
                 ),
                 blurRadius: 8,
-                offset: Offset(0, -2),
+                offset: const Offset(0, -2),
               ),
             ],
           ),
@@ -1033,10 +1266,13 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                 ? _continueToSchedule
                 : _onSave,
             style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 16),
+              minimumSize: const Size.fromHeight(56),
+              backgroundColor: const Color(0xFF005F49),
+              foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(16),
               ),
+              elevation: 2,
             ),
             child: _isSaving
                 ? SizedBox(
@@ -1053,6 +1289,10 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                         : isEditing
                         ? l10n.updateMedication
                         : l10n.saveMedication,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
           ),
         ),

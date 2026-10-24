@@ -43,6 +43,46 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.person_outline_rounded),
+                  title: Text(l10n.userName),
+                  subtitle: Text(
+                    state.userName.isNotEmpty ? state.userName : l10n.notSet,
+                  ),
+                  trailing: const Icon(Icons.edit_outlined),
+                  onTap: () async {
+                    final controller = TextEditingController(text: state.userName);
+                    final newName = await showDialog<String>(
+                      context: context,
+                      builder: (dialogCtx) => AlertDialog(
+                        title: Text(l10n.userName),
+                        content: TextField(
+                          controller: controller,
+                          autofocus: true,
+                          decoration: InputDecoration(
+                            hintText: l10n.enterYourNameHint,
+                          ),
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(dialogCtx),
+                            child: Text(l10n.cancel),
+                          ),
+                          FilledButton(
+                            onPressed: () => Navigator.pop(
+                              dialogCtx,
+                              controller.text.trim(),
+                            ),
+                            child: Text(l10n.saveName),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (newName != null) {
+                      unawaited(cubit.setUserName(newName));
+                    }
+                  },
+                ),
+                ListTile(
                   leading: const Icon(Icons.language),
                   title: Text(l10n.language),
                   subtitle: Text(isArabic ? 'العربية' : 'English'),

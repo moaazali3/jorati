@@ -18,13 +18,20 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
+  final TextEditingController _nameController = TextEditingController();
   int _currentPage = 0;
   bool _showLanguagePicker = true;
+  bool _showNamePrompt = false;
   bool _isStarting = false;
 
   Future<void> _chooseLanguage(String languageCode) async {
     await getIt<SettingsCubit>().setLanguage(languageCode);
-    if (mounted) setState(() => _showLanguagePicker = false);
+    if (mounted) {
+      setState(() {
+        _showLanguagePicker = false;
+        _showNamePrompt = true;
+      });
+    }
   }
 
   Future<void> _finishOnboarding() async {
@@ -70,6 +77,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void dispose() {
     _pageController.dispose();
+    _nameController.dispose();
     super.dispose();
   }
 
@@ -124,6 +132,90 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       minimumSize: const Size.fromHeight(64),
                       textStyle: const TextStyle(fontSize: 21),
                     ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (_showNamePrompt) {
+      return Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    width: 76,
+                    height: 76,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: colors.primary.withValues(alpha: 0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.person_rounded,
+                      size: 42,
+                      color: colors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    l10n.enterYourName,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.enterYourNameSubtitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                  ),
+                  const SizedBox(height: 28),
+                  TextField(
+                    controller: _nameController,
+                    textInputAction: TextInputAction.done,
+                    decoration: InputDecoration(
+                      hintText: l10n.enterYourNameHint,
+                      prefixIcon: const Icon(Icons.badge_outlined),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    style: const TextStyle(fontSize: 18),
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    onPressed: () async {
+                      final enteredName = _nameController.text.trim();
+                      if (enteredName.isNotEmpty) {
+                        await getIt<SettingsCubit>().setUserName(enteredName);
+                      }
+                      if (mounted) setState(() => _showNamePrompt = false);
+                    },
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                      textStyle: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    child: Text(l10n.continueLabel),
+                  ),
+                  const SizedBox(height: 10),
+                  TextButton(
+                    onPressed: () => setState(() => _showNamePrompt = false),
+                    child: Text(l10n.skip),
                   ),
                 ],
               ),

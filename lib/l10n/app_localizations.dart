@@ -1603,6 +1603,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dose recorded successfully'**
   String get doseRecordedSuccess;
+
+  /// No description provided for @seniorGreetingDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, Uncle Abu Ahmed 🌸'**
+  String get seniorGreetingDefault;
+
+  /// No description provided for @seniorGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, Uncle Abu Ahmed 🌸'**
+  String get seniorGreetingAfternoon;
+
+  /// No description provided for @worksOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline'**
+  String get worksOffline;
+
+  /// No description provided for @heroNextDoseHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Next dose in {minutes} min • {time}'**
+  String heroNextDoseHeader(int minutes, String time);
+
+  /// No description provided for @heroNextDoseDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose due now • {time}'**
+  String heroNextDoseDue(String time);
+
+  /// No description provided for @takeDoseNow.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Took dose now'**
+  String get takeDoseNow;
+
+  /// No description provided for @snoozeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze 15 min'**
+  String get snoozeMinutes;
+
+  /// No description provided for @skipDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipDose;
+
+  /// No description provided for @todayProgressCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken {taken} of {total} doses today'**
+  String todayProgressCount(int taken, int total);
+
+  /// No description provided for @todayProgressPraiseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job! All today\'s doses completed 🌟'**
+  String get todayProgressPraiseAll;
+
+  /// No description provided for @todayProgressPraisePart.
+  ///
+  /// In en, this message translates to:
+  /// **'Great start, {remaining} doses remaining for today!'**
+  String todayProgressPraisePart(String remaining);
+
+  /// No description provided for @caregiverSyncBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with your caregiver Ahmed • Verified'**
+  String get caregiverSyncBar;
+
+  /// No description provided for @caregiverSyncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Data saved on your device and syncs automatically'**
+  String get caregiverSyncOffline;
+
+  /// No description provided for @instructionMealAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Right after meal 🍽️'**
+  String get instructionMealAfter;
+
+  /// No description provided for @instructionMealBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'30 min before meal 🍽️'**
+  String get instructionMealBefore;
+
+  /// No description provided for @instructionMealWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With food 🍽️'**
+  String get instructionMealWith;
+
+  /// No description provided for @instructionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'With a glass of water 💧'**
+  String get instructionNone;
+
+  /// No description provided for @doseCategoryDiabetes.
+  ///
+  /// In en, this message translates to:
+  /// **'Diabetes Management'**
+  String get doseCategoryDiabetes;
+
+  /// No description provided for @doseCategoryHypertension.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Pressure'**
+  String get doseCategoryHypertension;
+
+  /// No description provided for @doseCategoryHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Health'**
+  String get doseCategoryHeart;
+
+  /// No description provided for @doseCategoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential Care'**
+  String get doseCategoryGeneral;
+
+  /// No description provided for @userName.
+  ///
+  /// In en, this message translates to:
+  /// **'User Name'**
+  String get userName;
+
+  /// No description provided for @enterYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your name?'**
+  String get enterYourName;
+
+  /// No description provided for @enterYourNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name...'**
+  String get enterYourNameHint;
+
+  /// No description provided for @enterYourNameSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'So we can personalize your reminders and greeting'**
+  String get enterYourNameSubtitle;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @saveName.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Name'**
+  String get saveName;
+
+  /// No description provided for @greetingWithName.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name} 🌸'**
+  String greetingWithName(String name);
+
+  /// No description provided for @greetingWithNameAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name} 🌸'**
+  String greetingWithNameAfternoon(String name);
+
+  /// No description provided for @noCaregiversLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a caregiver to keep your family updated'**
+  String get noCaregiversLinked;
+
+  /// No description provided for @addCaregiverAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Caregiver'**
+  String get addCaregiverAction;
+
+  /// No description provided for @waterGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'With a glass of water 💧'**
+  String get waterGuidance;
+
+  /// No description provided for @localDataSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Data is securely stored on this device 🔒'**
+  String get localDataSecure;
+
+  /// No description provided for @quickSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Common medications:'**
+  String get quickSuggestions;
+
+  /// No description provided for @mealTimingPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal timing'**
+  String get mealTimingPrompt;
+
+  /// No description provided for @decrementDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease dose'**
+  String get decrementDose;
+
+  /// No description provided for @incrementDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase dose'**
+  String get incrementDose;
+
+  /// No description provided for @alarmSoundActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm sound active 🔔'**
+  String get alarmSoundActive;
+
+  /// No description provided for @alarmVibrateActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration active 📳'**
+  String get alarmVibrateActive;
+
+  /// No description provided for @alarmDueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'• Time to take your medication'**
+  String get alarmDueNow;
+
+  /// No description provided for @alarmCaregiverReassurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver will be notified if no response in 30 min'**
+  String get alarmCaregiverReassurance;
+
+  /// No description provided for @alarmCaregiverEscalationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra protection for you and family'**
+  String get alarmCaregiverEscalationTitle;
+
+  /// No description provided for @alarmRecordAndStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Record dose & stop alarm'**
+  String get alarmRecordAndStop;
+
+  /// No description provided for @alarmSnoozeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Will take it in a few moments'**
+  String get alarmSnoozeSub;
+
+  /// No description provided for @alarmPillShapeBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid tablet'**
+  String get alarmPillShapeBadge;
+
+  /// No description provided for @alarmDelightTakenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Good health & wellness! 🌸'**
+  String get alarmDelightTakenTitle;
+
+  /// No description provided for @alarmDelightTakenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose recorded successfully and alarm silenced.'**
+  String get alarmDelightTakenBody;
+
+  /// No description provided for @alarmDelightDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get alarmDelightDone;
+
+  /// No description provided for @homeLocationGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Location & appearance at home:'**
+  String get homeLocationGuidance;
 }
 
 class _AppLocalizationsDelegate

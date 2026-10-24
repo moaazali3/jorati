@@ -134,6 +134,16 @@ void main() {
 
       expect(find.text('Add Medication'), findsOneWidget);
       expect(find.text('Medication Name *'), findsOneWidget);
+      expect(find.text('Continue'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextFormField).first, 'Aspirin');
+      await tester.pumpAndSettle();
+
+      final continueBtn = find.text('Continue');
+      await tester.ensureVisible(continueBtn);
+      await tester.tap(continueBtn);
+      await tester.pumpAndSettle();
+
       expect(find.text('Schedule Type'), findsOneWidget);
       expect(find.text('Live Preview: Next 5 Doses'), findsOneWidget);
       expect(find.text('Save Medication'), findsOneWidget);
@@ -147,6 +157,11 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField).first, 'Aspirin');
+    await tester.pumpAndSettle();
+
+    final continueBtn = find.text('Continue');
+    await tester.ensureVisible(continueBtn);
+    await tester.tap(continueBtn);
     await tester.pumpAndSettle();
 
     final saveButton = find.text('Save Medication');
@@ -173,6 +188,13 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField).first, 'Methotrexate');
+    await tester.pumpAndSettle();
+
+    final continueBtn = find.text('Continue');
+    await tester.ensureVisible(continueBtn);
+    await tester.tap(continueBtn);
+    await tester.pumpAndSettle();
+
     await tester.tap(
       find.byWidgetPredicate((w) => w is DropdownButtonFormField<ScheduleType>),
     );
@@ -205,6 +227,13 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField).first, 'Ibuprofen');
+    await tester.pumpAndSettle();
+
+    final continueBtn = find.text('Continue');
+    await tester.ensureVisible(continueBtn);
+    await tester.tap(continueBtn);
+    await tester.pumpAndSettle();
+
     await tester.tap(
       find.byWidgetPredicate((w) => w is DropdownButtonFormField<ScheduleType>),
     );
@@ -235,6 +264,13 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField).first, 'Ventolin');
+    await tester.pumpAndSettle();
+
+    final continueBtn = find.text('Continue');
+    await tester.ensureVisible(continueBtn);
+    await tester.tap(continueBtn);
+    await tester.pumpAndSettle();
+
     await tester.tap(
       find.byWidgetPredicate((w) => w is DropdownButtonFormField<ScheduleType>),
     );

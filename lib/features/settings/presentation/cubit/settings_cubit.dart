@@ -11,18 +11,21 @@ class SettingsState {
     required this.themeMode,
     required this.useArabicDigits,
     required this.hideMedNameOnLockScreen,
+    this.userName = '',
   });
 
   final Locale locale;
   final ThemeMode themeMode;
   final bool useArabicDigits;
   final bool hideMedNameOnLockScreen;
+  final String userName;
 
   SettingsState copyWith({
     Locale? locale,
     ThemeMode? themeMode,
     bool? useArabicDigits,
     bool? hideMedNameOnLockScreen,
+    String? userName,
   }) {
     return SettingsState(
       locale: locale ?? this.locale,
@@ -30,6 +33,7 @@ class SettingsState {
       useArabicDigits: useArabicDigits ?? this.useArabicDigits,
       hideMedNameOnLockScreen:
           hideMedNameOnLockScreen ?? this.hideMedNameOnLockScreen,
+      userName: userName ?? this.userName,
     );
   }
 }
@@ -52,6 +56,7 @@ class SettingsCubit extends Cubit<SettingsState> {
   static const String _keyThemeMode = 'app_theme_mode';
   static const String _keyArabicDigits = 'app_use_arabic_digits';
   static const String _keyHideMedName = 'app_hide_med_name';
+  static const String _keyUserName = 'app_user_name';
 
   Future<void> _loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
@@ -59,6 +64,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     final themeStr = prefs.getString(_keyThemeMode) ?? 'light';
     final arabicDigits = prefs.getBool(_keyArabicDigits) ?? false;
     final hideMedName = prefs.getBool(_keyHideMedName) ?? false;
+    final userName = prefs.getString(_keyUserName) ?? '';
 
     var mode = ThemeMode.light;
     if (themeStr == 'dark') mode = ThemeMode.dark;
@@ -70,8 +76,15 @@ class SettingsCubit extends Cubit<SettingsState> {
         themeMode: mode,
         useArabicDigits: arabicDigits,
         hideMedNameOnLockScreen: hideMedName,
+        userName: userName,
       ),
     );
+  }
+
+  Future<void> setUserName(String name) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyUserName, name.trim());
+    emit(state.copyWith(userName: name.trim()));
   }
 
   Future<void> setLanguage(String langCode) async {

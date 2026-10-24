@@ -825,4 +825,167 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get doseRecordedSuccess => 'تم تسجيل الجرعة بنجاح';
+
+  @override
+  String get seniorGreetingDefault => 'صباح الخير، يا عم أبو أحمد 🌸';
+
+  @override
+  String get seniorGreetingAfternoon => 'مساء الخير، يا عم أبو أحمد 🌸';
+
+  @override
+  String get worksOffline => 'يعمل بدون إنترنت';
+
+  @override
+  String heroNextDoseHeader(int minutes, String time) {
+    return 'الجرعة القادمة بعد $minutes دقيقة • $time';
+  }
+
+  @override
+  String heroNextDoseDue(String time) {
+    return 'الجرعة المستحقة الآن • $time';
+  }
+
+  @override
+  String get takeDoseNow => '✓ أخذت الجرعة الآن';
+
+  @override
+  String get snoozeMinutes => 'تأجيل 15 دقيقة';
+
+  @override
+  String get skipDose => 'تجاوز';
+
+  @override
+  String todayProgressCount(int taken, int total) {
+    return 'أخذت $taken من $total جرعات اليوم';
+  }
+
+  @override
+  String get todayProgressPraiseAll =>
+      'ما شاء الله! أتممت جميع جرعات اليوم بنجاح وسلامة 🌟';
+
+  @override
+  String todayProgressPraisePart(String remaining) {
+    return 'بداية ممتازة، متبقي $remaining ليكتمل يومك بصحة وعافية!';
+  }
+
+  @override
+  String get caregiverSyncBar => 'مشارك مع ابنك أحمد (المرافق) • تم التحقق';
+
+  @override
+  String get caregiverSyncOffline =>
+      'البيانات محفوظة على جهازك وتتم المزامنة تلقائياً';
+
+  @override
+  String get instructionMealAfter => 'بعد الأكل مباشرة 🍽️';
+
+  @override
+  String get instructionMealBefore => 'قبل الأكل بـ 30 دقيقة 🍽️';
+
+  @override
+  String get instructionMealWith => 'مع الأكل 🍽️';
+
+  @override
+  String get instructionNone => 'مع كأس ماء 💧';
+
+  @override
+  String get doseCategoryDiabetes => 'تنظيم السكري';
+
+  @override
+  String get doseCategoryHypertension => 'ضغط الدم';
+
+  @override
+  String get doseCategoryHeart => 'صحة القلب';
+
+  @override
+  String get doseCategoryGeneral => 'علاج أساسي';
+
+  @override
+  String get userName => 'الاسم';
+
+  @override
+  String get enterYourName => 'أهلاً بك، ما اسمك؟';
+
+  @override
+  String get enterYourNameHint => 'اكتب اسمك هنا...';
+
+  @override
+  String get enterYourNameSubtitle =>
+      'لنتمكن من الترحيب بك وتخصيص تذكيراتك اليومية';
+
+  @override
+  String get notSet => 'لم يتم التحديد';
+
+  @override
+  String get saveName => 'حفظ الاسم';
+
+  @override
+  String greetingWithName(String name) {
+    return 'صباح الخير، $name 🌸';
+  }
+
+  @override
+  String greetingWithNameAfternoon(String name) {
+    return 'مساء الخير، $name 🌸';
+  }
+
+  @override
+  String get noCaregiversLinked => 'أضف مرافقاً لمتابعة أدويتك والاطمئنان عليك';
+
+  @override
+  String get addCaregiverAction => 'إضافة مرافق';
+
+  @override
+  String get waterGuidance => 'مع كأس ماء 💧';
+
+  @override
+  String get localDataSecure => 'البيانات محفوظة على هذا الجهاز بأمان 🔒';
+
+  @override
+  String get quickSuggestions => 'أدوية شائعة للاختيار السريع:';
+
+  @override
+  String get mealTimingPrompt => 'توقيت الجرعة مع الطعام';
+
+  @override
+  String get decrementDose => 'تقليل الجرعة';
+
+  @override
+  String get incrementDose => 'زيادة الجرعة';
+
+  @override
+  String get alarmSoundActive => 'صوت التنبيه يعمل 🔔';
+
+  @override
+  String get alarmVibrateActive => 'الاهتزاز مفعل 📳';
+
+  @override
+  String get alarmDueNow => '• حان موعد دوائك الآن';
+
+  @override
+  String get alarmCaregiverReassurance =>
+      'في حال عدم الرد خلال 30 دقيقة، سيتم إشعار المرافق تلقائياً';
+
+  @override
+  String get alarmCaregiverEscalationTitle => 'حماية إضافية لك ولعائلتك';
+
+  @override
+  String get alarmRecordAndStop => 'تسجيل الجرعة وإيقاف التنبيه';
+
+  @override
+  String get alarmSnoozeSub => 'سأقوم بتناوله بعد قليل';
+
+  @override
+  String get alarmPillShapeBadge => 'قرص بيضاوي صلب';
+
+  @override
+  String get alarmDelightTakenTitle => 'عافية وصحة دائمة! 🌸';
+
+  @override
+  String get alarmDelightTakenBody => 'تم تسجيل الجرعة بنجاح وإيقاف التنبيه.';
+
+  @override
+  String get alarmDelightDone => 'حسناً، تم';
+
+  @override
+  String get homeLocationGuidance => 'مكان وشكل الدواء بالمنزل:';
 }

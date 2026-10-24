@@ -140,7 +140,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   onTap: () {
                     final cubit = context.read<SettingsCubit>();
                     final nextLang = isArabic ? 'en' : 'ar';
-                    cubit.setLanguage(nextLang);
+                    unawaited(cubit.setLanguage(nextLang));
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
@@ -250,7 +250,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
       ),
     );
 
-    if (confirmed == true && mounted) {
+    if ((confirmed ?? false) && mounted) {
       _bloc.add(MedicationEvent.deleteMedication(medication.id));
     }
   }
@@ -287,14 +287,14 @@ class _MedicationListViewState extends State<_MedicationListView> {
   @override
   void initState() {
     super.initState();
-    _loadAllSummaries();
+    unawaited(_loadAllSummaries());
   }
 
   @override
   void didUpdateWidget(covariant _MedicationListView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.medications != widget.medications) {
-      _loadAllSummaries();
+      unawaited(_loadAllSummaries());
     }
   }
 
@@ -319,25 +319,27 @@ class _MedicationListViewState extends State<_MedicationListView> {
 
   void _onVoiceSearchPressed() {
     final l10n = AppLocalizations.of(context)!;
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        icon: const Icon(
-          Icons.mic_rounded,
-          size: 48,
-          color: Color(0xFF005F49),
-        ),
-        title: Text(l10n.voiceSearch),
-        content: Text(
-          l10n.searchMedicineHint,
-          textAlign: TextAlign.center,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.cancel),
+    unawaited(
+      showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          icon: const Icon(
+            Icons.mic_rounded,
+            size: 48,
+            color: Color(0xFF005F49),
           ),
-        ],
+          title: Text(l10n.voiceSearch),
+          content: Text(
+            l10n.searchMedicineHint,
+            textAlign: TextAlign.center,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l10n.cancel),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -347,9 +349,9 @@ class _MedicationListViewState extends State<_MedicationListView> {
     final l10n = AppLocalizations.of(context)!;
 
     // Calculate filter counts
-    int lowStockCount = 0;
-    int dailyCount = 0;
-    int asNeededCount = 0;
+    var lowStockCount = 0;
+    var dailyCount = 0;
+    var asNeededCount = 0;
 
     for (final med in widget.medications) {
       final data = _summaries[med.id];
@@ -1063,8 +1065,9 @@ class _PremiumMedicationCard extends StatelessWidget {
   }
 
   void _handleRefill(BuildContext context, String medName, AppLocalizations l10n) {
-    showDialog<void>(
-      context: context,
+    unawaited(
+      showDialog<void>(
+        context: context,
       builder: (ctx) => AlertDialog(
         icon: const Icon(
           Icons.local_pharmacy_rounded,
@@ -1086,7 +1089,7 @@ class _PremiumMedicationCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Future<void> _editStockDialog(
@@ -1162,7 +1165,7 @@ class _PremiumMedicationCard extends StatelessWidget {
       ),
     );
 
-    if (shouldSave == true) {
+    if (shouldSave ?? false) {
       final repo = getIt<MedicationRepository>();
       final res = await repo.updateInventoryStock(
         itemData.medication.id,

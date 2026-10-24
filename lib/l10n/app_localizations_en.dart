@@ -829,4 +829,170 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doseRecordedSuccess => 'Dose recorded successfully';
+
+  @override
+  String get seniorGreetingDefault => 'Good morning, Uncle Abu Ahmed 🌸';
+
+  @override
+  String get seniorGreetingAfternoon => 'Good afternoon, Uncle Abu Ahmed 🌸';
+
+  @override
+  String get worksOffline => 'Works offline';
+
+  @override
+  String heroNextDoseHeader(int minutes, String time) {
+    return 'Next dose in $minutes min • $time';
+  }
+
+  @override
+  String heroNextDoseDue(String time) {
+    return 'Dose due now • $time';
+  }
+
+  @override
+  String get takeDoseNow => '✓ Took dose now';
+
+  @override
+  String get snoozeMinutes => 'Snooze 15 min';
+
+  @override
+  String get skipDose => 'Skip';
+
+  @override
+  String todayProgressCount(int taken, int total) {
+    return 'Taken $taken of $total doses today';
+  }
+
+  @override
+  String get todayProgressPraiseAll =>
+      'Great job! All today\'s doses completed 🌟';
+
+  @override
+  String todayProgressPraisePart(String remaining) {
+    return 'Great start, $remaining doses remaining for today!';
+  }
+
+  @override
+  String get caregiverSyncBar => 'Shared with your caregiver Ahmed • Verified';
+
+  @override
+  String get caregiverSyncOffline =>
+      'Data saved on your device and syncs automatically';
+
+  @override
+  String get instructionMealAfter => 'Right after meal 🍽️';
+
+  @override
+  String get instructionMealBefore => '30 min before meal 🍽️';
+
+  @override
+  String get instructionMealWith => 'With food 🍽️';
+
+  @override
+  String get instructionNone => 'With a glass of water 💧';
+
+  @override
+  String get doseCategoryDiabetes => 'Diabetes Management';
+
+  @override
+  String get doseCategoryHypertension => 'Blood Pressure';
+
+  @override
+  String get doseCategoryHeart => 'Heart Health';
+
+  @override
+  String get doseCategoryGeneral => 'Essential Care';
+
+  @override
+  String get userName => 'User Name';
+
+  @override
+  String get enterYourName => 'What is your name?';
+
+  @override
+  String get enterYourNameHint => 'Enter your name...';
+
+  @override
+  String get enterYourNameSubtitle =>
+      'So we can personalize your reminders and greeting';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get saveName => 'Save Name';
+
+  @override
+  String greetingWithName(String name) {
+    return 'Good morning, $name 🌸';
+  }
+
+  @override
+  String greetingWithNameAfternoon(String name) {
+    return 'Good afternoon, $name 🌸';
+  }
+
+  @override
+  String get noCaregiversLinked =>
+      'Link a caregiver to keep your family updated';
+
+  @override
+  String get addCaregiverAction => 'Add Caregiver';
+
+  @override
+  String get waterGuidance => 'With a glass of water 💧';
+
+  @override
+  String get localDataSecure => 'Data is securely stored on this device 🔒';
+
+  @override
+  String get quickSuggestions => 'Common medications:';
+
+  @override
+  String get mealTimingPrompt => 'Meal timing';
+
+  @override
+  String get decrementDose => 'Decrease dose';
+
+  @override
+  String get incrementDose => 'Increase dose';
+
+  @override
+  String get alarmSoundActive => 'Alarm sound active 🔔';
+
+  @override
+  String get alarmVibrateActive => 'Vibration active 📳';
+
+  @override
+  String get alarmDueNow => '• Time to take your medication';
+
+  @override
+  String get alarmCaregiverReassurance =>
+      'Caregiver will be notified if no response in 30 min';
+
+  @override
+  String get alarmCaregiverEscalationTitle =>
+      'Extra protection for you and family';
+
+  @override
+  String get alarmRecordAndStop => 'Record dose & stop alarm';
+
+  @override
+  String get alarmSnoozeSub => 'Will take it in a few moments';
+
+  @override
+  String get alarmPillShapeBadge => 'Solid tablet';
+
+  @override
+  String get alarmDelightTakenTitle => 'Good health & wellness! 🌸';
+
+  @override
+  String get alarmDelightTakenBody =>
+      'Dose recorded successfully and alarm silenced.';
+
+  @override
+  String get alarmDelightDone => 'All done';
+
+  @override
+  String get homeLocationGuidance => 'Location & appearance at home:';
 }
