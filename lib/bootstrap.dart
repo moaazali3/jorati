@@ -25,14 +25,9 @@ void bootstrap() {
         await notificationService.initialize();
         final initialAlarmEventId = await notificationService
             .getInitialAlarmEventId();
-        final preferences = await SharedPreferences.getInstance();
-        final onboardingComplete =
-            preferences.getBool('onboarding_completed') ?? false;
         final initialLocation = initialAlarmEventId != null
             ? '/alarm?eventId=${Uri.encodeQueryComponent(initialAlarmEventId)}'
-            : onboardingComplete
-            ? '/home'
-            : '/onboarding';
+            : '/splash';
         prepareRouter(initialLocation);
         notificationService.setAlarmRouteHandler(openAlarmRoute);
         runApp(const App());

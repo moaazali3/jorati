@@ -10,10 +10,11 @@ import 'package:medication_reminder/features/medication/presentation/pages/medic
 import 'package:medication_reminder/features/onboarding/presentation/pages/onboarding_screen.dart';
 import 'package:medication_reminder/features/schedule/presentation/pages/today_timeline_screen.dart';
 import 'package:medication_reminder/features/settings/presentation/pages/settings_screen.dart';
+import 'package:medication_reminder/features/splash/presentation/pages/splash_screen.dart';
 
 GoRouter? _router;
 
-GoRouter get router => _router ??= _createRouter('/onboarding');
+GoRouter get router => _router ??= _createRouter('/splash');
 
 void prepareRouter(String initialLocation) {
   _router ??= _createRouter(initialLocation);
@@ -26,6 +27,10 @@ void openAlarmRoute(String eventId) {
 GoRouter _createRouter(String initialLocation) => GoRouter(
   initialLocation: initialLocation,
   routes: [
+    GoRoute(
+      path: '/splash',
+      builder: (context, state) => const SplashScreen(),
+    ),
     GoRoute(
       path: '/onboarding',
       builder: (context, state) => const OnboardingScreen(),
