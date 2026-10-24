@@ -8,7 +8,7 @@ android
 
 ## Users
 
-Older adults who need a clear, simple way to manage their own medications.
+People who manage one or more medications and need a clear, low-effort way to keep to their schedule.
 
 ## Product Purpose
 
@@ -46,7 +46,8 @@ Existing product behavior and terminology are in the Flutter source under `lib/f
 - Keep frequent actions simple and easy to reach.
 - Prioritize Arabic RTL readability while preserving English support.
 - Keep core medication tasks usable offline.
+- Reduce repeated typing with clear presets and direct selection controls while keeping custom values available.
 
 ## Accessibility & Inclusion
 
-Older-adult usability and Arabic-first RTL are confirmed priorities. Use clear hierarchy, readable type, large touch targets, and low-friction flows.
+Arabic-first RTL and English support are confirmed priorities. Use a clear hierarchy, readable type, comfortable touch targets, and low-friction flows that work for a broad range of users.

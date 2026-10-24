@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/features/medication/domain/repositories/medication_repository.dart';
+import 'package:medication_reminder/l10n/app_localizations.dart';
 
 class InventoryScreen extends StatefulWidget {
   const InventoryScreen({super.key});
@@ -40,8 +41,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
   }
 
   Future<void> _showEditStockDialog(Map<String, dynamic> item) async {
+    final l10n = AppLocalizations.of(context)!;
     final medId = item['medicationId'] as String;
     final name = item['medicationName'] as String;
+    final unit = item['unit'] as String;
     final currentQty = (item['currentQuantity'] as double).toString();
     final threshold = (item['lowStockThreshold'] as double).toString();
 
@@ -52,25 +55,25 @@ class _InventoryScreenState extends State<InventoryScreen> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          title: Text('Edit Stock: $name'),
+          title: Text('${l10n.editStock}: $name'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: stockController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Current Stock Quantity',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: l10n.currentStock,
+                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: thresholdController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Low Stock Alert Threshold',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: l10n.lowStockThreshold,
+                  border: const OutlineInputBorder(),
                 ),
               ),
             ],
@@ -78,11 +81,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('CANCEL'),
+              child: Text(l10n.cancel),
             ),
             ElevatedButton(
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text('SAVE STOCK'),
+              child: Text(l10n.saveMedication),
             ),
           ],
         );
@@ -99,7 +102,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Updated stock for $name to $newStock'),
+            content: Text('${l10n.currentStock}: $newStock $unit'),
             backgroundColor: Theme.of(context).colorScheme.primary,
           ),
         );
@@ -109,10 +112,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Inventory & Stock'),
+        title: Text(l10n.inventoryAndStock),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -130,7 +134,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     ),
                     SizedBox(height: 16),
                     Text(
-                      'No inventory tracked yet.',
+                      l10n.noInventory,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -138,7 +142,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     ),
                     SizedBox(height: 8),
                     Text(
-                      'Add stock details when creating or editing medications.',
+                      l10n.addMedication,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: colors.onSurfaceVariant),
                     ),
@@ -188,7 +192,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Stock: $currentQty $unit (Threshold: $threshold)',
+                                '${l10n.currentStock}: $currentQty $unit · ${l10n.lowStockThreshold}: $threshold',
                                 style: TextStyle(
                                   color: isLow
                                       ? colors.error
@@ -203,7 +207,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                         ),
                         ElevatedButton(
                           onPressed: () => _showEditStockDialog(item),
-                          child: const Text('EDIT STOCK'),
+                          child: Text(l10n.editStock),
                         ),
                       ],
                     ),

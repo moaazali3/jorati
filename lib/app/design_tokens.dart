@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract class AppDesignTokens {
-  // Brand colors - Serene Medical Care (Emerald / Medical Green)
+  // Brand colors - Serene Medical Care
   static const Color primary = Color(0xFF005F49);
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color primaryContainer = Color(0xFF0D7A5F);
@@ -33,12 +33,12 @@ abstract class AppDesignTokens {
 
   static const Color onSurface = Color(0xFF131B2E);
   static const Color onSurfaceVariant = Color(0xFF3E4944);
-  static const Color inverseSurface = Color(0xFF283044);
-  static const Color inverseOnSurface = Color(0xFFEEF0FF);
+  static const Color inverseSurface = Color(0xFF214440);
+  static const Color inverseOnSurface = Color(0xFFE6F5F2);
 
-  static const Color outline = Color(0xFF6E7A74);
-  static const Color outlineVariant = Color(0xFFBDC9C2);
-  static const Color borderSubtle = Color(0xFFE2E8F0);
+  static const Color outline = Color(0xFF58736E);
+  static const Color outlineVariant = Color(0xFFB5D2C8);
+  static const Color borderSubtle = Color(0xFFD3E9DF);
 
   // Status indicators
   static const Color statusSuccess = Color(0xFF10B981);
@@ -54,12 +54,12 @@ abstract class AppDesignTokens {
   static const Color successGreenContainer = Color(0xFFC9F0E8);
 
   // Dark mode variants
-  static const Color primaryDark = Color(0xFF7CD8B8);
-  static const Color onPrimaryDark = Color(0xFF00382A);
-  static const Color primaryContainerDark = Color(0xFF00513E);
-  static const Color onPrimaryContainerDark = Color(0xFFA8FFDF);
-  static const Color surfaceDark = Color(0xFF131B2E);
-  static const Color surfaceContainerHighestDark = Color(0xFF283044);
+  static const Color primaryDark = Color(0xFF7DD8CF);
+  static const Color onPrimaryDark = Color(0xFF003733);
+  static const Color primaryContainerDark = Color(0xFF0F766E);
+  static const Color onPrimaryContainerDark = Color(0xFFB8F2EA);
+  static const Color surfaceDark = Color(0xFF0B2B2A);
+  static const Color surfaceContainerHighestDark = Color(0xFF2B514D);
 
   // Spacing
   static const double space4 = 4;

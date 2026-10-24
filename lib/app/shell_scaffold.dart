@@ -29,14 +29,14 @@ class ShellScaffold extends StatelessWidget {
         label: l10n.medications,
       ),
       NavigationDestination(
-        icon: const Icon(Icons.inventory_2_outlined),
-        selectedIcon: const Icon(Icons.inventory_2),
-        label: l10n.inventory,
+        icon: const Icon(Icons.calendar_month_outlined),
+        selectedIcon: const Icon(Icons.calendar_month),
+        label: l10n.appointments,
       ),
       NavigationDestination(
-        icon: const Icon(Icons.settings_outlined),
-        selectedIcon: const Icon(Icons.settings),
-        label: l10n.settings,
+        icon: const Icon(Icons.people_outline_rounded),
+        selectedIcon: const Icon(Icons.people_rounded),
+        label: l10n.caregivers,
       ),
     ];
 
@@ -59,7 +59,15 @@ class ShellScaffold extends StatelessWidget {
                       .toList(),
                 ),
                 const VerticalDivider(width: 1),
-                Expanded(child: child),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 960),
+                      child: child,
+                    ),
+                  ),
+                ),
               ],
             )
           : child,

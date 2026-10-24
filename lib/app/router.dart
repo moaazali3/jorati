@@ -3,6 +3,7 @@ import 'package:medication_reminder/app/shell_scaffold.dart';
 import 'package:medication_reminder/features/adherence/presentation/pages/adherence_screen.dart';
 import 'package:medication_reminder/features/alarm/presentation/pages/alarm_screen.dart';
 import 'package:medication_reminder/features/caregivers/presentation/pages/caregivers_screen.dart';
+import 'package:medication_reminder/features/home/presentation/pages/today_dashboard_screen.dart';
 import 'package:medication_reminder/features/inventory/presentation/pages/inventory_screen.dart';
 import 'package:medication_reminder/features/medication/presentation/pages/add_edit_medication_screen.dart';
 import 'package:medication_reminder/features/medication/presentation/pages/medication_list_screen.dart';
@@ -57,11 +58,13 @@ GoRouter _createRouter(String initialLocation) => GoRouter(
       builder: (context, state, child) {
         var index = 0;
         final location = state.uri.toString();
-        if (location.startsWith('/medications')) {
+        if (location.startsWith('/medications') ||
+            location.startsWith('/inventory')) {
           index = 1;
-        } else if (location.startsWith('/inventory')) {
+        } else if (location.startsWith('/schedule')) {
           index = 2;
-        } else if (location.startsWith('/settings')) {
+        } else if (location.startsWith('/caregivers') ||
+            location.startsWith('/settings')) {
           index = 3;
         }
         return ShellScaffold(
@@ -73,9 +76,9 @@ GoRouter _createRouter(String initialLocation) => GoRouter(
               case 1:
                 context.go('/medications');
               case 2:
-                context.go('/inventory');
+                context.go('/schedule');
               case 3:
-                context.go('/settings');
+                context.go('/caregivers');
             }
           },
           child: child,
@@ -84,7 +87,7 @@ GoRouter _createRouter(String initialLocation) => GoRouter(
       routes: [
         GoRoute(
           path: '/home',
-          builder: (context, state) => const TodayTimelineScreen(),
+          builder: (context, state) => const TodayDashboardScreen(),
         ),
         GoRoute(
           path: '/medications',
@@ -93,6 +96,14 @@ GoRouter _createRouter(String initialLocation) => GoRouter(
         GoRoute(
           path: '/inventory',
           builder: (context, state) => const InventoryScreen(),
+        ),
+        GoRoute(
+          path: '/schedule',
+          builder: (context, state) => const TodayTimelineScreen(),
+        ),
+        GoRoute(
+          path: '/caregivers',
+          builder: (context, state) => const CaregiversScreen(),
         ),
         GoRoute(
           path: '/settings',

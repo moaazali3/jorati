@@ -4,8 +4,6 @@ import 'package:medication_reminder/app/design_tokens.dart';
 
 class AppTheme {
   static const Color _brandPrimary = Color(0xFF005F49);
-  static const Color _brandSecondary = Color(0xFF006C49);
-  static const Color _brandTertiary = Color(0xFF005888);
 
   static ThemeData get lightTheme => _buildTheme(Brightness.light);
 
@@ -16,50 +14,50 @@ class AppTheme {
     final scheme = isDark
         ? const ColorScheme(
             brightness: Brightness.dark,
-            primary: Color(0xFF7CD8B8),
-            onPrimary: Color(0xFF00382A),
-            primaryContainer: Color(0xFF00513E),
-            onPrimaryContainer: Color(0xFFA8FFDF),
-            secondary: Color(0xFF4EDEA3),
-            onSecondary: Color(0xFF003824),
-            secondaryContainer: Color(0xFF005236),
-            onSecondaryContainer: Color(0xFF6FFBBE),
-            tertiary: Color(0xFF94CCFF),
-            onTertiary: Color(0xFF003352),
-            tertiaryContainer: Color(0xFF004B74),
-            onTertiaryContainer: Color(0xFFCDE5FF),
+            primary: Color(0xFF7DD8CF),
+            onPrimary: Color(0xFF003733),
+            primaryContainer: Color(0xFF0F766E),
+            onPrimaryContainer: Color(0xFFB8F2EA),
+            secondary: Color(0xFFFFC56A),
+            onSecondary: Color(0xFF4A2800),
+            secondaryContainer: Color(0xFF6D4300),
+            onSecondaryContainer: Color(0xFFFFDDB0),
+            tertiary: Color(0xFFA7F3D0),
+            onTertiary: Color(0xFF003824),
+            tertiaryContainer: Color(0xFF145C4B),
+            onTertiaryContainer: Color(0xFFC6F7DE),
             error: Color(0xFFFFB4AB),
             onError: Color(0xFF690005),
             errorContainer: Color(0xFF93000A),
             onErrorContainer: Color(0xFFFFDAD6),
-            surface: Color(0xFF131B2E),
-            onSurface: Color(0xFFEEF0FF),
-            onSurfaceVariant: Color(0xFFBDC9C2),
-            surfaceContainerLowest: Color(0xFF0E1424),
-            surfaceContainerLow: Color(0xFF1A2237),
-            surfaceContainer: Color(0xFF222B42),
-            surfaceContainerHigh: Color(0xFF283044),
-            surfaceContainerHighest: Color(0xFF333D56),
-            outline: Color(0xFF88948E),
-            outlineVariant: Color(0xFF3E4944),
-            inverseSurface: Color(0xFFEEF0FF),
-            onInverseSurface: Color(0xFF131B2E),
+            surface: Color(0xFF0B2B2A),
+            onSurface: Color(0xFFE6F5F2),
+            onSurfaceVariant: Color(0xFFB6CCC8),
+            surfaceContainerLowest: Color(0xFF071F1E),
+            surfaceContainerLow: Color(0xFF102F2D),
+            surfaceContainer: Color(0xFF173936),
+            surfaceContainerHigh: Color(0xFF214440),
+            surfaceContainerHighest: Color(0xFF2B514D),
+            outline: Color(0xFF809C97),
+            outlineVariant: Color(0xFF435F5A),
+            inverseSurface: Color(0xFFE6F5F2),
+            onInverseSurface: Color(0xFF0B2B2A),
             inversePrimary: _brandPrimary,
           )
         : const ColorScheme(
             brightness: Brightness.light,
-            primary: _brandPrimary,
+            primary: Color(0xFF005F49),
             onPrimary: Colors.white,
             primaryContainer: Color(0xFF0D7A5F),
-            onPrimaryContainer: Color(0xFFA8FFDF),
-            secondary: _brandSecondary,
+            onPrimaryContainer: Colors.white,
+            secondary: Color(0xFF10B981),
             onSecondary: Colors.white,
             secondaryContainer: Color(0xFF6CF8BB),
             onSecondaryContainer: Color(0xFF00714D),
-            tertiary: _brandTertiary,
+            tertiary: Color(0xFF005888),
             onTertiary: Colors.white,
-            tertiaryContainer: Color(0xFF1971A9),
-            onTertiaryContainer: Color(0xFFE2EFFF),
+            tertiaryContainer: Color(0xFFE2EFFF),
+            onTertiaryContainer: Color(0xFF005888),
             error: Color(0xFFBA1A1A),
             onError: Colors.white,
             errorContainer: Color(0xFFFFDAD6),
@@ -100,6 +98,7 @@ class AppTheme {
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
+        elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
           color: scheme.onSurface,
@@ -108,22 +107,76 @@ class AppTheme {
         ),
       ),
       textTheme: const TextTheme(
-        displayLarge: TextStyle(fontSize: 34, fontWeight: FontWeight.w700, height: 1.29),
-        displaySmall: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, height: 1.35),
-        headlineLarge: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, height: 1.38),
-        headlineMedium: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.45),
-        headlineSmall: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, height: 1.5),
-        titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.4),
-        titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, height: 1.44),
-        titleSmall: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.5),
-        bodyLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w400, height: 1.55),
-        bodyMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w400, height: 1.6),
-        labelLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, height: 1.44),
-        labelMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.5),
-        labelSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, height: 1.43),
+        displayLarge: TextStyle(
+          fontSize: 34,
+          fontWeight: FontWeight.w700,
+          height: 1.29,
+        ),
+        displaySmall: TextStyle(
+          fontSize: 28,
+          fontWeight: FontWeight.w700,
+          height: 1.35,
+        ),
+        headlineLarge: TextStyle(
+          fontSize: 26,
+          fontWeight: FontWeight.w700,
+          height: 1.38,
+        ),
+        headlineMedium: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          height: 1.45,
+        ),
+        headlineSmall: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          height: 1.5,
+        ),
+        titleLarge: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          height: 1.4,
+        ),
+        titleMedium: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          height: 1.44,
+        ),
+        titleSmall: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          height: 1.5,
+        ),
+        bodyLarge: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w400,
+          height: 1.55,
+        ),
+        bodyMedium: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w400,
+          height: 1.6,
+        ),
+        labelLarge: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          height: 1.44,
+        ),
+        labelMedium: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          height: 1.5,
+        ),
+        labelSmall: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          height: 1.43,
+        ),
       ),
       cardTheme: CardThemeData(
-        color: isDark ? scheme.surfaceContainerLow : AppDesignTokens.surfaceWhite,
+        color: isDark
+            ? scheme.surfaceContainerLow
+            : AppDesignTokens.surfaceWhite,
         shape: RoundedRectangleBorder(
           borderRadius: cardRadius,
           side: BorderSide(
@@ -147,7 +200,9 @@ class AppTheme {
           borderSide: BorderSide(color: scheme.error, width: 2),
         ),
         filled: true,
-        fillColor: isDark ? scheme.surfaceContainerLow : AppDesignTokens.surfaceWhite,
+        fillColor: isDark
+            ? scheme.surfaceContainerLow
+            : AppDesignTokens.surfaceWhite,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppDesignTokens.space16,
           vertical: AppDesignTokens.space16,
@@ -155,8 +210,10 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(AppDesignTokens.minTouchTargetSize),
-          backgroundColor: scheme.primaryContainer,
+          minimumSize: const Size.fromHeight(
+            AppDesignTokens.minTouchTargetSize,
+          ),
+          backgroundColor: scheme.primary,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(borderRadius: buttonRadius),
           textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
@@ -164,7 +221,9 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          minimumSize: const Size.fromHeight(AppDesignTokens.minTouchTargetSize),
+          minimumSize: const Size.fromHeight(
+            AppDesignTokens.minTouchTargetSize,
+          ),
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
           shape: RoundedRectangleBorder(borderRadius: buttonRadius),
@@ -173,7 +232,9 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size.fromHeight(AppDesignTokens.secondaryTouchTargetSize),
+          minimumSize: const Size.fromHeight(
+            AppDesignTokens.secondaryTouchTargetSize,
+          ),
           foregroundColor: scheme.primary,
           side: BorderSide(color: scheme.primary, width: 2),
           shape: RoundedRectangleBorder(borderRadius: buttonRadius),
@@ -181,16 +242,18 @@ class AppTheme {
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: scheme.primaryContainer,
+        backgroundColor: scheme.primary,
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         elevation: 3,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: isDark ? scheme.surfaceContainerLow : AppDesignTokens.surfaceWhite,
+        backgroundColor: isDark
+            ? scheme.surfaceContainerLow
+            : AppDesignTokens.surfaceWhite,
         indicatorColor: isDark
             ? scheme.primary.withValues(alpha: 0.25)
-            : const Color(0xFF98F4D3).withValues(alpha: 0.45),
+            : const Color(0xFFA7F3D0).withValues(alpha: 0.55),
         height: 80,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
@@ -213,7 +276,9 @@ class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: isDark ? scheme.surfaceContainerLow : AppDesignTokens.surfaceWhite,
+        backgroundColor: isDark
+            ? scheme.surfaceContainerLow
+            : AppDesignTokens.surfaceWhite,
         selectedColor: scheme.primaryContainer,
         side: BorderSide(
           color: isDark ? scheme.outlineVariant : const Color(0xFFCBD5E1),

@@ -172,6 +172,12 @@ class NotificationService {
   }
 
   Future<String?> getInitialAlarmEventId() async {
+    // Local notification launch details are only available on mobile, where
+    // the plugin is initialized above. Desktop builds deliberately skip plugin
+    // initialization and must continue through the normal app startup route.
+    if (kIsWeb || (!Platform.isAndroid && !Platform.isIOS)) return null;
+
+    if (!_initialized) await initialize();
     final launchDetails = await _flutterLocalNotificationsPlugin
         .getNotificationAppLaunchDetails();
     final response = launchDetails?.notificationResponse;

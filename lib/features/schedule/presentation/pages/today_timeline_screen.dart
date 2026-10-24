@@ -41,7 +41,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
       value: _bloc,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.todayRegister),
+          title: Text(l10n.appointments),
           actions: [
             IconButton(
               tooltip: l10n.today,

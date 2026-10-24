@@ -9,16 +9,94 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'منبه الأدوية';
+  String get appTitle => 'جرعتي';
 
   @override
   String get today => 'اليوم';
+
+  @override
+  String get appointments => 'المواعيد';
+
+  @override
+  String get caregivers => 'المرافقون';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get nextStep => 'متابعة';
+
+  @override
+  String get medicationDetailsStep => 'بيانات الدواء';
+
+  @override
+  String get scheduleStep => 'المواعيد والتنبيهات';
+
+  @override
+  String get caregiverPageTitle => 'المرافقون';
+
+  @override
+  String get caregiverImageDescription =>
+      'مرافق يساعد شخصًا أكبر سنًا في تنظيم أدويته';
+
+  @override
+  String get doseImageDescription => 'علبة تنظيم الحبوب ومستلزمات الدواء';
+
+  @override
+  String get syncNow => 'مزامنة الآن';
+
+  @override
+  String get inviteCaregiver => 'دعوة مرافق';
+
+  @override
+  String get caregiverInviteDescription =>
+      'أنشئ رمز دعوة للتواصل مع شخص يساعدك في متابعة روتين أدويتك.';
+
+  @override
+  String get inviteCode => 'رمز الدعوة';
+
+  @override
+  String get generateInviteCode => 'إنشاء رمز دعوة';
+
+  @override
+  String get generatingInviteCode => 'جارٍ إنشاء الرمز…';
+
+  @override
+  String get codeCopied => 'تم نسخ رمز الدعوة';
+
+  @override
+  String get noLinkedCaregivers => 'لا يوجد مرافقون مرتبطون بعد';
+
+  @override
+  String get caregiverConnectionHelp => 'سيظهر المرافقون هنا عند توفر الخدمة.';
+
+  @override
+  String get recentCaregiverAlerts => 'تنبيهات المرافقين الأخيرة';
+
+  @override
+  String get noCaregiverAlerts => 'لا توجد تنبيهات للمرافقين بعد';
+
+  @override
+  String get caregiverAlertsHelp =>
+      'ستظهر التنبيهات هنا عند توفر إشعارات المرافقين.';
+
+  @override
+  String get inviteGenerationFailed => 'تعذّر إنشاء رمز الدعوة';
+
+  @override
+  String get cloudSyncComplete => 'اكتملت المزامنة';
+
+  @override
+  String get cloudSyncFailed => 'تعذّرت المزامنة';
 
   @override
   String get medications => 'أدويتي';
 
   @override
   String get inventory => 'المخزون';
+
+  @override
+  String get editStock => 'تعديل الكمية';
 
   @override
   String get settings => 'الإعدادات';
@@ -57,10 +135,88 @@ class AppLocalizationsAr extends AppLocalizations {
   String get doseUnit => 'وحدة الجرعة (قرص، مل...)';
 
   @override
+  String get medicationFormPrompt => 'اختَر شكل الدواء';
+
+  @override
+  String get doseUnitPrompt => 'اختَر وحدة قياس الجرعة';
+
+  @override
+  String get formTablet => 'قرص';
+
+  @override
+  String get formCapsule => 'كبسولة';
+
+  @override
+  String get formSyrup => 'شراب';
+
+  @override
+  String get formDrops => 'نقط';
+
+  @override
+  String get formInhaler => 'بخاخ';
+
+  @override
+  String get formInjection => 'حقن';
+
+  @override
+  String get formCream => 'كريم';
+
+  @override
+  String get formOther => 'شكل آخر';
+
+  @override
+  String get unitTablets => 'أقراص';
+
+  @override
+  String get unitCapsules => 'كبسولات';
+
+  @override
+  String get unitMilliliters => 'مل';
+
+  @override
+  String get unitDrops => 'نقط';
+
+  @override
+  String get unitPuffs => 'بخات';
+
+  @override
+  String get unitApplications => 'مرات استخدام';
+
+  @override
   String get scheduleBuilder => 'تحديد مواعيد التنبيه';
 
   @override
   String get scheduleType => 'نظام المواعيد';
+
+  @override
+  String get scheduleGuideTitle => 'معنى نظام المواعيد';
+
+  @override
+  String get scheduleHelpDaily => 'يتكرر الدواء كل يوم في الأوقات التي تحددها.';
+
+  @override
+  String get scheduleHelpWeekdays =>
+      'يتكرر الدواء في أيام الأسبوع التي تختارها فقط.';
+
+  @override
+  String get scheduleHelpEveryHours =>
+      'تتكرر الجرعة بعد عدد ثابت من الساعات، بدءاً من موعد الجرعة الأولى.';
+
+  @override
+  String get scheduleHelpEveryDays =>
+      'يتكرر الدواء بعد عدد الأيام الذي تحدده، وفي الأوقات المختارة.';
+
+  @override
+  String get scheduleHelpCycle =>
+      'يتناوب الجدول بين أيام تناول الدواء وأيام التوقف، ثم يبدأ من جديد.';
+
+  @override
+  String get scheduleHelpAsNeeded =>
+      'لا توجد منبهات تلقائية. سجّل الجرعة عند الحاجة واترك الفاصل الأدنى بين الجرعات.';
+
+  @override
+  String get scheduleHelpSelectedDates =>
+      'ستُجدول المواعيد والتواريخ التي تضيفها أدناه فقط.';
 
   @override
   String get selectedDatesSchedule => 'مواعيد بتاريخ ووقت محددين';
@@ -94,6 +250,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchMedications => 'ابحث عن دواء';
+
+  @override
+  String get listScheduleLabel => 'المواعيد';
+
+  @override
+  String get listScheduleUnavailable => 'تعذّر تحميل المواعيد';
+
+  @override
+  String get listNoSchedule => 'لا يوجد جدول محدد';
+
+  @override
+  String get listStockLabel => 'المخزون';
+
+  @override
+  String get listStockUnavailable => 'تعذّر تحميل حالة المخزون';
+
+  @override
+  String get listInventoryNotTracked => 'لم تتم متابعة المخزون';
+
+  @override
+  String get listLowStock => 'المخزون منخفض';
+
+  @override
+  String get listStockAvailable => 'المخزون متوفر';
+
+  @override
+  String get stockUpdated => 'تم تحديث المخزون';
+
+  @override
+  String get invalidStockValue => 'أدخل كمية صحيحة تساوي صفراً أو أكثر';
+
+  @override
+  String listScheduleDaily(String times) {
+    return 'يومياً · $times';
+  }
+
+  @override
+  String listScheduleWeekdays(String days, String times) {
+    return '$days · $times';
+  }
+
+  @override
+  String listScheduleEveryHours(int hours) {
+    return 'كل $hours ساعات';
+  }
+
+  @override
+  String listScheduleEveryDays(int days, String times) {
+    return 'كل $days أيام · $times';
+  }
+
+  @override
+  String listScheduleCycle(int onDays, int offDays, String times) {
+    return 'تناول $onDays يوم · توقف $offDays يوم · $times';
+  }
+
+  @override
+  String listScheduleAsNeeded(int hours) {
+    return 'عند الحاجة · فاصل $hours ساعات بين الجرعات';
+  }
+
+  @override
+  String listScheduleSelectedDates(int count) {
+    return '$count جرعات بموعد محدد';
+  }
 
   @override
   String get deleteMedication => 'حذف الدواء';
@@ -207,6 +428,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currentStock => 'الكمية المتوفرة حالياً';
 
   @override
+  String get dashboardLowStockTitle => 'المخزون يوشك على النفاد';
+
+  @override
+  String get dashboardLowStockDescription =>
+      'وصلت كمية هذه الأدوية إلى حد إعادة التزويد أو أقل.';
+
+  @override
+  String dashboardStockAmount(String quantity, String unit, String threshold) {
+    return 'المتبقي $quantity $unit · التنبيه عند $threshold';
+  }
+
+  @override
+  String get dashboardManageStock => 'إدارة المخزون';
+
+  @override
+  String get dashboardStockCheckUnavailable => 'تعذّر التحقق من مخزون الأدوية.';
+
+  @override
+  String get dashboardRetryStockCheck => 'إعادة فحص المخزون';
+
+  @override
+  String dashboardMoreLowStock(int count) {
+    return '+$count أخرى';
+  }
+
+  @override
   String get lowStockThreshold => 'حد التنبيه عند نقص الكمية';
 
   @override
@@ -223,9 +470,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inventoryAndStock => 'مخزون الأدوية';
-
-  @override
-  String get editStock => 'تعديل الكمية';
 
   @override
   String get saveStock => 'حفظ الكمية';
@@ -504,8 +748,81 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backgroundSettingsGuide => 'دليل ضبط إعدادات الجهاز';
 
   @override
-  String get detectedManufacturer => 'نوع جهازك المسجل';
+  String get manufacturerInstructions => 'تعليمات خاصة بنوع جهازك';
 
   @override
-  String get manufacturerInstructions => 'تعليمات خاصة بنوع جهازك';
+  String get medCabinetTitle => 'خزانة الأدوية';
+
+  @override
+  String get medCabinetSubtitle => 'الأدوية والمخزون';
+
+  @override
+  String medsRegisteredCount(int count) {
+    return '$count أدوية مسجلة';
+  }
+
+  @override
+  String stockAlertCount(int count) {
+    return 'تنبيه مخزون ($count)';
+  }
+
+  @override
+  String get searchMedicineHint => 'ابحث عن اسم الدواء... (Search medicine)';
+
+  @override
+  String get voiceSearch => 'البحث الصوتي';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterDaily => 'يومي';
+
+  @override
+  String get filterAsNeeded => 'عند اللزوم';
+
+  @override
+  String get filterLowStock => 'أوشك على الانتهاء';
+
+  @override
+  String get scheduledTime => 'الموعد المحدد';
+
+  @override
+  String get medType => 'نوع الدواء';
+
+  @override
+  String get stockStatus => 'حالة المخزون';
+
+  @override
+  String get stockStable => 'متوفر ومستقر';
+
+  @override
+  String get refillRequest => 'طلب إعادة صرف (Refill)';
+
+  @override
+  String get refillSent => 'تم إرسال طلب إعادة الصرف للصيدلية الشريكة بنجاح';
+
+  @override
+  String remainingPillsOnly(String count) {
+    return 'المتبقي: $count حبات فقط';
+  }
+
+  @override
+  String get remainingDaysAlert => 'يكفي لمدة يومين فقط! يُرجى إعادة الطلب';
+
+  @override
+  String get monthlyDeliveryTitle => 'خدمة التوصيل الشهري للأدوية';
+
+  @override
+  String get monthlyDeliveryDesc =>
+      'يمكن لمرافقك الصحي ترتيب وصول أدوية الأمراض المزمنة إلى باب المنزل قبل نفادها تلقائياً.';
+
+  @override
+  String get addNewMedicationButton => 'إضافة دواء جديد (Add Medication)';
+
+  @override
+  String get recordDose => 'تسجيل جرعة';
+
+  @override
+  String get doseRecordedSuccess => 'تم تسجيل الجرعة بنجاح';
 }

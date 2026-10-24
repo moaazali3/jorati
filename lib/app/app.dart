@@ -18,6 +18,7 @@ class App extends StatelessWidget {
         builder: (context, settingsState) {
           return MaterialApp.router(
             routerConfig: router,
+            debugShowCheckedModeBanner: false,
             locale: settingsState.locale,
             themeMode: settingsState.themeMode,
             themeAnimationDuration: const Duration(milliseconds: 280),

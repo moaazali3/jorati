@@ -39,8 +39,8 @@ class SettingsCubit extends Cubit<SettingsState> {
   SettingsCubit()
       : super(
           const SettingsState(
-            locale: Locale('en'),
-            themeMode: ThemeMode.system,
+            locale: Locale('ar'),
+            themeMode: ThemeMode.light,
             useArabicDigits: false,
             hideMedNameOnLockScreen: false,
           ),
@@ -55,14 +55,14 @@ class SettingsCubit extends Cubit<SettingsState> {
 
   Future<void> _loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
-    final langCode = prefs.getString(_keyLanguage) ?? 'en';
-    final themeStr = prefs.getString(_keyThemeMode) ?? 'system';
+    final langCode = prefs.getString(_keyLanguage) ?? 'ar';
+    final themeStr = prefs.getString(_keyThemeMode) ?? 'light';
     final arabicDigits = prefs.getBool(_keyArabicDigits) ?? false;
     final hideMedName = prefs.getBool(_keyHideMedName) ?? false;
 
-    var mode = ThemeMode.system;
-    if (themeStr == 'light') mode = ThemeMode.light;
+    var mode = ThemeMode.light;
     if (themeStr == 'dark') mode = ThemeMode.dark;
+    if (themeStr == 'system') mode = ThemeMode.system;
 
     emit(
       SettingsState(

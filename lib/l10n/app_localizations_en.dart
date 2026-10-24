@@ -9,16 +9,96 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Medication Reminder';
+  String get appTitle => 'Jor\'ati';
 
   @override
   String get today => 'Today';
+
+  @override
+  String get appointments => 'Schedule';
+
+  @override
+  String get caregivers => 'Caregivers';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get nextStep => 'Continue';
+
+  @override
+  String get medicationDetailsStep => 'Medication details';
+
+  @override
+  String get scheduleStep => 'Schedule and reminders';
+
+  @override
+  String get caregiverPageTitle => 'Caregivers';
+
+  @override
+  String get caregiverImageDescription =>
+      'A caregiver helping an older adult organize medication';
+
+  @override
+  String get doseImageDescription =>
+      'A pill organizer and medication essentials';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get inviteCaregiver => 'Invite a caregiver';
+
+  @override
+  String get caregiverInviteDescription =>
+      'Create an invite code to connect with someone who helps manage your medication routine.';
+
+  @override
+  String get inviteCode => 'Invite code';
+
+  @override
+  String get generateInviteCode => 'Generate invite code';
+
+  @override
+  String get generatingInviteCode => 'Generating code…';
+
+  @override
+  String get codeCopied => 'Invite code copied';
+
+  @override
+  String get noLinkedCaregivers => 'No caregivers connected yet';
+
+  @override
+  String get caregiverConnectionHelp =>
+      'Connected caregivers will appear here when the service is available.';
+
+  @override
+  String get recentCaregiverAlerts => 'Recent caregiver alerts';
+
+  @override
+  String get noCaregiverAlerts => 'No caregiver alerts yet';
+
+  @override
+  String get caregiverAlertsHelp =>
+      'Alerts will appear here when caregiver notifications are available.';
+
+  @override
+  String get inviteGenerationFailed => 'Could not create an invite code';
+
+  @override
+  String get cloudSyncComplete => 'Sync completed';
+
+  @override
+  String get cloudSyncFailed => 'Sync could not be completed';
 
   @override
   String get medications => 'Medications';
 
   @override
   String get inventory => 'Inventory';
+
+  @override
+  String get editStock => 'Edit Stock';
 
   @override
   String get settings => 'Settings';
@@ -57,10 +137,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doseUnit => 'Dose Unit';
 
   @override
+  String get medicationFormPrompt => 'Choose the medicine form';
+
+  @override
+  String get doseUnitPrompt => 'Choose how the dose is measured';
+
+  @override
+  String get formTablet => 'Tablet';
+
+  @override
+  String get formCapsule => 'Capsule';
+
+  @override
+  String get formSyrup => 'Syrup';
+
+  @override
+  String get formDrops => 'Drops';
+
+  @override
+  String get formInhaler => 'Inhaler';
+
+  @override
+  String get formInjection => 'Injection';
+
+  @override
+  String get formCream => 'Cream';
+
+  @override
+  String get formOther => 'Other';
+
+  @override
+  String get unitTablets => 'Tablets';
+
+  @override
+  String get unitCapsules => 'Capsules';
+
+  @override
+  String get unitMilliliters => 'mL';
+
+  @override
+  String get unitDrops => 'Drops';
+
+  @override
+  String get unitPuffs => 'Puffs';
+
+  @override
+  String get unitApplications => 'Applications';
+
+  @override
   String get scheduleBuilder => 'Schedule Builder';
 
   @override
   String get scheduleType => 'Schedule Type';
+
+  @override
+  String get scheduleGuideTitle => 'What this schedule means';
+
+  @override
+  String get scheduleHelpDaily => 'Repeats at every selected time, every day.';
+
+  @override
+  String get scheduleHelpWeekdays => 'Repeats only on the weekdays you select.';
+
+  @override
+  String get scheduleHelpEveryHours =>
+      'Repeats after a fixed number of hours, starting from the first dose time.';
+
+  @override
+  String get scheduleHelpEveryDays =>
+      'Repeats on a chosen number of days, at the selected times.';
+
+  @override
+  String get scheduleHelpCycle =>
+      'Alternates between treatment days and break days, then starts again.';
+
+  @override
+  String get scheduleHelpAsNeeded =>
+      'No automatic alarms. Record each dose when needed and keep the minimum gap between doses.';
+
+  @override
+  String get scheduleHelpSelectedDates =>
+      'Only the dates and times you add below will be scheduled.';
 
   @override
   String get selectedDatesSchedule => 'Specific dates and times';
@@ -94,6 +251,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchMedications => 'Search medications';
+
+  @override
+  String get listScheduleLabel => 'Schedule';
+
+  @override
+  String get listScheduleUnavailable => 'Schedule unavailable';
+
+  @override
+  String get listNoSchedule => 'No schedule set';
+
+  @override
+  String get listStockLabel => 'Stock';
+
+  @override
+  String get listStockUnavailable => 'Stock status unavailable';
+
+  @override
+  String get listInventoryNotTracked => 'Stock not tracked';
+
+  @override
+  String get listLowStock => 'Low stock';
+
+  @override
+  String get listStockAvailable => 'In stock';
+
+  @override
+  String get stockUpdated => 'Stock updated';
+
+  @override
+  String get invalidStockValue => 'Enter a valid stock amount (zero or more).';
+
+  @override
+  String listScheduleDaily(String times) {
+    return 'Daily · $times';
+  }
+
+  @override
+  String listScheduleWeekdays(String days, String times) {
+    return '$days · $times';
+  }
+
+  @override
+  String listScheduleEveryHours(int hours) {
+    return 'Every $hours hours';
+  }
+
+  @override
+  String listScheduleEveryDays(int days, String times) {
+    return 'Every $days days · $times';
+  }
+
+  @override
+  String listScheduleCycle(int onDays, int offDays, String times) {
+    return '$onDays days on · $offDays days off · $times';
+  }
+
+  @override
+  String listScheduleAsNeeded(int hours) {
+    return 'As needed · ${hours}h between doses';
+  }
+
+  @override
+  String listScheduleSelectedDates(int count) {
+    return '$count scheduled doses';
+  }
 
   @override
   String get deleteMedication => 'Delete medication';
@@ -207,6 +429,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentStock => 'Current Stock Quantity';
 
   @override
+  String get dashboardLowStockTitle => 'Running low';
+
+  @override
+  String get dashboardLowStockDescription =>
+      'These medicines are at or below their refill threshold.';
+
+  @override
+  String dashboardStockAmount(String quantity, String unit, String threshold) {
+    return '$quantity $unit left · alert at $threshold';
+  }
+
+  @override
+  String get dashboardManageStock => 'Manage stock';
+
+  @override
+  String get dashboardStockCheckUnavailable =>
+      'Medication stock could not be checked.';
+
+  @override
+  String get dashboardRetryStockCheck => 'Retry stock check';
+
+  @override
+  String dashboardMoreLowStock(int count) {
+    return '+$count more';
+  }
+
+  @override
   String get lowStockThreshold => 'Low Stock Alert Level';
 
   @override
@@ -223,9 +472,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inventoryAndStock => 'Inventory & Stock';
-
-  @override
-  String get editStock => 'Edit Stock';
 
   @override
   String get saveStock => 'Save Stock';
@@ -506,8 +752,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backgroundSettingsGuide => 'Background Settings Guide';
 
   @override
-  String get detectedManufacturer => 'Detected Device Manufacturer';
+  String get manufacturerInstructions => 'Manufacturer Specific Instructions';
 
   @override
-  String get manufacturerInstructions => 'Manufacturer Specific Instructions';
+  String get medCabinetTitle => 'Medication Cabinet';
+
+  @override
+  String get medCabinetSubtitle => 'Medicines & Inventory';
+
+  @override
+  String medsRegisteredCount(int count) {
+    return '$count registered medications';
+  }
+
+  @override
+  String stockAlertCount(int count) {
+    return 'Stock alert ($count)';
+  }
+
+  @override
+  String get searchMedicineHint => 'Search medicine name...';
+
+  @override
+  String get voiceSearch => 'Voice search';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterDaily => 'Daily';
+
+  @override
+  String get filterAsNeeded => 'As Needed';
+
+  @override
+  String get filterLowStock => 'Low Stock';
+
+  @override
+  String get scheduledTime => 'Scheduled Time';
+
+  @override
+  String get medType => 'Medication Type';
+
+  @override
+  String get stockStatus => 'Stock Status';
+
+  @override
+  String get stockStable => 'Available & Stable';
+
+  @override
+  String get refillRequest => 'Request Refill';
+
+  @override
+  String get refillSent => 'Refill request sent to partner pharmacy';
+
+  @override
+  String remainingPillsOnly(String count) {
+    return 'Remaining: $count only';
+  }
+
+  @override
+  String get remainingDaysAlert => 'Low supply! Please reorder soon';
+
+  @override
+  String get monthlyDeliveryTitle => 'Monthly Medication Delivery';
+
+  @override
+  String get monthlyDeliveryDesc =>
+      'Your health caregiver can arrange home delivery for chronic condition medicines before they run out.';
+
+  @override
+  String get addNewMedicationButton => 'Add New Medication';
+
+  @override
+  String get recordDose => 'Record Dose';
+
+  @override
+  String get doseRecordedSuccess => 'Dose recorded successfully';
 }

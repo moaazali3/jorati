@@ -22,6 +22,46 @@ enum ScheduleType {
   selectedDates,
 }
 
+enum _MedicationForm {
+  tablet,
+  capsule,
+  syrup,
+  drops,
+  inhaler,
+  injection,
+  cream,
+  other,
+}
+
+enum _DoseUnit {
+  tablets,
+  capsules,
+  milliliters,
+  drops,
+  puffs,
+  applications,
+  other,
+}
+
+const _formValues = <_MedicationForm, String>{
+  _MedicationForm.tablet: 'Tablet',
+  _MedicationForm.capsule: 'Capsule',
+  _MedicationForm.syrup: 'Syrup',
+  _MedicationForm.drops: 'Drops',
+  _MedicationForm.inhaler: 'Inhaler',
+  _MedicationForm.injection: 'Injection',
+  _MedicationForm.cream: 'Cream',
+};
+
+const _unitValues = <_DoseUnit, String>{
+  _DoseUnit.tablets: 'tablets',
+  _DoseUnit.capsules: 'capsules',
+  _DoseUnit.milliliters: 'mL',
+  _DoseUnit.drops: 'drops',
+  _DoseUnit.puffs: 'puffs',
+  _DoseUnit.applications: 'applications',
+};
+
 class AddEditMedicationScreen extends StatefulWidget {
   const AddEditMedicationScreen({super.key, this.medicationId});
 
@@ -35,10 +75,10 @@ class AddEditMedicationScreen extends StatefulWidget {
 class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
-  final _formController = TextEditingController();
+  final _formController = TextEditingController(text: 'Tablet');
   final _strengthController = TextEditingController();
   final _doseAmountController = TextEditingController(text: '1');
-  final _doseUnitController = TextEditingController();
+  final _doseUnitController = TextEditingController(text: 'tablets');
   final _notesController = TextEditingController();
   final _instructionsController = TextEditingController();
   final _photoPathController = TextEditingController();
@@ -64,6 +104,9 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
 
   bool _isLoadingMedication = false;
   bool _isSaving = false;
+  int _activeStep = 0;
+  _MedicationForm _selectedForm = _MedicationForm.tablet;
+  _DoseUnit _selectedDoseUnit = _DoseUnit.tablets;
   Medication? _existingMedication;
 
   @override
@@ -72,6 +115,249 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
     if (widget.medicationId != null) {
       unawaited(_loadExistingMedication(widget.medicationId!));
     }
+  }
+
+  _MedicationForm _formFromValue(String value) {
+    final normalized = value.trim().toLowerCase();
+    return switch (normalized) {
+      'tablet' ||
+      'tablets' ||
+      'pill' ||
+      'pills' ||
+      'قرص' ||
+      'أقراص' => _MedicationForm.tablet,
+      'capsule' ||
+      'capsules' ||
+      'كبسولة' ||
+      'كبسولات' => _MedicationForm.capsule,
+      'syrup' || 'liquid' || 'شراب' => _MedicationForm.syrup,
+      'drop' || 'drops' || 'قطرة' || 'نقط' => _MedicationForm.drops,
+      'inhaler' || 'puff' || 'puffs' || 'بخاخ' => _MedicationForm.inhaler,
+      'injection' || 'حقن' || 'إبرة' => _MedicationForm.injection,
+      'cream' || 'ointment' || 'كريم' || 'مرهم' => _MedicationForm.cream,
+      _ => _MedicationForm.other,
+    };
+  }
+
+  _DoseUnit _unitFromValue(String value) {
+    final normalized = value.trim().toLowerCase();
+    return switch (normalized) {
+      'tablet' ||
+      'tablets' ||
+      'pill' ||
+      'pills' ||
+      'قرص' ||
+      'أقراص' => _DoseUnit.tablets,
+      'capsule' || 'capsules' || 'كبسولة' || 'كبسولات' => _DoseUnit.capsules,
+      'ml' || 'milliliter' || 'milliliters' || 'مل' => _DoseUnit.milliliters,
+      'drop' || 'drops' || 'قطرة' || 'نقط' => _DoseUnit.drops,
+      'puff' || 'puffs' || 'بخة' || 'بخات' => _DoseUnit.puffs,
+      'application' ||
+      'applications' ||
+      'مرة استخدام' ||
+      'مرات استخدام' => _DoseUnit.applications,
+      _ => _DoseUnit.other,
+    };
+  }
+
+  void _selectMedicationForm(_MedicationForm form) {
+    setState(() {
+      _selectedForm = form;
+      if (form == _MedicationForm.other) {
+        _formController.clear();
+        return;
+      }
+
+      _formController.text = _formValues[form]!;
+      if (_selectedDoseUnit != _DoseUnit.other) {
+        final suggestedUnit = switch (form) {
+          _MedicationForm.tablet => _DoseUnit.tablets,
+          _MedicationForm.capsule => _DoseUnit.capsules,
+          _MedicationForm.syrup ||
+          _MedicationForm.injection => _DoseUnit.milliliters,
+          _MedicationForm.drops => _DoseUnit.drops,
+          _MedicationForm.inhaler => _DoseUnit.puffs,
+          _MedicationForm.cream => _DoseUnit.applications,
+          _MedicationForm.other => _selectedDoseUnit,
+        };
+        _selectedDoseUnit = suggestedUnit;
+        _doseUnitController.text = _unitValues[suggestedUnit]!;
+      }
+    });
+  }
+
+  void _selectDoseUnit(_DoseUnit unit) {
+    setState(() {
+      _selectedDoseUnit = unit;
+      if (unit == _DoseUnit.other) {
+        _doseUnitController.clear();
+      } else {
+        _doseUnitController.text = _unitValues[unit]!;
+      }
+    });
+  }
+
+  String _formLabel(AppLocalizations l10n, _MedicationForm form) =>
+      switch (form) {
+        _MedicationForm.tablet => l10n.formTablet,
+        _MedicationForm.capsule => l10n.formCapsule,
+        _MedicationForm.syrup => l10n.formSyrup,
+        _MedicationForm.drops => l10n.formDrops,
+        _MedicationForm.inhaler => l10n.formInhaler,
+        _MedicationForm.injection => l10n.formInjection,
+        _MedicationForm.cream => l10n.formCream,
+        _MedicationForm.other => l10n.formOther,
+      };
+
+  String _unitLabel(AppLocalizations l10n, _DoseUnit unit) => switch (unit) {
+    _DoseUnit.tablets => l10n.unitTablets,
+    _DoseUnit.capsules => l10n.unitCapsules,
+    _DoseUnit.milliliters => l10n.unitMilliliters,
+    _DoseUnit.drops => l10n.unitDrops,
+    _DoseUnit.puffs => l10n.unitPuffs,
+    _DoseUnit.applications => l10n.unitApplications,
+    _DoseUnit.other => l10n.formOther,
+  };
+
+  Widget _buildMedicationFormPicker(AppLocalizations l10n) {
+    final colors = Theme.of(context).colorScheme;
+    const forms = _MedicationForm.values;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.medicationFormPrompt,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        const SizedBox(height: 10),
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: forms.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 4,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            childAspectRatio: 1.12,
+          ),
+          itemBuilder: (context, index) {
+            final form = forms[index];
+            final selected = _selectedForm == form;
+            return Semantics(
+              button: true,
+              selected: selected,
+              label: _formLabel(l10n, form),
+              child: Material(
+                color: selected ? colors.secondaryContainer : colors.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: BorderSide(
+                    color: selected ? colors.primary : colors.outlineVariant,
+                    width: selected ? 2 : 1,
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => _selectMedicationForm(form),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 7,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _formIcon(
+                          form,
+                          selected ? colors.primary : colors.onSurfaceVariant,
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          _formLabel(l10n, form),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                fontWeight: selected
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _formIcon(_MedicationForm form, Color color) {
+    if (form == _MedicationForm.tablet) {
+      return Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: color, width: 2),
+        ),
+        child: Center(child: Container(width: 16, height: 2, color: color)),
+      );
+    }
+    if (form == _MedicationForm.capsule) {
+      return Container(
+        width: 27,
+        height: 16,
+        decoration: BoxDecoration(
+          border: Border.all(color: color, width: 2),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Expanded(child: Container()),
+            Container(width: 1.5, color: color),
+            Expanded(child: Container()),
+          ],
+        ),
+      );
+    }
+    final icon = switch (form) {
+      _MedicationForm.syrup => Icons.medication_liquid_outlined,
+      _MedicationForm.drops => Icons.water_drop_outlined,
+      _MedicationForm.inhaler => Icons.air_rounded,
+      _MedicationForm.injection => Icons.vaccines_outlined,
+      _MedicationForm.cream => Icons.clean_hands_outlined,
+      _MedicationForm.other => Icons.more_horiz_rounded,
+      _ => Icons.medication_outlined,
+    };
+    return Icon(icon, size: 25, color: color);
+  }
+
+  Widget _buildDoseUnitPicker(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.doseUnitPrompt,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: _DoseUnit.values.map((unit) {
+            return ChoiceChip(
+              label: Text(_unitLabel(l10n, unit)),
+              selected: _selectedDoseUnit == unit,
+              onSelected: (_) => _selectDoseUnit(unit),
+            );
+          }).toList(),
+        ),
+      ],
+    );
   }
 
   Future<void> _loadExistingMedication(String id) async {
@@ -89,9 +375,11 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
           _existingMedication = med;
           _nameController.text = med.name;
           _formController.text = med.form;
+          _selectedForm = _formFromValue(med.form);
           _strengthController.text = med.strength;
           _doseAmountController.text = med.doseAmount.toString();
           _doseUnitController.text = med.doseUnit;
+          _selectedDoseUnit = _unitFromValue(med.doseUnit);
           _notesController.text = med.notes ?? '';
           _instructionsController.text = med.instructions ?? '';
           _photoPathController.text = med.photoPath ?? '';
@@ -466,209 +754,257 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _buildSectionHeader(l10n.medicationName),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _nameController,
-                      decoration: InputDecoration(
-                        labelText: '${l10n.medicationName} *',
-                        hintText: 'Paracetamol',
-                      ),
-                      validator: (v) => v == null || v.trim().isEmpty
-                          ? l10n.medicationNameRequired
-                          : null,
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextFormField(
-                            controller: _formController,
-                            decoration: InputDecoration(
-                              labelText: l10n.form,
-                              hintText: 'Tablet, Capsule, Syrup',
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: TextFormField(
-                            controller: _strengthController,
-                            decoration: InputDecoration(
-                              labelText: l10n.strength,
-                              hintText: '500mg, 10ml',
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextFormField(
-                            controller: _doseAmountController,
-                            keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              labelText: l10n.doseAmount,
-                              hintText: '1',
-                            ),
-                            validator: (v) {
-                              if (v != null && v.isNotEmpty) {
-                                final amount = double.tryParse(v);
-                                if (amount == null || amount <= 0) {
-                                  return l10n.invalidDoseAmount;
-                                }
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: TextFormField(
-                            controller: _doseUnitController,
-                            decoration: InputDecoration(
-                              labelText: l10n.doseUnit,
-                              hintText: 'pill, ml, puff',
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 24),
-                    _buildSectionHeader(l10n.scheduleBuilder),
-                    const SizedBox(height: 12),
-
-                    DropdownButtonFormField<ScheduleType>(
-                      initialValue: _scheduleType,
-                      decoration: InputDecoration(
-                        labelText: l10n.scheduleType,
-                      ),
-                      items: [
-                        DropdownMenuItem(
-                          value: ScheduleType.dailyTimes,
-                          child: Text(l10n.dailyTimes),
-                        ),
-                        DropdownMenuItem(
-                          value: ScheduleType.specificWeekdays,
-                          child: Text(l10n.specificWeekdays),
-                        ),
-                        DropdownMenuItem(
-                          value: ScheduleType.everyXHours,
-                          child: Text(l10n.everyXHours),
-                        ),
-                        DropdownMenuItem(
-                          value: ScheduleType.everyXDays,
-                          child: Text(l10n.everyXDays),
-                        ),
-                        DropdownMenuItem(
-                          value: ScheduleType.cyclePattern,
-                          child: Text(l10n.cyclePattern),
-                        ),
-                        DropdownMenuItem(
-                          value: ScheduleType.asNeeded,
-                          child: Text(l10n.asNeeded),
-                        ),
-                        DropdownMenuItem(
-                          value: ScheduleType.selectedDates,
-                          child: Text(l10n.selectedDatesSchedule),
-                        ),
-                      ],
-                      onChanged: (val) {
-                        if (val != null) {
-                          setState(() => _scheduleType = val);
-                        }
-                      },
-                    ),
-                    const SizedBox(height: 16),
-
-                    _buildScheduleSpecificFields(),
-
-                    const SizedBox(height: 16),
-
-                    if (_scheduleType != ScheduleType.selectedDates &&
-                        _scheduleType != ScheduleType.asNeeded)
-                      _buildOccurrenceSection(
-                        title: l10n.additionalOccurrences,
-                        occurrences: _additionalOccurrences,
-                        l10n: l10n,
-                      ),
-
-                    if (_scheduleType == ScheduleType.selectedDates)
-                      _buildOccurrenceSection(
-                        title: l10n.selectedOccurrences,
-                        occurrences: _selectedOccurrences,
-                        l10n: l10n,
-                      ),
-
-                    const SizedBox(height: 16),
-
-                    _buildStartAndEndDates(),
-
-                    const SizedBox(height: 24),
-                    _buildLivePreview(),
-
-                    const SizedBox(height: 24),
-                    SwitchListTile(
-                      title: Text(l10n.criticalMedication),
-                      subtitle: Text(l10n.criticalMedicationSub),
-                      value: _isCritical,
-                      onChanged: (val) => setState(() => _isCritical = val),
-                    ),
-                    const SizedBox(height: 12),
-                    ExpansionTile(
-                      tilePadding: EdgeInsets.zero,
-                      title: Text(l10n.optionalConfig),
-                      leading: const Icon(Icons.tune_rounded),
-                      childrenPadding: const EdgeInsets.only(bottom: 12),
-                      children: [
-                        Row(
+                    Card(
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(
-                              child: TextFormField(
-                                controller: _stockController,
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                  labelText: l10n.currentStock,
-                                  hintText: '30',
+                            Row(
+                              children: [
+                                Icon(
+                                  _activeStep == 0
+                                      ? Icons.medication_outlined
+                                      : Icons.event_repeat_outlined,
+                                  color: Theme.of(context).colorScheme.primary,
                                 ),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: TextFormField(
-                                controller: _lowStockThresholdController,
-                                keyboardType: TextInputType.number,
-                                decoration: InputDecoration(
-                                  labelText: l10n.lowStockThreshold,
-                                  hintText: '5',
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    _activeStep == 0
+                                        ? l10n.medicationDetailsStep
+                                        : l10n.scheduleStep,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleMedium,
+                                  ),
                                 ),
-                              ),
+                                Text('${_activeStep + 1} / 2'),
+                              ],
                             ),
+                            const SizedBox(height: 12),
+                            LinearProgressIndicator(
+                              value: _activeStep == 0 ? 0.5 : 1,
+                            ),
+                            if (_activeStep == 1) ...[
+                              const SizedBox(height: 8),
+                              TextButton.icon(
+                                onPressed: () =>
+                                    setState(() => _activeStep = 0),
+                                icon: const Icon(Icons.arrow_back_rounded),
+                                label: Text(l10n.medicationDetailsStep),
+                              ),
+                            ],
                           ],
                         ),
-                        const SizedBox(height: 12),
-                        TextFormField(
-                          controller: _notesController,
-                          maxLines: 2,
-                          decoration: InputDecoration(
-                            labelText: l10n.notes,
-                            hintText: l10n.notes,
-                          ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    if (_activeStep == 0) ...[
+                      _buildSectionHeader(l10n.medicationName),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _nameController,
+                        decoration: InputDecoration(
+                          labelText: '${l10n.medicationName} *',
+                          hintText: 'Paracetamol',
                         ),
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? l10n.medicationNameRequired
+                            : null,
+                        onChanged: (_) => setState(() {}),
+                      ),
+                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
+                      _buildMedicationFormPicker(l10n),
+                      if (_selectedForm == _MedicationForm.other) ...[
                         const SizedBox(height: 12),
                         TextFormField(
-                          controller: _photoPathController,
+                          controller: _formController,
                           decoration: InputDecoration(
-                            labelText: l10n.photoPath,
-                            hintText: l10n.photoPath,
+                            labelText: l10n.form,
+                            hintText: l10n.form,
                           ),
                         ),
                       ],
-                    ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _strengthController,
+                        decoration: InputDecoration(
+                          labelText: l10n.strength,
+                          hintText: '500 mg',
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _doseAmountController,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        decoration: InputDecoration(
+                          labelText: l10n.doseAmount,
+                          hintText: '1',
+                        ),
+                        validator: (v) {
+                          if (v != null && v.isNotEmpty) {
+                            final amount = double.tryParse(v);
+                            if (amount == null || amount <= 0) {
+                              return l10n.invalidDoseAmount;
+                            }
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      _buildDoseUnitPicker(l10n),
+                      if (_selectedDoseUnit == _DoseUnit.other) ...[
+                        const SizedBox(height: 8),
+                        TextFormField(
+                          controller: _doseUnitController,
+                          decoration: InputDecoration(
+                            labelText: l10n.doseUnit,
+                            hintText: l10n.doseUnit,
+                          ),
+                        ),
+                      ],
+
+                      const SizedBox(height: 24),
+                    ],
+                    if (_activeStep == 1) ...[
+                      _buildSectionHeader(l10n.scheduleBuilder),
+                      const SizedBox(height: 12),
+
+                      DropdownButtonFormField<ScheduleType>(
+                        initialValue: _scheduleType,
+                        decoration: InputDecoration(
+                          labelText: l10n.scheduleType,
+                        ),
+                        items: [
+                          DropdownMenuItem(
+                            value: ScheduleType.dailyTimes,
+                            child: Text(l10n.dailyTimes),
+                          ),
+                          DropdownMenuItem(
+                            value: ScheduleType.specificWeekdays,
+                            child: Text(l10n.specificWeekdays),
+                          ),
+                          DropdownMenuItem(
+                            value: ScheduleType.everyXHours,
+                            child: Text(l10n.everyXHours),
+                          ),
+                          DropdownMenuItem(
+                            value: ScheduleType.everyXDays,
+                            child: Text(l10n.everyXDays),
+                          ),
+                          DropdownMenuItem(
+                            value: ScheduleType.cyclePattern,
+                            child: Text(l10n.cyclePattern),
+                          ),
+                          DropdownMenuItem(
+                            value: ScheduleType.asNeeded,
+                            child: Text(l10n.asNeeded),
+                          ),
+                          DropdownMenuItem(
+                            value: ScheduleType.selectedDates,
+                            child: Text(l10n.selectedDatesSchedule),
+                          ),
+                        ],
+                        onChanged: (val) {
+                          if (val != null) {
+                            setState(() => _scheduleType = val);
+                          }
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      _buildScheduleGuidance(l10n),
+                      const SizedBox(height: 16),
+
+                      _buildScheduleSpecificFields(),
+
+                      const SizedBox(height: 16),
+
+                      if (_scheduleType != ScheduleType.selectedDates &&
+                          _scheduleType != ScheduleType.asNeeded)
+                        _buildOccurrenceSection(
+                          title: l10n.additionalOccurrences,
+                          occurrences: _additionalOccurrences,
+                          l10n: l10n,
+                        ),
+
+                      if (_scheduleType == ScheduleType.selectedDates)
+                        _buildOccurrenceSection(
+                          title: l10n.selectedOccurrences,
+                          occurrences: _selectedOccurrences,
+                          l10n: l10n,
+                        ),
+
+                      const SizedBox(height: 16),
+
+                      _buildStartAndEndDates(),
+
+                      const SizedBox(height: 24),
+                      _buildLivePreview(),
+
+                      const SizedBox(height: 24),
+                      SwitchListTile(
+                        title: Text(l10n.criticalMedication),
+                        subtitle: Text(l10n.criticalMedicationSub),
+                        value: _isCritical,
+                        onChanged: (val) => setState(() => _isCritical = val),
+                      ),
+                      const SizedBox(height: 12),
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        title: Text(l10n.optionalConfig),
+                        leading: const Icon(Icons.tune_rounded),
+                        childrenPadding: const EdgeInsets.only(bottom: 12),
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: TextFormField(
+                                  controller: _stockController,
+                                  keyboardType: TextInputType.number,
+                                  decoration: InputDecoration(
+                                    labelText: l10n.currentStock,
+                                    hintText: '30',
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: TextFormField(
+                                  controller: _lowStockThresholdController,
+                                  keyboardType: TextInputType.number,
+                                  decoration: InputDecoration(
+                                    labelText: l10n.lowStockThreshold,
+                                    hintText: '5',
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          TextFormField(
+                            controller: _notesController,
+                            maxLines: 2,
+                            decoration: InputDecoration(
+                              labelText: l10n.notes,
+                              hintText: l10n.notes,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          TextFormField(
+                            controller: _photoPathController,
+                            decoration: InputDecoration(
+                              labelText: l10n.photoPath,
+                              hintText: l10n.photoPath,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -690,14 +1026,16 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
               ),
             ],
           ),
-          child: ElevatedButton(
-            onPressed: _isSaving ? null : _onSave,
-            style: ElevatedButton.styleFrom(
+          child: FilledButton(
+            onPressed: _isSaving
+                ? null
+                : _activeStep == 0
+                ? _continueToSchedule
+                : _onSave,
+            style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              foregroundColor: Theme.of(context).colorScheme.onPrimary,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(999),
               ),
             ),
             child: _isSaving
@@ -709,11 +1047,22 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                       color: Theme.of(context).colorScheme.onPrimary,
                     ),
                   )
-                : Text(isEditing ? l10n.updateMedication : l10n.saveMedication),
+                : Text(
+                    _activeStep == 0
+                        ? l10n.nextStep
+                        : isEditing
+                        ? l10n.updateMedication
+                        : l10n.saveMedication,
+                  ),
           ),
         ),
       ),
     );
+  }
+
+  void _continueToSchedule() {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() => _activeStep = 1);
   }
 
   Widget _buildSectionHeader(String title) {
@@ -894,6 +1243,52 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
       case ScheduleType.selectedDates:
         return const SizedBox.shrink();
     }
+  }
+
+  Widget _buildScheduleGuidance(AppLocalizations l10n) {
+    final colors = Theme.of(context).colorScheme;
+    final description = switch (_scheduleType) {
+      ScheduleType.dailyTimes => l10n.scheduleHelpDaily,
+      ScheduleType.specificWeekdays => l10n.scheduleHelpWeekdays,
+      ScheduleType.everyXHours => l10n.scheduleHelpEveryHours,
+      ScheduleType.everyXDays => l10n.scheduleHelpEveryDays,
+      ScheduleType.cyclePattern => l10n.scheduleHelpCycle,
+      ScheduleType.asNeeded => l10n.scheduleHelpAsNeeded,
+      ScheduleType.selectedDates => l10n.scheduleHelpSelectedDates,
+    };
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.info_outline_rounded, color: colors.primary, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.scheduleGuideTitle,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  description,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   String _weekdayLabel(int day) {

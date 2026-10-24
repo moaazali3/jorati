@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Medication Reminder'**
+  /// **'Jor\'ati'**
   String get appTitle;
 
   /// No description provided for @today.
@@ -109,6 +109,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get today;
+
+  /// No description provided for @appointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get appointments;
+
+  /// No description provided for @caregivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregivers'**
+  String get caregivers;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @nextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get nextStep;
+
+  /// No description provided for @medicationDetailsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication details'**
+  String get medicationDetailsStep;
+
+  /// No description provided for @scheduleStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule and reminders'**
+  String get scheduleStep;
+
+  /// No description provided for @caregiverPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregivers'**
+  String get caregiverPageTitle;
+
+  /// No description provided for @caregiverImageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A caregiver helping an older adult organize medication'**
+  String get caregiverImageDescription;
+
+  /// No description provided for @doseImageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A pill organizer and medication essentials'**
+  String get doseImageDescription;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @inviteCaregiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a caregiver'**
+  String get inviteCaregiver;
+
+  /// No description provided for @caregiverInviteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an invite code to connect with someone who helps manage your medication routine.'**
+  String get caregiverInviteDescription;
+
+  /// No description provided for @inviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get inviteCode;
+
+  /// No description provided for @generateInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate invite code'**
+  String get generateInviteCode;
+
+  /// No description provided for @generatingInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating code…'**
+  String get generatingInviteCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code copied'**
+  String get codeCopied;
+
+  /// No description provided for @noLinkedCaregivers.
+  ///
+  /// In en, this message translates to:
+  /// **'No caregivers connected yet'**
+  String get noLinkedCaregivers;
+
+  /// No description provided for @caregiverConnectionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected caregivers will appear here when the service is available.'**
+  String get caregiverConnectionHelp;
+
+  /// No description provided for @recentCaregiverAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent caregiver alerts'**
+  String get recentCaregiverAlerts;
+
+  /// No description provided for @noCaregiverAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'No caregiver alerts yet'**
+  String get noCaregiverAlerts;
+
+  /// No description provided for @caregiverAlertsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts will appear here when caregiver notifications are available.'**
+  String get caregiverAlertsHelp;
+
+  /// No description provided for @inviteGenerationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create an invite code'**
+  String get inviteGenerationFailed;
+
+  /// No description provided for @cloudSyncComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync completed'**
+  String get cloudSyncComplete;
+
+  /// No description provided for @cloudSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync could not be completed'**
+  String get cloudSyncFailed;
 
   /// No description provided for @medications.
   ///
@@ -121,6 +265,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Inventory'**
   String get inventory;
+
+  /// No description provided for @editStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Stock'**
+  String get editStock;
 
   /// No description provided for @settings.
   ///
@@ -194,6 +344,102 @@ abstract class AppLocalizations {
   /// **'Dose Unit'**
   String get doseUnit;
 
+  /// No description provided for @medicationFormPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the medicine form'**
+  String get medicationFormPrompt;
+
+  /// No description provided for @doseUnitPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the dose is measured'**
+  String get doseUnitPrompt;
+
+  /// No description provided for @formTablet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet'**
+  String get formTablet;
+
+  /// No description provided for @formCapsule.
+  ///
+  /// In en, this message translates to:
+  /// **'Capsule'**
+  String get formCapsule;
+
+  /// No description provided for @formSyrup.
+  ///
+  /// In en, this message translates to:
+  /// **'Syrup'**
+  String get formSyrup;
+
+  /// No description provided for @formDrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Drops'**
+  String get formDrops;
+
+  /// No description provided for @formInhaler.
+  ///
+  /// In en, this message translates to:
+  /// **'Inhaler'**
+  String get formInhaler;
+
+  /// No description provided for @formInjection.
+  ///
+  /// In en, this message translates to:
+  /// **'Injection'**
+  String get formInjection;
+
+  /// No description provided for @formCream.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream'**
+  String get formCream;
+
+  /// No description provided for @formOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get formOther;
+
+  /// No description provided for @unitTablets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablets'**
+  String get unitTablets;
+
+  /// No description provided for @unitCapsules.
+  ///
+  /// In en, this message translates to:
+  /// **'Capsules'**
+  String get unitCapsules;
+
+  /// No description provided for @unitMilliliters.
+  ///
+  /// In en, this message translates to:
+  /// **'mL'**
+  String get unitMilliliters;
+
+  /// No description provided for @unitDrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Drops'**
+  String get unitDrops;
+
+  /// No description provided for @unitPuffs.
+  ///
+  /// In en, this message translates to:
+  /// **'Puffs'**
+  String get unitPuffs;
+
+  /// No description provided for @unitApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get unitApplications;
+
   /// No description provided for @scheduleBuilder.
   ///
   /// In en, this message translates to:
@@ -205,6 +451,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Schedule Type'**
   String get scheduleType;
+
+  /// No description provided for @scheduleGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What this schedule means'**
+  String get scheduleGuideTitle;
+
+  /// No description provided for @scheduleHelpDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats at every selected time, every day.'**
+  String get scheduleHelpDaily;
+
+  /// No description provided for @scheduleHelpWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats only on the weekdays you select.'**
+  String get scheduleHelpWeekdays;
+
+  /// No description provided for @scheduleHelpEveryHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats after a fixed number of hours, starting from the first dose time.'**
+  String get scheduleHelpEveryHours;
+
+  /// No description provided for @scheduleHelpEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats on a chosen number of days, at the selected times.'**
+  String get scheduleHelpEveryDays;
+
+  /// No description provided for @scheduleHelpCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternates between treatment days and break days, then starts again.'**
+  String get scheduleHelpCycle;
+
+  /// No description provided for @scheduleHelpAsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No automatic alarms. Record each dose when needed and keep the minimum gap between doses.'**
+  String get scheduleHelpAsNeeded;
+
+  /// No description provided for @scheduleHelpSelectedDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the dates and times you add below will be scheduled.'**
+  String get scheduleHelpSelectedDates;
 
   /// No description provided for @selectedDatesSchedule.
   ///
@@ -271,6 +565,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search medications'**
   String get searchMedications;
+
+  /// No description provided for @listScheduleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get listScheduleLabel;
+
+  /// No description provided for @listScheduleUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule unavailable'**
+  String get listScheduleUnavailable;
+
+  /// No description provided for @listNoSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'No schedule set'**
+  String get listNoSchedule;
+
+  /// No description provided for @listStockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get listStockLabel;
+
+  /// No description provided for @listStockUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock status unavailable'**
+  String get listStockUnavailable;
+
+  /// No description provided for @listInventoryNotTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock not tracked'**
+  String get listInventoryNotTracked;
+
+  /// No description provided for @listLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get listLowStock;
+
+  /// No description provided for @listStockAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get listStockAvailable;
+
+  /// No description provided for @stockUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock updated'**
+  String get stockUpdated;
+
+  /// No description provided for @invalidStockValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid stock amount (zero or more).'**
+  String get invalidStockValue;
+
+  /// No description provided for @listScheduleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily · {times}'**
+  String listScheduleDaily(String times);
+
+  /// No description provided for @listScheduleWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} · {times}'**
+  String listScheduleWeekdays(String days, String times);
+
+  /// No description provided for @listScheduleEveryHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {hours} hours'**
+  String listScheduleEveryHours(int hours);
+
+  /// No description provided for @listScheduleEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {days} days · {times}'**
+  String listScheduleEveryDays(int days, String times);
+
+  /// No description provided for @listScheduleCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'{onDays} days on · {offDays} days off · {times}'**
+  String listScheduleCycle(int onDays, int offDays, String times);
+
+  /// No description provided for @listScheduleAsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'As needed · {hours}h between doses'**
+  String listScheduleAsNeeded(int hours);
+
+  /// No description provided for @listScheduleSelectedDates.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} scheduled doses'**
+  String listScheduleSelectedDates(int count);
 
   /// No description provided for @deleteMedication.
   ///
@@ -482,6 +878,48 @@ abstract class AppLocalizations {
   /// **'Current Stock Quantity'**
   String get currentStock;
 
+  /// No description provided for @dashboardLowStockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get dashboardLowStockTitle;
+
+  /// No description provided for @dashboardLowStockDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'These medicines are at or below their refill threshold.'**
+  String get dashboardLowStockDescription;
+
+  /// No description provided for @dashboardStockAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {unit} left · alert at {threshold}'**
+  String dashboardStockAmount(String quantity, String unit, String threshold);
+
+  /// No description provided for @dashboardManageStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage stock'**
+  String get dashboardManageStock;
+
+  /// No description provided for @dashboardStockCheckUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication stock could not be checked.'**
+  String get dashboardStockCheckUnavailable;
+
+  /// No description provided for @dashboardRetryStockCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry stock check'**
+  String get dashboardRetryStockCheck;
+
+  /// No description provided for @dashboardMoreLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String dashboardMoreLowStock(int count);
+
   /// No description provided for @lowStockThreshold.
   ///
   /// In en, this message translates to:
@@ -517,12 +955,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Inventory & Stock'**
   String get inventoryAndStock;
-
-  /// No description provided for @editStock.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Stock'**
-  String get editStock;
 
   /// No description provided for @saveStock.
   ///
@@ -1028,17 +1460,149 @@ abstract class AppLocalizations {
   /// **'Background Settings Guide'**
   String get backgroundSettingsGuide;
 
-  /// No description provided for @detectedManufacturer.
-  ///
-  /// In en, this message translates to:
-  /// **'Detected Device Manufacturer'**
-  String get detectedManufacturer;
-
   /// No description provided for @manufacturerInstructions.
   ///
   /// In en, this message translates to:
   /// **'Manufacturer Specific Instructions'**
   String get manufacturerInstructions;
+
+  /// No description provided for @medCabinetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication Cabinet'**
+  String get medCabinetTitle;
+
+  /// No description provided for @medCabinetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines & Inventory'**
+  String get medCabinetSubtitle;
+
+  /// No description provided for @medsRegisteredCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} registered medications'**
+  String medsRegisteredCount(int count);
+
+  /// No description provided for @stockAlertCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock alert ({count})'**
+  String stockAlertCount(int count);
+
+  /// No description provided for @searchMedicineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search medicine name...'**
+  String get searchMedicineHint;
+
+  /// No description provided for @voiceSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice search'**
+  String get voiceSearch;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get filterDaily;
+
+  /// No description provided for @filterAsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'As Needed'**
+  String get filterAsNeeded;
+
+  /// No description provided for @filterLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get filterLowStock;
+
+  /// No description provided for @scheduledTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled Time'**
+  String get scheduledTime;
+
+  /// No description provided for @medType.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication Type'**
+  String get medType;
+
+  /// No description provided for @stockStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Status'**
+  String get stockStatus;
+
+  /// No description provided for @stockStable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available & Stable'**
+  String get stockStable;
+
+  /// No description provided for @refillRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Refill'**
+  String get refillRequest;
+
+  /// No description provided for @refillSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Refill request sent to partner pharmacy'**
+  String get refillSent;
+
+  /// No description provided for @remainingPillsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {count} only'**
+  String remainingPillsOnly(String count);
+
+  /// No description provided for @remainingDaysAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Low supply! Please reorder soon'**
+  String get remainingDaysAlert;
+
+  /// No description provided for @monthlyDeliveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Medication Delivery'**
+  String get monthlyDeliveryTitle;
+
+  /// No description provided for @monthlyDeliveryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health caregiver can arrange home delivery for chronic condition medicines before they run out.'**
+  String get monthlyDeliveryDesc;
+
+  /// No description provided for @addNewMedicationButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Medication'**
+  String get addNewMedicationButton;
+
+  /// No description provided for @recordDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Dose'**
+  String get recordDose;
+
+  /// No description provided for @doseRecordedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose recorded successfully'**
+  String get doseRecordedSuccess;
 }
 
 class _AppLocalizationsDelegate
