@@ -12,6 +12,8 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:medication_reminder/core/database/database.dart' as _i571;
+import 'package:medication_reminder/core/network/auth_token_manager.dart'
+    as _i567;
 import 'package:medication_reminder/core/network/dio_client.dart' as _i682;
 import 'package:medication_reminder/core/notifications/notification_service.dart'
     as _i684;
@@ -56,14 +58,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i340.DoseOccurrenceGenerator>(
         () => _i340.DoseOccurrenceGenerator());
     gh.singleton<_i571.AppDatabase>(() => _i571.AppDatabase());
-    gh.singleton<_i682.DioClient>(() => _i682.DioClient());
+    gh.singleton<_i567.AuthTokenManager>(() => _i567.AuthTokenManager());
     gh.singleton<_i684.NotificationService>(() => _i684.NotificationService());
     gh.singleton<_i779.ReliabilityChecker>(() => _i779.ReliabilityChecker());
     gh.singleton<_i165.SettingsCubit>(() => _i165.SettingsCubit());
     gh.lazySingleton<_i1001.Logger>(() => _i1001.AppLogger());
+    gh.singleton<_i682.DioClient>(
+        () => _i682.DioClient(gh<_i567.AuthTokenManager>()));
+    gh.lazySingleton<_i972.RemoteDataSource>(() => _i972.HttpRemoteDataSource(
+          gh<_i682.DioClient>(),
+          gh<_i567.AuthTokenManager>(),
+        ));
     gh.lazySingleton<_i79.Clock>(() => _i79.SystemClock());
-    gh.lazySingleton<_i972.RemoteDataSource>(
-        () => _i972.FakeRemoteDataSource());
     gh.lazySingleton<_i883.MedicationRepository>(() =>
         _i394.MedicationRepositoryImpl(database: gh<_i571.AppDatabase>()));
     gh.lazySingleton<_i311.DoseEventRepository>(

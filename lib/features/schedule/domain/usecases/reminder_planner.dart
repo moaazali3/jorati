@@ -35,9 +35,10 @@ class ReminderPlanner {
       (failure) => throw Exception('Failed to fetch medications: $failure'),
       (value) => value,
     );
-    final windowEnd = now.add(window);
+    final windowStart = DateTime(now.year, now.month, now.day);
+    final windowEnd = windowStart.add(window);
     final existingResult = await _doseEventRepository.getEventsForDateRange(
-      now,
+      windowStart,
       windowEnd,
     );
     final existingEvents = existingResult.fold(
@@ -64,7 +65,7 @@ class ReminderPlanner {
         continue;
       }
 
-      final occurrences = _generator.generate(schedule, now, windowEnd);
+      final occurrences = _generator.generate(schedule, windowStart, windowEnd);
       for (final occurrence in occurrences.take(limit)) {
         final eventId = '${medication.id}_${occurrence.toIso8601String()}';
         expectedEventIds.add(eventId);
@@ -89,21 +90,23 @@ class ReminderPlanner {
           );
         }
 
-        await _notificationService.scheduleDoseNotification(
-          id: notificationId,
-          title: medicationReminderTitle(medication.name, languageCode),
-          body: await medicationReminderBody(
-            medication.doseAmount,
-            medication.doseUnit,
-            languageCode,
-            occurrence,
-          ),
-          scheduledDate: occurrence,
-          channelId: medication.isCritical
-              ? 'meds_critical_v1'
-              : 'meds_normal_v1',
-          payload: eventId,
-        );
+        if (occurrence.isAfter(now)) {
+          await _notificationService.scheduleDoseNotification(
+            id: notificationId,
+            title: medicationReminderTitle(medication.name, languageCode),
+            body: await medicationReminderBody(
+              medication.doseAmount,
+              medication.doseUnit,
+              languageCode,
+              occurrence,
+            ),
+            scheduledDate: occurrence,
+            channelId: medication.isCritical
+                ? 'meds_critical_v1'
+                : 'meds_normal_v1',
+            payload: eventId,
+          );
+        }
       }
     }
 

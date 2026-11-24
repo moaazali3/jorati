@@ -24,14 +24,14 @@ class ShellScaffold extends StatelessWidget {
         label: l10n.today,
       ),
       NavigationDestination(
-        icon: const Icon(Icons.medication_outlined),
-        selectedIcon: const Icon(Icons.medication),
-        label: l10n.medications,
-      ),
-      NavigationDestination(
         icon: const Icon(Icons.calendar_month_outlined),
         selectedIcon: const Icon(Icons.calendar_month),
         label: l10n.appointments,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.medication_outlined),
+        selectedIcon: const Icon(Icons.medication),
+        label: l10n.medications,
       ),
       NavigationDestination(
         icon: const Icon(Icons.people_outline_rounded),

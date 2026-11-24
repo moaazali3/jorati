@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medication_reminder/app/injection.dart';
+import 'package:medication_reminder/core/network/auth_token_manager.dart';
 import 'package:medication_reminder/features/sync/data/datasources/remote_data_source.dart';
 import 'package:medication_reminder/features/sync/domain/usecases/sync_worker.dart';
 import 'package:medication_reminder/l10n/app_localizations.dart';
@@ -17,12 +19,36 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
   String? _inviteCode;
   bool _syncing = false;
   bool _generatingInvite = false;
+  bool _acceptingInvite = false;
+  List<Map<String, dynamic>> _linkedPatients = [];
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadLinkedPatients());
+  }
+
+  Future<void> _loadLinkedPatients() async {
+    try {
+      final ds = getIt.isRegistered<RemoteDataSource>()
+          ? getIt<RemoteDataSource>()
+          : FakeRemoteDataSource();
+      final list = await ds.getCaregiverPatients();
+      if (mounted) {
+        setState(() => _linkedPatients = list);
+      }
+    } catch (_) {
+      // Offline or server not yet reached
+    }
+  }
 
   Future<void> _generateInvite() async {
     final l10n = AppLocalizations.of(context)!;
     setState(() => _generatingInvite = true);
     try {
-      final ds = getIt<RemoteDataSource>();
+      final ds = getIt.isRegistered<RemoteDataSource>()
+          ? getIt<RemoteDataSource>()
+          : FakeRemoteDataSource();
       final code = await ds.generateCaregiverInviteCode();
       if (mounted) setState(() => _inviteCode = code);
     } on Exception catch (error) {
@@ -36,6 +62,124 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
     }
   }
 
+  Future<void> _showAcceptInviteDialog() async {
+    final controller = TextEditingController();
+    final code = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('ربط مريض أو مرافق'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('أدخل رمز الدعوة المكون من 6 إلى 8 أحرف وأرقام:'),
+            const SizedBox(height: 12),
+            TextField(
+              controller: controller,
+              textCapitalization: TextCapitalization.characters,
+              decoration: const InputDecoration(
+                hintText: 'JR-XXX-XXX',
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, controller.text.trim()),
+            child: const Text('ربط الآن'),
+          ),
+        ],
+      ),
+    );
+
+    if (code == null || code.isEmpty) return;
+
+    setState(() => _acceptingInvite = true);
+    try {
+      final ds = getIt.isRegistered<RemoteDataSource>()
+          ? getIt<RemoteDataSource>()
+          : FakeRemoteDataSource();
+      await ds.acceptCaregiverInvite(code);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('تم ربط الحساب بنجاح عبر رمز الدعوة!'),
+            backgroundColor: Color(0xFF005F49),
+          ),
+        );
+        unawaited(_loadLinkedPatients());
+      }
+    } on Exception catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('فشل ربط الدعوة: $error')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _acceptingInvite = false);
+    }
+  }
+
+  Future<void> _showServerConfigDialog() async {
+    final tokenManager = getIt.isRegistered<AuthTokenManager>()
+        ? getIt<AuthTokenManager>()
+        : AuthTokenManager();
+    final currentUrl = await tokenManager.getServerUrl();
+    if (!mounted) return;
+
+    final controller = TextEditingController(text: currentUrl);
+    final newUrl = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('إعدادات خادم الباك إند'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('عنوان السيرفر (Server URL):'),
+            const SizedBox(height: 8),
+            TextField(
+              controller: controller,
+              decoration: const InputDecoration(
+                hintText: 'http://10.0.2.2:5000',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'ملاحظة: للأندرويد إيموليتور استخدم http://10.0.2.2:5000\nللأجهزة الحقيقية استخدم عنوان IP جهازك المحلي.',
+              style: TextStyle(fontSize: 11, color: Colors.grey),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, controller.text.trim()),
+            child: const Text('حفظ'),
+          ),
+        ],
+      ),
+    );
+
+    if (newUrl != null && newUrl.isNotEmpty) {
+      await tokenManager.setServerUrl(newUrl);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('تم تحديث عنوان الخادم بنجاح!')),
+        );
+      }
+    }
+  }
+
   Future<void> _triggerSync() async {
     final l10n = AppLocalizations.of(context)!;
     setState(() => _syncing = true);
@@ -46,6 +190,7 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.cloudSyncComplete)),
         );
+        unawaited(_loadLinkedPatients());
       }
     } on Exception catch (error) {
       if (mounted) {
@@ -79,6 +224,11 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
       appBar: AppBar(
         title: Text(l10n.caregiverPageTitle),
         actions: [
+          IconButton(
+            tooltip: 'إعدادات الخادم',
+            onPressed: _showServerConfigDialog,
+            icon: const Icon(Icons.dns_outlined),
+          ),
           IconButton(
             tooltip: l10n.settings,
             onPressed: () => context.push('/settings'),
@@ -188,24 +338,37 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                             ),
                           ),
                         ] else ...[
-                          FilledButton.icon(
-                            onPressed: _generatingInvite
-                                ? null
-                                : _generateInvite,
-                            icon: _generatingInvite
-                                ? const SizedBox(
-                                    width: 18,
-                                    height: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : const Icon(Icons.person_add),
-                            label: Text(
-                              _generatingInvite
-                                  ? l10n.generatingInviteCode
-                                  : l10n.generateInviteCode,
-                            ),
+                          Wrap(
+                            spacing: 12,
+                            runSpacing: 10,
+                            children: [
+                              FilledButton.icon(
+                                onPressed: _generatingInvite
+                                    ? null
+                                    : _generateInvite,
+                                icon: _generatingInvite
+                                    ? const SizedBox(
+                                        width: 18,
+                                        height: 18,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      )
+                                    : const Icon(Icons.person_add),
+                                label: Text(
+                                  _generatingInvite
+                                      ? l10n.generatingInviteCode
+                                      : l10n.generateInviteCode,
+                                ),
+                              ),
+                              OutlinedButton.icon(
+                                onPressed: _acceptingInvite
+                                    ? null
+                                    : _showAcceptInviteDialog,
+                                icon: const Icon(Icons.link_rounded),
+                                label: const Text('ربط مريض (إدخال رمز)'),
+                              ),
+                            ],
                           ),
                         ],
                       ],
@@ -220,15 +383,53 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Card(
-                  child: ListTile(
-                    leading: const CircleAvatar(
-                      child: Icon(Icons.people_outline),
+                if (_linkedPatients.isEmpty)
+                  Card(
+                    child: ListTile(
+                      leading: const CircleAvatar(
+                        child: Icon(Icons.people_outline),
+                      ),
+                      title: Text(l10n.noLinkedCaregivers),
+                      subtitle: Text(l10n.caregiverConnectionHelp),
                     ),
-                    title: Text(l10n.noLinkedCaregivers),
-                    subtitle: Text(l10n.caregiverConnectionHelp),
+                  )
+                else
+                  ..._linkedPatients.map(
+                    (p) => Card(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: colors.primaryContainer,
+                          child: Icon(Icons.person, color: colors.primary),
+                        ),
+                        title: Text(
+                          p['fullName']?.toString() ?? 'مريض مرتبط',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(
+                          '${p['email'] ?? ''} • ${p['role'] ?? 'مرافق'}',
+                        ),
+                        trailing: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE8F5E9),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Text(
+                            'نشط وموثق',
+                            style: TextStyle(
+                              color: Color(0xFF2E7D32),
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
                 const SizedBox(height: 24),
                 Text(
                   l10n.recentCaregiverAlerts,

@@ -3,15 +3,16 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:medication_reminder/core/network/auth_token_manager.dart';
 
 @singleton
 class DioClient {
-  DioClient() {
+  DioClient(this._authTokenManager) {
     _dio = Dio(
       BaseOptions(
-        baseUrl: 'https://api.medicationreminder.example.com',
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
+        baseUrl: AuthTokenManager.getDefaultServerUrl(),
+        connectTimeout: const Duration(seconds: 12),
+        receiveTimeout: const Duration(seconds: 12),
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
@@ -21,10 +22,19 @@ class DioClient {
 
     _dio.interceptors.add(
       InterceptorsWrapper(
-        onRequest: (options, handler) {
-          options.headers['Authorization'] = 'Bearer fake_jwt_token';
+        onRequest: (options, handler) async {
+          final serverUrl = await _authTokenManager.getServerUrl();
+          if (options.baseUrl != serverUrl) {
+            options.baseUrl = serverUrl;
+          }
+
+          final token = await _authTokenManager.getToken();
+          if (token != null && token.isNotEmpty) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
+
           if (kDebugMode) {
-            log('Dio Request: ${options.method} ${options.uri}');
+            log('Dio Request: ${options.method} ${options.baseUrl}${options.path}');
           }
           return handler.next(options);
         },
@@ -38,16 +48,13 @@ class DioClient {
           if (kDebugMode) {
             log('Dio Error: ${error.message} on ${error.requestOptions.uri}');
           }
-          if (error.type == DioExceptionType.connectionTimeout ||
-              error.type == DioExceptionType.connectionError) {
-            log('Network error detected, scheduling retry...');
-          }
           return handler.next(error);
         },
       ),
     );
   }
 
+  final AuthTokenManager _authTokenManager;
   late final Dio _dio;
 
   Dio get instance => _dio;

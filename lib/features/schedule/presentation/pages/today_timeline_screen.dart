@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:medication_reminder/app/design_tokens.dart';
 import 'package:medication_reminder/app/injection.dart';
+import 'package:medication_reminder/core/utils/time_formatter.dart';
 import 'package:medication_reminder/features/medication/domain/entities/medication.dart';
 import 'package:medication_reminder/features/reliability/presentation/widgets/reliability_warning_banner.dart';
 import 'package:medication_reminder/features/schedule/domain/entities/dose_event.dart';
@@ -31,6 +32,14 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
 
   void _loadData() {
     _bloc.add(TodayScheduleEvent.loadTodayEvents(_selectedDate));
+  }
+
+  Future<void> _openAddMedication() async {
+    final result = await context.push<bool>('/medications/add') ?? false;
+    if (!mounted) return;
+    if (result) {
+      _loadData();
+    }
   }
 
   @override
@@ -62,14 +71,13 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
           ],
         ),
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => context.push('/medications/add'),
+          onPressed: _openAddMedication,
           icon: const Icon(Icons.add),
           label: Text(l10n.addMedication),
         ),
         body: Column(
           children: [
             _buildDateBar(l10n),
-            const ReliabilityWarningBanner(),
             Expanded(
               child: BlocBuilder<TodayScheduleBloc, TodayScheduleState>(
                 builder: (context, state) {
@@ -136,6 +144,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            const ReliabilityWarningBanner(),
                             if (nextEvent != null) ...[
                               AnimatedSwitcher(
                                 duration:
@@ -303,7 +312,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              event.localWallClock,
+              formatWallClock12h(context, event.localWallClock),
               style: Theme.of(context).textTheme.displaySmall?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: colors.onPrimary,
@@ -420,7 +429,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
             ),
             const SizedBox(height: 16),
             FilledButton.icon(
-              onPressed: () => context.push('/medications/add'),
+              onPressed: _openAddMedication,
               icon: const Icon(Icons.add_rounded),
               label: Text(l10n.addMedication),
             ),
@@ -465,116 +474,190 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
         statusLabel = l10n.pending;
     }
 
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final time12h = formatWallClock12h(context, event.localWallClock);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: isDark ? colors.surfaceContainer : Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: event.status == EventStatus.pending
+              ? colors.primary.withValues(alpha: 0.25)
+              : colors.outlineVariant.withValues(alpha: 0.6),
+          width: event.status == EventStatus.pending ? 1.4 : 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 72,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(top: 14, end: 8),
-              child: Text(
-                event.localWallClock,
-                textAlign: TextAlign.end,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                  fontWeight: FontWeight.w800,
-                  color: colors.onSurface,
+          // Header: Icon, Name & Dose, and 12-Hour Time Chip
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  Icons.medication_rounded,
+                  color: statusColor,
+                  size: 24,
                 ),
               ),
-            ),
-          ),
-          SizedBox(
-            width: 28,
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                const SizedBox(height: 17),
-                Container(
-                  width: 14,
-                  height: 14,
-                  decoration: BoxDecoration(
-                    color: statusColor,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: colors.surface, width: 3),
-                  ),
-                ),
-                if (!isLast)
-                  Expanded(
-                    child: Center(
-                      child: SizedBox(
-                        width: 2,
-                        child: ColoredBox(color: colors.outlineVariant),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      medication?.name ?? l10n.medicationUnavailable,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                  ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    medication?.name ?? l10n.medicationUnavailable,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  if (medication != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 3),
-                      child: Text(
-                        '${medication.doseAmount} ${medication.doseUnit}',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    if (medication != null) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        '${medication.doseAmount} ${medication.doseUnit}${medication.strength.isNotEmpty ? ' · ${medication.strength}' : ''}',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
                           color: colors.onSurfaceVariant,
                         ),
                       ),
-                    ),
-                  const SizedBox(height: 7),
-                  Row(
-                    children: [
-                      Icon(statusIcon, size: 18, color: statusColor),
-                      const SizedBox(width: 6),
-                      Text(
-                        statusLabel,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: statusColor,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
                     ],
-                  ),
-                  if (event.status == EventStatus.pending) ...[
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        OutlinedButton(
-                          onPressed: () => _bloc.add(
-                            TodayScheduleEvent.updateStatus(
-                              eventId: event.id,
-                              status: EventStatus.skipped,
-                            ),
-                          ),
-                          child: Text(l10n.skip),
-                        ),
-                        FilledButton.tonalIcon(
-                          onPressed: () => _bloc.add(
-                            TodayScheduleEvent.updateStatus(
-                              eventId: event.id,
-                              status: EventStatus.taken,
-                            ),
-                          ),
-                          icon: const Icon(Icons.check_rounded),
-                          label: Text(l10n.taken),
-                        ),
-                      ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              // 12-Hour Time Chip
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.access_time_rounded,
+                      size: 14,
+                      color: colors.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      time12h,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: colors.onSurface,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
                   ],
-                ],
+                ),
               ),
-            ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          // Status Chip and Actions
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(statusIcon, size: 15, color: statusColor),
+                    const SizedBox(width: 5),
+                    Text(
+                      statusLabel,
+                      style: TextStyle(
+                        color: statusColor,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              if (event.status == EventStatus.pending) ...[
+                OutlinedButton.icon(
+                  onPressed: () => _bloc.add(
+                    TodayScheduleEvent.updateStatus(
+                      eventId: event.id,
+                      status: EventStatus.skipped,
+                    ),
+                  ),
+                  icon: const Icon(Icons.close_rounded, size: 16, color: Color(0xFFDC2626)),
+                  label: Text(
+                    l10n.skip,
+                    style: const TextStyle(
+                      color: Color(0xFFDC2626),
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    minimumSize: const Size(0, 36),
+                    side: BorderSide(
+                      color: isDark ? const Color(0xFF7F1D1D) : const Color(0xFFFECACA),
+                    ),
+                    backgroundColor: isDark
+                        ? const Color(0xFF450A0A).withValues(alpha: 0.3)
+                        : const Color(0xFFFEF2F2),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                FilledButton.tonalIcon(
+                  onPressed: () => _bloc.add(
+                    TodayScheduleEvent.updateStatus(
+                      eventId: event.id,
+                      status: EventStatus.taken,
+                    ),
+                  ),
+                  icon: const Icon(Icons.check_rounded, size: 18),
+                  label: Text(
+                    l10n.taken,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF005F49),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    minimumSize: const Size(0, 36),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
         ],
       ),

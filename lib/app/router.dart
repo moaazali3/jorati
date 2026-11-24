@@ -63,10 +63,10 @@ GoRouter _createRouter(String initialLocation) => GoRouter(
       builder: (context, state, child) {
         var index = 0;
         final location = state.uri.toString();
-        if (location.startsWith('/medications') ||
-            location.startsWith('/inventory')) {
+        if (location.startsWith('/schedule')) {
           index = 1;
-        } else if (location.startsWith('/schedule')) {
+        } else if (location.startsWith('/medications') ||
+            location.startsWith('/inventory')) {
           index = 2;
         } else if (location.startsWith('/caregivers') ||
             location.startsWith('/settings')) {
@@ -79,9 +79,9 @@ GoRouter _createRouter(String initialLocation) => GoRouter(
               case 0:
                 context.go('/home');
               case 1:
-                context.go('/medications');
-              case 2:
                 context.go('/schedule');
+              case 2:
+                context.go('/medications');
               case 3:
                 context.go('/caregivers');
             }

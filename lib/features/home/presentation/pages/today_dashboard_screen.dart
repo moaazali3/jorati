@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:medication_reminder/app/injection.dart';
+import 'package:medication_reminder/core/utils/time_formatter.dart';
 import 'package:medication_reminder/features/medication/domain/entities/medication.dart';
 import 'package:medication_reminder/features/medication/domain/repositories/medication_repository.dart';
 import 'package:medication_reminder/features/schedule/domain/entities/dose_event.dart';
@@ -49,58 +50,81 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
     setState(() => _inventoryFuture = _loadInventory());
   }
 
+  Future<void> _openAddMedication() async {
+    final result = await context.push<bool>('/medications/add') ?? false;
+    if (!mounted) return;
+    if (result) {
+      await _refreshDashboard();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
     final todayFormatted = DateFormat.yMMMMEEEEd(locale).format(DateTime.now());
     final userName = context.watch<SettingsCubit>().state.userName;
+    final hour = DateTime.now().hour;
+    final String greeting;
+    if (userName.isNotEmpty) {
+      greeting = (hour < 12)
+          ? l10n.greetingWithName(userName)
+          : l10n.greetingWithNameAfternoon(userName);
+    } else {
+      greeting = (hour < 12) ? l10n.greetingMorning : l10n.greetingEvening;
+    }
 
     return BlocProvider.value(
       value: _bloc,
       child: Scaffold(
         appBar: AppBar(
           title: Row(
-            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 38,
-                height: 38,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF005F49),
                   borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF005F49).withValues(alpha: 0.25),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(
+                  'assets/brand/jorati_mark.png',
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => const Icon(
+                    Icons.medication_rounded,
+                    color: Color(0xFF005F49),
+                    size: 26,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      greeting,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      todayFormatted,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                 ),
-                child: const Icon(
-                  Icons.medication_rounded,
-                  color: Colors.white,
-                  size: 22,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    l10n.today,
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
-                  ),
-                  Text(
-                    l10n.appTitle,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
               ),
             ],
           ),
@@ -118,7 +142,7 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
           ],
         ),
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => context.push('/medications/add'),
+          onPressed: _openAddMedication,
           icon: const Icon(Icons.add_rounded),
           label: Text(l10n.addMedication),
           backgroundColor: const Color(0xFF005F49),
@@ -157,21 +181,14 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 104),
                   children: [
-                    // 1. Senior Greeting & Offline Status Badge
-                    _SeniorGreetingBar(
-                      todayFormatted: todayFormatted,
-                      userName: userName,
-                    ),
-                    const SizedBox(height: 16),
-
-                    // 2. Radial Percentage Progress Card
+                    // 1. Radial Percentage Progress Card
                     _ProgressCard(
                       taken: taken,
                       total: events.length,
                     ),
                     const SizedBox(height: 16),
 
-                    // 3. Low Stock Notice Card
+                    // 2. Low Stock Notice Card
                     _LowStockSection(
                       inventoryFuture: _inventoryFuture,
                       medications: medications,
@@ -181,7 +198,7 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
                       ),
                     ),
 
-                    // 4. Hero Active Next Dose Card
+                    // 3. Hero Active Next Dose Card
                     if (next != null) ...[
                       const SizedBox(height: 16),
                       _SectionHeader(
@@ -248,13 +265,7 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
                       ),
                     ],
 
-                    // 5. Caregiver Sync Bar
-                    const SizedBox(height: 16),
-                    _CaregiverSyncBar(
-                      onTapAddCaregiver: () => context.push('/caregivers'),
-                    ),
-
-                    // 6. Upcoming Doses List
+                    // 4. Upcoming Doses List
                     const SizedBox(height: 24),
                     _SectionHeader(
                       title: l10n.upcomingDosesHeading,
@@ -265,7 +276,7 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
                     ),
                     const SizedBox(height: 8),
                     if (events.isEmpty)
-                      _EmptyToday(onAdd: () => context.push('/medications/add'))
+                      _EmptyToday(onAdd: _openAddMedication)
                     else
                       ...events.map(
                         (event) => _DosePreview(
@@ -293,105 +304,7 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
 }
 
 // ==========================================
-// 1. Senior Greeting & Offline Status Bar
-// ==========================================
-class _SeniorGreetingBar extends StatelessWidget {
-  const _SeniorGreetingBar({
-    required this.todayFormatted,
-    required this.userName,
-  });
-  final String todayFormatted;
-  final String userName;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final hour = DateTime.now().hour;
-    final String greeting;
-    if (userName.isNotEmpty) {
-      greeting = (hour < 12)
-          ? l10n.greetingWithName(userName)
-          : l10n.greetingWithNameAfternoon(userName);
-    } else {
-      greeting = (hour < 12)
-          ? '${l10n.greetingMorning} 🌸'
-          : '${l10n.greetingEvening} 🌸';
-    }
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                greeting,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 20,
-                  color: colors.onSurface,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  Icon(
-                    Icons.calendar_today_rounded,
-                    size: 14,
-                    color: colors.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    todayFormatted,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colors.onSurfaceVariant,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 8),
-        // Offline badge
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: const Color(0xFFE0F2FE),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFBAE6FD)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.wifi_off_rounded,
-                size: 14,
-                color: Color(0xFF0369A1),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                l10n.worksOffline,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF0369A1),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ==========================================
-// 2. Radial Percentage Progress Card
+// 1. Radial Percentage Progress Card
 // ==========================================
 class _ProgressCard extends StatelessWidget {
   const _ProgressCard({required this.taken, required this.total});
@@ -580,11 +493,8 @@ class _HeroNextDoseCard extends StatelessWidget {
                           const SizedBox(width: 6),
                           Text(
                             isFuture
-                                ? l10n.heroNextDoseHeader(
-                                    difference.inMinutes,
-                                    event.localWallClock,
-                                  )
-                                : l10n.heroNextDoseDue(event.localWallClock),
+                                ? '${l10n.nextDose}: ${formatCountdownDuration(context, difference)} • ${formatWallClock12h(context, event.localWallClock)}'
+                                : l10n.heroNextDoseDue(formatWallClock12h(context, event.localWallClock)),
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -757,18 +667,28 @@ class _HeroNextDoseCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    TextButton.icon(
-                      onPressed: onSkip,
-                      icon: const Icon(
-                        Icons.close_rounded,
-                        size: 18,
-                        color: Color(0xFFDC2626),
-                      ),
-                      label: Text(
-                        l10n.skipDose,
-                        style: const TextStyle(
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: onSkip,
+                        icon: const Icon(
+                          Icons.close_rounded,
+                          size: 18,
                           color: Color(0xFFDC2626),
-                          fontWeight: FontWeight.w700,
+                        ),
+                        label: Text(
+                          l10n.skipDose,
+                          style: const TextStyle(
+                            color: Color(0xFFDC2626),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(46),
+                          side: const BorderSide(color: Color(0xFFFECACA)),
+                          backgroundColor: const Color(0xFFFEF2F2),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                       ),
                     ),
@@ -784,68 +704,7 @@ class _HeroNextDoseCard extends StatelessWidget {
 }
 
 // ==========================================
-// 4. Caregiver Sync Bar
-// ==========================================
-class _CaregiverSyncBar extends StatelessWidget {
-  const _CaregiverSyncBar({this.onTapAddCaregiver});
-  final VoidCallback? onTapAddCaregiver;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF132A22) : const Color(0xFFF0FDF4),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: isDark ? const Color(0xFF1E4638) : const Color(0xFFDCFCE7),
-        ),
-      ),
-      child: Row(
-        children: [
-          const Icon(
-            Icons.supervised_user_circle_rounded,
-            color: Color(0xFF005F49),
-            size: 24,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              l10n.noCaregiversLinked,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: isDark ? const Color(0xFFA7F3D0) : const Color(0xFF166534),
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: onTapAddCaregiver,
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              minimumSize: const Size(50, 32),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            child: Text(
-              l10n.addCaregiverAction,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                color: Color(0xFF005F49),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ==========================================
-// 5. Low Stock Section
+// 3. Low Stock Section
 // ==========================================
 class _DashboardInventoryResult {
   const _DashboardInventoryResult.loaded(this.items) : failed = false;
@@ -1101,8 +960,8 @@ class _DosePreview extends StatelessWidget {
         ),
         subtitle: Text(
           medication == null
-              ? event.localWallClock
-              : '${event.localWallClock} · ${medication!.doseAmount} ${medication!.doseUnit}',
+              ? formatWallClock12h(context, event.localWallClock)
+              : '${formatWallClock12h(context, event.localWallClock)} · ${medication!.doseAmount} ${medication!.doseUnit}',
           style: TextStyle(
             fontSize: 12,
             color: colors.onSurfaceVariant,
@@ -1176,7 +1035,7 @@ class _SectionHeader extends StatelessWidget {
                   ),
             ),
           ),
-          ?trailing,
+          if (trailing != null) trailing!,
         ],
       );
 }

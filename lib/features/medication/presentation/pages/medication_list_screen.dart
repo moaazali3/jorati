@@ -38,6 +38,14 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
     super.dispose();
   }
 
+  Future<void> _openAddMedication() async {
+    final result = await context.push<bool>('/medications/add') ?? false;
+    if (!mounted) return;
+    if (result) {
+      _bloc.add(const MedicationEvent.loadMedications());
+    }
+  }
+
   void _onFilterSelected(String filter) {
     setState(() {
       _selectedFilter = filter;
@@ -168,7 +176,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
           ],
         ),
         floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => context.push('/medications/add'),
+          onPressed: _openAddMedication,
           tooltip: l10n.addMedication,
           backgroundColor: const Color(0xFF005F49),
           foregroundColor: Colors.white,
@@ -344,6 +352,24 @@ class _MedicationListViewState extends State<_MedicationListView> {
     );
   }
 
+  Future<void> _openAddMedication() async {
+    final result = await context.push<bool>('/medications/add') ?? false;
+    if (!mounted) return;
+    if (result) {
+      context.read<MedicationBloc>().add(const MedicationEvent.loadMedications());
+      await _loadAllSummaries();
+    }
+  }
+
+  Future<void> _openEditMedication(String medId) async {
+    final result = await context.push<bool>('/medications/edit/$medId') ?? false;
+    if (!mounted) return;
+    if (result) {
+      context.read<MedicationBloc>().add(const MedicationEvent.loadMedications());
+      await _loadAllSummaries();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -425,7 +451,7 @@ class _MedicationListViewState extends State<_MedicationListView> {
           else if (filtered.isEmpty)
             _EmptyCabinetState(
               hasSearch: widget.searchQuery.isNotEmpty,
-              onAdd: () => context.push('/medications/add'),
+              onAdd: _openAddMedication,
             )
           else
             ...filtered.map((med) {
@@ -440,22 +466,18 @@ class _MedicationListViewState extends State<_MedicationListView> {
                 padding: const EdgeInsets.only(bottom: 16),
                 child: _PremiumMedicationCard(
                   data: data,
-                  onOpen: () => context.push('/medications/edit/${med.id}'),
-                  onEdit: () => context.push('/medications/edit/${med.id}'),
+                  onOpen: () => _openEditMedication(med.id),
+                  onEdit: () => _openEditMedication(med.id),
                   onDelete: () => widget.onDeleteMedication(med),
                   onStockUpdated: _loadAllSummaries,
                 ),
               );
             }),
 
-          // 4. Senior Care Guidance & Delivery Banner
-          const SizedBox(height: 8),
-          _MonthlyDeliveryBanner(),
-
-          // 5. Bottom Direct Trigger Button
+          // 4. Bottom Direct Trigger Button
           const SizedBox(height: 16),
           FilledButton.icon(
-            onPressed: () => context.push('/medications/add'),
+            onPressed: _openAddMedication,
             icon: const Icon(Icons.add_circle_rounded, size: 24),
             label: Text(
               l10n.addNewMedicationButton,
@@ -1531,79 +1553,6 @@ class _HealthyStockBanner extends StatelessWidget {
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// 4. Senior Care Guidance & Delivery Banner
-class _MonthlyDeliveryBanner extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: isDark
-            ? colors.surfaceContainerLow
-            : const Color(0xFFE2E7FF).withValues(alpha: 0.65),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: isDark ? colors.outlineVariant : const Color(0xFFDAE2FD),
-        ),
-      ),
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: isDark ? colors.surfaceContainer : Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: const Icon(
-              Icons.local_shipping_rounded,
-              color: Color(0xFF005F49),
-              size: 26,
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.monthlyDeliveryTitle,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: colors.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  l10n.monthlyDeliveryDesc,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: colors.onSurfaceVariant,
-                    height: 1.35,
-                  ),
-                ),
-              ],
             ),
           ),
         ],

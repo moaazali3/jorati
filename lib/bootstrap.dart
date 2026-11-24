@@ -8,7 +8,7 @@ import 'package:medication_reminder/app/router.dart';
 import 'package:medication_reminder/core/background/health_check_worker.dart';
 import 'package:medication_reminder/core/notifications/notification_service.dart';
 import 'package:medication_reminder/features/schedule/domain/usecases/reminder_planner.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:medication_reminder/features/settings/presentation/cubit/settings_cubit.dart';
 
 void bootstrap() {
   FlutterError.onError = (details) {
@@ -23,6 +23,8 @@ void bootstrap() {
 
         final notificationService = getIt<NotificationService>();
         await notificationService.initialize();
+        final settingsCubit = getIt<SettingsCubit>();
+        await settingsCubit.loadSettings();
         final initialAlarmEventId = await notificationService
             .getInitialAlarmEventId();
         final initialLocation = initialAlarmEventId != null

@@ -1,0 +1,60 @@
+name: Build Android Release APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend_url:
+        description: 'Production Backend URL (e.g. https://jorati-api.onrender.com)'
+        required: false
+        default: ''
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Get Dependencies
+        run: flutter pub get
+
+      - name: Run Code Generation
+        run: dart run build_runner build -d
+
+      - name: Build APK
+        run: |
+          if [ -n "${{ inputs.backend_url }}" ]; then
+            flutter build apk --release --dart-define=BACKEND_URL="${{ inputs.backend_url }}"
+          else
+            flutter build apk --release
+          fi
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jorati-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: build/app/outputs/flutter-apk/app-release.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

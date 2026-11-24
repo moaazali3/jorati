@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medication_reminder/app/injection.dart';
+import 'package:medication_reminder/core/network/auth_token_manager.dart';
 import 'package:medication_reminder/core/notifications/alarm_audio.dart';
-import 'package:medication_reminder/features/schedule/domain/usecases/reminder_planner.dart';
 import 'package:medication_reminder/features/reliability/presentation/pages/reliability_checklist_screen.dart';
+import 'package:medication_reminder/features/schedule/domain/usecases/reminder_planner.dart';
 import 'package:medication_reminder/features/settings/presentation/cubit/settings_cubit.dart';
+import 'package:medication_reminder/features/sync/data/datasources/remote_data_source.dart';
 import 'package:medication_reminder/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -50,7 +52,8 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   trailing: const Icon(Icons.edit_outlined),
                   onTap: () async {
-                    final controller = TextEditingController(text: state.userName);
+                    final controller =
+                        TextEditingController(text: state.userName);
                     final newName = await showDialog<String>(
                       context: context,
                       builder: (dialogCtx) => AlertDialog(
@@ -167,6 +170,7 @@ class SettingsScreen extends StatelessWidget {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/adherence'),
                 ),
+                const _AccountTile(),
                 ListTile(
                   leading: const Icon(Icons.cloud_sync_outlined),
                   title: Text(l10n.cloudSync),
@@ -199,6 +203,205 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
+class _AccountTile extends StatefulWidget {
+  const _AccountTile();
+
+  @override
+  State<_AccountTile> createState() => _AccountTileState();
+}
+
+class _AccountTileState extends State<_AccountTile> {
+  Map<String, String?> _userInfo = {};
+  bool _isAuth = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadUser());
+  }
+
+  Future<void> _loadUser() async {
+    final tokenManager = getIt.isRegistered<AuthTokenManager>()
+        ? getIt<AuthTokenManager>()
+        : AuthTokenManager();
+    final isAuth = await tokenManager.isAuthenticated();
+    final info = await tokenManager.getUser();
+    if (mounted) {
+      setState(() {
+        _isAuth = isAuth;
+        _userInfo = info;
+      });
+    }
+  }
+
+  Future<void> _showAuthDialog() async {
+    final tokenManager = getIt.isRegistered<AuthTokenManager>()
+        ? getIt<AuthTokenManager>()
+        : AuthTokenManager();
+    if (_isAuth) {
+      final logout = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('الحساب المسجل'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('الاسم: ${_userInfo['name'] ?? 'مستخدم'}'),
+              const SizedBox(height: 6),
+              Text('البريد: ${_userInfo['email'] ?? ''}'),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('إلغاء'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              style: FilledButton.styleFrom(backgroundColor: Colors.red),
+              child: const Text('تسجيل الخروج'),
+            ),
+          ],
+        ),
+      );
+      if (logout ?? false) {
+        await tokenManager.clearAuth();
+        await _loadUser();
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('تم تسجيل الخروج بنجاح')),
+          );
+        }
+      }
+      return;
+    }
+
+    final emailCtrl = TextEditingController();
+    final passCtrl = TextEditingController();
+    final nameCtrl = TextEditingController();
+    var isRegister = false;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (dialogCtx, setDialogState) => AlertDialog(
+          title: Text(isRegister ? 'إنشاء حساب سحابي' : 'تسجيل الدخول'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (isRegister) ...[
+                  TextField(
+                    controller: nameCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'الاسم الكامل',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                TextField(
+                  controller: emailCtrl,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(
+                    labelText: 'البريد الإلكتروني',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: passCtrl,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'كلمة المرور',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () {
+                    setDialogState(() => isRegister = !isRegister);
+                  },
+                  child: Text(
+                    isRegister
+                        ? 'لديك حساب بالفعل؟ تسجيل الدخول'
+                        : 'ليس لديك حساب؟ إنشاء حساب جديد',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: const Text('إلغاء'),
+            ),
+            FilledButton(
+              onPressed: () async {
+                final email = emailCtrl.text.trim();
+                final pass = passCtrl.text;
+                final name = nameCtrl.text.trim();
+                if (email.isEmpty || pass.isEmpty) return;
+
+                try {
+                  final ds = getIt.isRegistered<RemoteDataSource>()
+                      ? getIt<RemoteDataSource>()
+                      : FakeRemoteDataSource();
+                  if (isRegister) {
+                    await ds.register(
+                      email: email,
+                      password: pass,
+                      fullName: name.isNotEmpty ? name : 'مستخدم جرعتي',
+                    );
+                  } else {
+                    await ds.login(email, pass);
+                  }
+                  if (ctx.mounted) Navigator.pop(dialogCtx);
+                  await _loadUser();
+                  if (mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('تم تسجيل الدخول بنجاح!'),
+                        backgroundColor: Color(0xFF005F49),
+                      ),
+                    );
+                  }
+                } on Exception catch (e) {
+                  if (dialogCtx.mounted) {
+                    ScaffoldMessenger.of(dialogCtx).showSnackBar(
+                      SnackBar(content: Text('خطأ: $e')),
+                    );
+                  }
+                }
+              },
+              child: Text(isRegister ? 'إنشاء حساب' : 'دخول'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(
+        _isAuth ? Icons.verified_user : Icons.account_circle_outlined,
+        color: _isAuth ? const Color(0xFF005F49) : null,
+      ),
+      title: Text(_isAuth ? 'الحساب السحابي الموثق' : 'الحساب والمزامنة'),
+      subtitle: Text(
+        _isAuth
+            ? (_userInfo['email'] ?? 'مسجل')
+            : 'حساب محلي • اضغط لتسجيل الدخول أو إنشاء حساب',
+      ),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: _showAuthDialog,
+    );
+  }
+}
+
 class _AlarmSoundTile extends StatefulWidget {
   const _AlarmSoundTile();
 
@@ -217,8 +420,9 @@ class _AlarmSoundTileState extends State<_AlarmSoundTile> {
 
   Future<void> _loadSoundTitle() async {
     final preferences = await SharedPreferences.getInstance();
-    if (mounted)
+    if (mounted) {
       setState(() => _soundTitle = preferences.getString('alarm_sound_title'));
+    }
   }
 
   Future<void> _chooseSound() async {

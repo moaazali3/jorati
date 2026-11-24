@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Jorati.Api/Jorati.Api.csproj" />
+    <Project Path="src/Jorati.Application/Jorati.Application.csproj" />
+    <Project Path="src/Jorati.Domain/Jorati.Domain.csproj" />
+    <Project Path="src/Jorati.Infrastructure/Jorati.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Jorati.Application.UnitTests/Jorati.Application.UnitTests.csproj" />
+    <Project Path="tests/Jorati.Domain.UnitTests/Jorati.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>

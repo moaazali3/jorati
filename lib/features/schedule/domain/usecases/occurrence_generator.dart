@@ -23,12 +23,19 @@ class DoseOccurrenceGenerator {
     if (scheduleEnd != null && windowStart.isAfter(scheduleEnd)) {
       return [];
     }
-    if (windowEnd.isBefore(schedule.startDate)) {
+    final scheduleFloor = schedule is EveryXHours
+        ? schedule.startDate
+        : DateTime(
+            schedule.startDate.year,
+            schedule.startDate.month,
+            schedule.startDate.day,
+          );
+    if (windowEnd.isBefore(scheduleFloor)) {
       return [];
     }
 
-    final effectiveStart = windowStart.isBefore(schedule.startDate)
-        ? schedule.startDate
+    final effectiveStart = windowStart.isBefore(scheduleFloor)
+        ? scheduleFloor
         : windowStart;
     final effectiveEnd = scheduleEnd != null && windowEnd.isAfter(scheduleEnd)
         ? scheduleEnd
@@ -57,8 +64,8 @@ class DoseOccurrenceGenerator {
                 occurrence.isAtSameMomentAs(effectiveStart)) {
               if (occurrence.isBefore(effectiveEnd) ||
                   occurrence.isAtSameMomentAs(effectiveEnd)) {
-                if (occurrence.isAfter(s.startDate) ||
-                    occurrence.isAtSameMomentAs(s.startDate)) {
+                if (occurrence.isAfter(scheduleFloor) ||
+                    occurrence.isAtSameMomentAs(scheduleFloor)) {
                   occurrences.add(occurrence);
                 }
               }
@@ -88,8 +95,8 @@ class DoseOccurrenceGenerator {
                   occurrence.isAtSameMomentAs(effectiveStart)) {
                 if (occurrence.isBefore(effectiveEnd) ||
                     occurrence.isAtSameMomentAs(effectiveEnd)) {
-                  if (occurrence.isAfter(s.startDate) ||
-                      occurrence.isAtSameMomentAs(s.startDate)) {
+                  if (occurrence.isAfter(scheduleFloor) ||
+                      occurrence.isAtSameMomentAs(scheduleFloor)) {
                     occurrences.add(occurrence);
                   }
                 }
@@ -139,8 +146,8 @@ class DoseOccurrenceGenerator {
                   occurrence.isAtSameMomentAs(effectiveStart)) {
                 if (occurrence.isBefore(effectiveEnd) ||
                     occurrence.isAtSameMomentAs(effectiveEnd)) {
-                  if (occurrence.isAfter(s.startDate) ||
-                      occurrence.isAtSameMomentAs(s.startDate)) {
+                  if (occurrence.isAfter(scheduleFloor) ||
+                      occurrence.isAtSameMomentAs(scheduleFloor)) {
                     occurrences.add(occurrence);
                   }
                 }
@@ -177,8 +184,8 @@ class DoseOccurrenceGenerator {
                   occurrence.isAtSameMomentAs(effectiveStart)) {
                 if (occurrence.isBefore(effectiveEnd) ||
                     occurrence.isAtSameMomentAs(effectiveEnd)) {
-                  if (occurrence.isAfter(s.startDate) ||
-                      occurrence.isAtSameMomentAs(s.startDate)) {
+                  if (occurrence.isAfter(scheduleFloor) ||
+                      occurrence.isAtSameMomentAs(scheduleFloor)) {
                     occurrences.add(occurrence);
                   }
                 }
@@ -209,13 +216,13 @@ class DoseOccurrenceGenerator {
         (occurrence) =>
             !occurrence.isBefore(effectiveStart) &&
             !occurrence.isAfter(effectiveEnd) &&
-            !occurrence.isBefore(schedule.startDate),
+            !occurrence.isBefore(scheduleFloor),
       ),
       ...additionalOccurrences.where(
         (occurrence) =>
             !occurrence.isBefore(effectiveStart) &&
             !occurrence.isAfter(effectiveEnd) &&
-            !occurrence.isBefore(schedule.startDate),
+            !occurrence.isBefore(scheduleFloor),
       ),
     }.toList()..sort();
   }

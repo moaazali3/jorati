@@ -6,6 +6,7 @@ import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/core/database/database.dart';
 import 'package:medication_reminder/core/notifications/alarm_audio.dart';
 import 'package:medication_reminder/core/notifications/notification_service.dart';
+import 'package:medication_reminder/core/utils/time_formatter.dart';
 import 'package:medication_reminder/features/medication/domain/entities/medication.dart';
 import 'package:medication_reminder/features/medication/domain/repositories/medication_repository.dart';
 import 'package:medication_reminder/features/schedule/domain/entities/dose_event.dart';
@@ -176,7 +177,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
                   return SingleChildScrollView(
                     padding: EdgeInsets.symmetric(
                       horizontal: isWide ? 32 : 16,
-                      vertical: 16,
+                      vertical: 12,
                     ),
                     child: Center(
                       child: ConstrainedBox(
@@ -184,15 +185,11 @@ class _AlarmScreenState extends State<AlarmScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            // 1. Floating Ambient Sound & Vibration Indicators
-                            _buildSoundVibrateIndicators(colors, isDark, l10n),
-                            const SizedBox(height: 14),
-
-                            // 2. Hero Header & Time Banner
+                            // 1. Hero Header & Time Banner
                             _buildHeroTimeBanner(context, colors, isDark, l10n),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 12),
 
-                            // 3. Primary Medicine Card (Tactile, High-Contrast)
+                            // 2. Primary Medicine Card (Tactile, High-Contrast)
                             _buildPrimaryMedicineCard(
                               context,
                               colors,
@@ -201,15 +198,10 @@ class _AlarmScreenState extends State<AlarmScreen> {
                               medication,
                               instruction,
                             ),
-                            const SizedBox(height: 20),
+                            const SizedBox(height: 14),
 
-                            // 4. Bottom Interactive Touch Zone (68dp+ Touch Targets)
+                            // 3. Bottom Interactive Touch Zone
                             _buildActionButtons(context, colors, isDark, l10n),
-                            const SizedBox(height: 16),
-
-                            // 5. Automatic Caregiver Escalation Notice
-                            _buildCaregiverEscalationBanner(colors, isDark, l10n),
-                            const SizedBox(height: 12),
 
                             if (_error != null) ...[
                               const SizedBox(height: 8),
@@ -240,94 +232,19 @@ class _AlarmScreenState extends State<AlarmScreen> {
     );
   }
 
-  Widget _buildSoundVibrateIndicators(
-    ColorScheme colors,
-    bool isDark,
-    AppLocalizations l10n,
-  ) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: isDark
-                ? colors.surfaceContainerHighest
-                : const Color(0xFFE2E7FF),
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 4,
-                offset: const Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.volume_up_rounded,
-                color: Color(0xFF005F49),
-                size: 20,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                l10n.alarmSoundActive,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF131B2E),
-                ),
-              ),
-            ],
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: isDark
-                ? colors.surfaceContainerHighest
-                : const Color(0xFFE2E7FF).withValues(alpha: 0.7),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.vibration_rounded,
-                color: colors.onSurfaceVariant,
-                size: 19,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                l10n.alarmVibrateActive,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: colors.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildHeroTimeBanner(
     BuildContext context,
     ColorScheme colors,
     bool isDark,
     AppLocalizations l10n,
   ) {
-    final time = _event!.localWallClock;
+    final time = formatWallClock12h(context, _event!.localWallClock);
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       decoration: BoxDecoration(
         color: isDark ? colors.surfaceContainerHigh : const Color(0xFFF8FAF9),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark
               ? colors.outlineVariant.withValues(alpha: 0.3)
@@ -338,14 +255,14 @@ class _AlarmScreenState extends State<AlarmScreen> {
         children: [
           // Live urgent pulsing pill badge
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
             decoration: BoxDecoration(
               color: const Color(0xFF0D7A5F),
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
                   color: const Color(0xFF0D7A5F).withValues(alpha: 0.25),
-                  blurRadius: 8,
+                  blurRadius: 6,
                   offset: const Offset(0, 2),
                 ),
               ],
@@ -366,7 +283,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
                   l10n.alarmDueNow,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 14,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3,
                   ),
@@ -374,23 +291,23 @@ class _AlarmScreenState extends State<AlarmScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
 
           // Prominent Time Display
           Text(
             time,
             style: const TextStyle(
-              fontSize: 42,
+              fontSize: 36,
               fontWeight: FontWeight.w900,
               color: Color(0xFF131B2E),
               letterSpacing: -1,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
           Text(
             l10n.doseAlertTitle,
             style: TextStyle(
-              fontSize: 15,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
               color: colors.onSurfaceVariant,
             ),
@@ -409,15 +326,15 @@ class _AlarmScreenState extends State<AlarmScreen> {
     String? instruction,
   ) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: isDark ? colors.surfaceContainer : Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
           ),
         ],
         border: Border.all(
@@ -432,7 +349,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
           // Visual Pill Graphic representation
           Center(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               decoration: BoxDecoration(
                 color: isDark
                     ? colors.surfaceContainerHighest
@@ -442,49 +359,49 @@ class _AlarmScreenState extends State<AlarmScreen> {
               child: Column(
                 children: [
                   Container(
-                    width: 120,
-                    height: 52,
+                    width: 96,
+                    height: 40,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
                         colors: [Color(0xFF006C49), Color(0xFF1971A9)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF006C49).withValues(alpha: 0.25),
-                          blurRadius: 8,
-                          offset: const Offset(0, 3),
+                          color: const Color(0xFF006C49).withValues(alpha: 0.22),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2),
                         ),
                       ],
                     ),
                     child: Center(
                       child: Container(
                         width: 2,
-                        height: 38,
+                        height: 28,
                         color: Colors.white.withValues(alpha: 0.5),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 3,
+                      horizontal: 8,
+                      vertical: 2,
                     ),
                     decoration: BoxDecoration(
                       color: isDark
                           ? colors.surfaceContainerHigh
                           : const Color(0xFFE2EFFF),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
                           Icons.check_circle_rounded,
-                          size: 14,
+                          size: 13,
                           color: Color(0xFF005F49),
                         ),
                         const SizedBox(width: 4),
@@ -493,7 +410,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
                               ? medication.form
                               : l10n.alarmPillShapeBadge,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: colors.onSurface,
                           ),
@@ -505,14 +422,14 @@ class _AlarmScreenState extends State<AlarmScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 12),
 
           // Medicine Name
           Text(
             medication.name,
             textAlign: TextAlign.start,
             style: const TextStyle(
-              fontSize: 26,
+              fontSize: 24,
               fontWeight: FontWeight.w800,
               color: Color(0xFF131B2E),
               height: 1.2,
@@ -817,84 +734,51 @@ class _AlarmScreenState extends State<AlarmScreen> {
         ),
         const SizedBox(height: 10),
 
-        // 3. Skip Action Button
-        TextButton(
-          onPressed: _working
-              ? null
-              : () => unawaited(_resolveDose(EventStatus.skipped)),
-          style: TextButton.styleFrom(
-            minimumSize: const Size.fromHeight(44),
-            foregroundColor: const Color(0xFF991B1B),
-          ),
-          child: Text(
-            l10n.skipDose,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              decoration: TextDecoration.underline,
+        // 3. Skip Action Button (proper tactile button)
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: _working
+                ? null
+                : () => unawaited(_resolveDose(EventStatus.skipped)),
+            borderRadius: BorderRadius.circular(28),
+            child: Ink(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? const Color(0xFF331616)
+                    : const Color(0xFFFEF2F2),
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(
+                  color: isDark
+                      ? const Color(0xFF7F1D1D)
+                      : const Color(0xFFFECACA),
+                  width: 1.5,
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.close_rounded,
+                    color: Color(0xFFDC2626),
+                    size: 20,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.skipDose,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFDC2626),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildCaregiverEscalationBanner(
-    ColorScheme colors,
-    bool isDark,
-    AppLocalizations l10n,
-  ) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: isDark
-            ? colors.surfaceContainerLow
-            : const Color(0xFFF2F3FF),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: const BoxDecoration(
-              color: Color(0xFF005888),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.shield_outlined,
-              color: Colors.white,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.alarmCaregiverEscalationTitle,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF131B2E),
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.alarmCaregiverReassurance,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: colors.onSurfaceVariant,
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 

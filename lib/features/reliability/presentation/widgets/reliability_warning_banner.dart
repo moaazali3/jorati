@@ -38,26 +38,57 @@ class _ReliabilityWarningBannerState extends State<ReliabilityWarningBanner> {
     }
 
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final message = !_status!.isNotificationEnabled
         ? l10n.notificationsNeedAttention
         : !_status!.isExactAlarmAllowed
         ? l10n.exactAlarmsNeedAttention
         : l10n.batteryOptimizationNeedAttention;
 
+    final bgColor = isDark
+        ? const Color(0xFF450A0A).withValues(alpha: 0.6)
+        : const Color(0xFFFEF2F2);
+    final borderColor = isDark
+        ? const Color(0xFF7F1D1D)
+        : const Color(0xFFFECACA);
+    final textColor = isDark
+        ? const Color(0xFFFCA5A5)
+        : const Color(0xFFB91C1C);
+    final titleColor = isDark
+        ? const Color(0xFFFEE2E2)
+        : const Color(0xFF991B1B);
+    final iconColor = isDark
+        ? const Color(0xFFF87171)
+        : const Color(0xFFDC2626);
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: colors.tertiaryContainer,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colors.outlineVariant),
+        color: bgColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor, width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: iconColor.withValues(alpha: isDark ? 0.2 : 0.08),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.warning_amber_rounded,
-            color: colors.onTertiaryContainer,
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: iconColor.withValues(alpha: 0.15),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.warning_amber_rounded,
+              color: iconColor,
+              size: 22,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -67,21 +98,26 @@ class _ReliabilityWarningBannerState extends State<ReliabilityWarningBanner> {
                 Text(
                   l10n.remindersDelayed,
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: colors.onTertiaryContainer,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    color: titleColor,
                   ),
                 ),
+                const SizedBox(height: 2),
                 Text(
                   message,
                   style: TextStyle(
-                    fontSize: 14,
-                    color: colors.onTertiaryContainer,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: textColor,
+                    height: 1.3,
                   ),
                 ),
               ],
             ),
           ),
-          TextButton(
+          const SizedBox(width: 8),
+          FilledButton.tonal(
             onPressed: () {
               unawaited(
                 Navigator.of(context)
@@ -93,9 +129,19 @@ class _ReliabilityWarningBannerState extends State<ReliabilityWarningBanner> {
                     .then((_) => _check()),
               );
             },
+            style: FilledButton.styleFrom(
+              backgroundColor: iconColor.withValues(alpha: 0.18),
+              foregroundColor: iconColor,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              minimumSize: const Size(60, 36),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+                side: BorderSide(color: borderColor),
+              ),
+            ),
             child: Text(
               l10n.fix,
-              style: TextStyle(color: colors.onTertiaryContainer),
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
             ),
           ),
         ],

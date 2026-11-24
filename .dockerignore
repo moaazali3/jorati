@@ -1,0 +1,17 @@
+.git
+.github
+.idea
+.vscode
+android
+ios
+linux
+macos
+windows
+web
+build
+.dart_tool
+lib
+test
+assets
+**/bin
+**/obj

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/features/medication/domain/entities/medication.dart';
@@ -97,7 +96,11 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
   final List<DateTime> _additionalOccurrences = [];
   final List<DateTime> _selectedOccurrences = [];
 
-  DateTime _startDate = DateTime.now();
+  DateTime _startDate = DateTime(
+    DateTime.now().year,
+    DateTime.now().month,
+    DateTime.now().day,
+  );
   DateTime? _endDate;
   int? _totalDoses;
   bool _isCritical = false;
@@ -632,7 +635,11 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
           _instructionsController.text = med.instructions ?? '';
           _photoPathController.text = med.photoPath ?? '';
           _isCritical = med.isCritical;
-          _startDate = med.startDate;
+          _startDate = DateTime(
+            med.startDate.year,
+            med.startDate.month,
+            med.startDate.day,
+          );
           _endDate = med.endDate;
         },
       );
@@ -663,7 +670,11 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
   }
 
   void _parseSchedule(DoseSchedule schedule) {
-    _startDate = schedule.startDate;
+    _startDate = DateTime(
+      schedule.startDate.year,
+      schedule.startDate.month,
+      schedule.startDate.day,
+    );
     _endDate = schedule.endDate;
     _totalDoses = schedule.totalDoses;
 
@@ -1801,7 +1812,13 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                 lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
               );
               if (picked != null) {
-                setState(() => _startDate = picked);
+                setState(
+                  () => _startDate = DateTime(
+                    picked.year,
+                    picked.month,
+                    picked.day,
+                  ),
+                );
               }
             },
           ),
@@ -2050,7 +2067,7 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
           SnackBar(content: Text(l10n.savedSuccessfully)),
         );
         if (Navigator.of(context).canPop()) {
-          context.pop();
+          Navigator.of(context).pop(true);
         }
       }
     } on Exception catch (e) {

@@ -1,0 +1,32 @@
+name: Backend .NET CI
+
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore backend/Jorati.slnx
+
+      - name: Build
+        run: dotnet build backend/Jorati.slnx --no-restore -c Release
+
+      - name: Test
+        run: dotnet test backend/Jorati.slnx --no-build -c Release --verbosity normal
