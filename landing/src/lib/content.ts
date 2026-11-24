@@ -1,6 +1,6 @@
 import type { Lang } from "./site";
 
-export type IconName = "calendar" | "bell" | "offline" | "box" | "chart" | "text";
+export type IconName = "calendar" | "bell" | "offline" | "box" | "chart" | "text" | "users" | "shield" | "heart";
 
 export type Dict = {
   lang: Lang;
@@ -8,7 +8,7 @@ export type Dict = {
   brand: string;
   brandAlt: string;
   meta: { title: string; description: string; ogLocale: string };
-  nav: { features: string; how: string; status: string; faq: string; skip: string; menu: string };
+  nav: { features: string; caregiver: string; how: string; status: string; faq: string; skip: string; menu: string };
   switchLang: { label: string; short: string };
   hero: {
     badge: string;
@@ -36,6 +36,32 @@ export type Dict = {
     title: string;
     lead: string;
     items: { icon: IconName; title: string; body: string }[];
+  };
+  caregiver: {
+    badge: string;
+    title: string;
+    lead: string;
+    pillars: {
+      icon: IconName;
+      title: string;
+      body: string;
+    }[];
+    demo: {
+      title: string;
+      patientName: string;
+      patientRelation: string;
+      statusTag: string;
+      medName: string;
+      medDose: string;
+      criticalBadge: string;
+      summary: string;
+      timelineTitle: string;
+      timeline: { time: string; text: string; state: "snooze" | "alert" | "call" }[];
+      whatsappAction: string;
+      takeOnBehalfAction: string;
+      takeOnBehalfDone: string;
+      footerNote: string;
+    };
   };
   how: { title: string; steps: { title: string; body: string }[] };
   status: {
@@ -75,6 +101,7 @@ const ar: Dict = {
   },
   nav: {
     features: "المميزات",
+    caregiver: "شبكة أمان المرافق",
     how: "إزاي بيشتغل",
     status: "وصلنا فين",
     faq: "أسئلة",
@@ -142,7 +169,61 @@ const ar: Dict = {
         title: "عربي أولاً",
         body: "واجهة من اليمين لليسار بالكامل، وخط كبير، وألوان واضحة، وأزرار سهلة الضغط.",
       },
+      {
+        icon: "users",
+        title: "شبكة أمان المرافق",
+        body: "لو بترعى والدك أو والدتك، هتعرف لو الدوا اتاخد أو اتأجل، وتتدخل فوراً لو اتفوّتت جرعة مهمة.",
+      },
     ],
+  },
+  caregiver: {
+    badge: "تطبيق فائق المرونة · Resilient Safety Net",
+    title: "المرافق مش بس متفرّج.. شبكة أمان ذكية لوالدك وعائلتك",
+    lead:
+      "المنبّه العادي لو رن والمريض نايم أو طفّاه عشان يسكته، الجرعة بتضيع. في جرعتي صممنا التطبيق كـ Resilient Application لا يعتمد على الصدفة؛ تتبّع ذكي لتفاعل المريض مع المنبه، وتصعيد فوري للمرافق لو كانت الجرعة حرجة.",
+    pillars: [
+      {
+        icon: "shield",
+        title: "تحديد أهمية الدواء (حرجة vs عادية)",
+        body: "أدوية الضغط والقلب والسيولة أدوية مصيرية ما ينفعش تفوت. جرعتي بتتيح لك تحديد أهمية كل دواء، عشان التنبيهات والتصعيد يكون للحاجات اللي فارقة بجد.",
+      },
+      {
+        icon: "bell",
+        title: "تتبّع التفاعل الحقيقي مع المنبه",
+        body: "المرافق بيشوف التفاصيل كاملة: هل والده ضغط «تم الأخذ»، هل عمل «غفوة» مرتين وبعدين لغى، ولا المنبه رن ومحدش لمس الموبايل خالص؟",
+      },
+      {
+        icon: "users",
+        title: "تصعيد ذكي وتدخّل بلمسة واحدة",
+        body: "لو الجرعة الحرجة اتفوّتت أو اتلغت، المرافق بيستلم إشعار فوري مع زر مباشر للاطمئنان عبر واتساب أو مكالمة هاتفية، أو تسجيل أخذ الجرعة نيابة عنه.",
+      },
+      {
+        icon: "offline",
+        title: "استقلالية للمريض ومزامنة سحابية آمنة",
+        body: "المريض بيستخدم التطبيق باستقلالية تامة وبدون نت والتنبيه بيرن محلياً بصوت واضح. وبمجرد توفر اتصال، البيانات بتتزامن لحظياً للمرافق في نفس التطبيق.",
+      },
+    ],
+    demo: {
+      title: "لوحة اطمئنان المرافق (Peace-of-Mind)",
+      patientName: "الحاج أحمد (الوالد)",
+      patientRelation: "متابعة من نفس التطبيق",
+      statusTag: "تنبيه: جرعة حرجة متأخرة ⚠️",
+      medName: "كونكور ٥ ملجم (ضغط الدم)",
+      medDose: "قرص واحد صباحاً مع كوب ماء",
+      criticalBadge: "جرعة حرجة 🔴",
+      summary: "رن المنبه ٠٨:٠٠ ص، تم التأجيل مرتين (٠٨:١٠ و ٠٨:٢٠)، ثم تم إيقاف التنبيه دون تأكيد الأخذ.",
+      timelineTitle: "سجل التفاعل الحي مع التنبيه:",
+      timeline: [
+        { time: "٠٨:٠٠ ص", text: "رن منبه الجرعة الصباحية على هاتف الوالد", state: "snooze" },
+        { time: "٠٨:١٠ ص", text: "تم تأجيل المنبه (غفوة أولى)", state: "snooze" },
+        { time: "٠٨:٢٠ ص", text: "تم تأجيل المنبه (غفوة ثانية)", state: "snooze" },
+        { time: "٠٨:٣٠ ص", text: "تم إيقاف المنبه ولم تسجل الجرعة! (تصعيد فوري للمرافق)", state: "alert" },
+      ],
+      whatsappAction: "اطمئن على الوالد عبر واتساب",
+      takeOnBehalfAction: "تأكيد أخذ الجرعة نيابة عنه",
+      takeOnBehalfDone: "تم تسجيل الأخذ بواسطة الابن",
+      footerNote: "يمكن للمرافق الاتصال فوراً بالوالد أو تسجيل إعطائه الدواء بنفسه.",
+    },
   },
   how: {
     title: "ثلاث خطوات وخلاص",
@@ -233,6 +314,14 @@ const ar: Dict = {
         q: "هل يغني عن الدكتور أو الصيدلي؟",
         a: "لا. جرعتي بتفكّرك بس. الجرعات والمواعيد بتتحدد من دكتورك أو الصيدلي.",
       },
+      {
+        q: "إزاي ميزة المرافق بتشتغل وتطمني على والدي؟",
+        a: "جرعتي بيجمع بين استقلالية المريض وشبكة أمان العائلة. المنبه بيرن على هاتف والدك حتى لو مفيش إنترنت. لو كانت الجرعة مصنفة كـ «حرجة» (زي أدوية القلب أو الضغط) ووالدك أجّل المنبه أو لغاه وما اخدش الدوا، التطبيق بيصعّد تنبيه فوري لهاتفك كمرافق، وبزر واحد تقدر تطمن عليه عبر واتساب أو تسجل إنك أعطيته الجرعة نيابة عنه.",
+      },
+      {
+        q: "هل المرافق بيحتاج ينزل تطبيق مختلف؟",
+        a: "لا، نفس تطبيق «جرعتي» للطرفين. تقدر تربط حساب والدك برمز مشاركة بسيط وتتنقل بسلاسة بين وضع المريض ووضع المرافق.",
+      },
     ],
   },
   footer: {
@@ -256,6 +345,7 @@ const en: Dict = {
   },
   nav: {
     features: "Features",
+    caregiver: "Caregiver & Safety",
     how: "How it works",
     status: "Status",
     faq: "FAQ",
@@ -323,7 +413,61 @@ const en: Dict = {
         title: "Arabic-first",
         body: "Full right-to-left layout, large text, clear colours and easy-to-tap buttons. English is fully supported too.",
       },
+      {
+        icon: "users",
+        title: "Caregiver Safety Net",
+        body: "If caring for an elderly parent, track whether doses were taken or snoozed, and step in immediately if a critical dose is missed.",
+      },
     ],
+  },
+  caregiver: {
+    badge: "Resilient Safety Net · Built for Families",
+    title: "Caregivers Aren't Just Spectators — A Real Safety Net for Parents",
+    lead:
+      "A normal reminder fails if the patient is asleep, snoozes repeatedly, or silences the alarm without taking the dose. In Jorati, we designed a Resilient Application: local alarms that never fail for the patient, paired with deep interaction tracking and instant escalation for family caregivers.",
+    pillars: [
+      {
+        icon: "shield",
+        title: "Medication Criticality (Critical vs Routine)",
+        body: "Blood pressure, cardiac, and blood-thinner medications cannot be missed. Jorati lets you designate criticality so escalations only trigger for doses that truly matter.",
+      },
+      {
+        icon: "bell",
+        title: "Deep Interaction Tracking",
+        body: "Caregivers see the real story: did your parent confirm 'Taken', did they snooze twice and dismiss, or did the alarm ring completely unacknowledged?",
+      },
+      {
+        icon: "users",
+        title: "Smart Escalation & 1-Tap Intervention",
+        body: "When a critical dose is missed or repeatedly dismissed, caregivers receive an urgent notification with a 1-tap WhatsApp check-in or phone call, plus 'Take on Behalf'.",
+      },
+      {
+        icon: "offline",
+        title: "Offline Patient Independence & Safe Sync",
+        body: "The patient uses the app with zero internet dependency and loud local alarms. As soon as a connection is available, status syncs securely to the caregiver in the same app.",
+      },
+    ],
+    demo: {
+      title: "Caregiver Peace-of-Mind View",
+      patientName: "Father (Ahmed)",
+      patientRelation: "Monitored directly in the same app",
+      statusTag: "Attention: Critical Dose Missed ⚠️",
+      medName: "Concor 5mg (Blood Pressure)",
+      medDose: "1 tablet in morning with water",
+      criticalBadge: "Critical Dose 🔴",
+      summary: "Alarm rang at 08:00 AM, snoozed twice (08:10 & 08:20), then silenced without dose confirmation.",
+      timelineTitle: "Live Alarm Interaction Log:",
+      timeline: [
+        { time: "08:00 AM", text: "Morning critical dose alarm sounded on father's device", state: "snooze" },
+        { time: "08:10 AM", text: "Alarm snoozed (1st snooze)", state: "snooze" },
+        { time: "08:20 AM", text: "Alarm snoozed (2nd snooze)", state: "snooze" },
+        { time: "08:30 AM", text: "Alarm silenced without confirmation! (Escalated to caregiver)", state: "alert" },
+      ],
+      whatsappAction: "Check in with Father via WhatsApp",
+      takeOnBehalfAction: "Confirm Taken on Behalf",
+      takeOnBehalfDone: "Dose recorded by caregiver",
+      footerNote: "Caregivers can immediately reach out or record that they administered the dose in person.",
+    },
   },
   how: {
     title: "Three steps, that's it",
@@ -413,6 +557,14 @@ const en: Dict = {
       {
         q: "Does it replace my doctor or pharmacist?",
         a: "No. Jor'ati only reminds you. Doses and timing come from your doctor or pharmacist.",
+      },
+      {
+        q: "How does the Caregiver safety net work in practice?",
+        a: "Jor'ati blends patient autonomy with family reassurance. The alarm sounds locally on your parent's phone even without internet. If a dose marked as 'critical' (such as cardiac or blood pressure pills) is snoozed repeatedly or silenced without intake confirmation, the app immediately escalates an alert to your phone. With one tap, you can check in via WhatsApp or mark that you administered the dose on their behalf.",
+      },
+      {
+        q: "Does the caregiver need to install a separate app?",
+        a: "No, both patient and caregiver use the exact same Jor'ati app. You simply link via an invite code and switch smoothly between Patient and Caregiver modes.",
       },
     ],
   },

@@ -4,11 +4,13 @@ import { SITE, PATHS, type Lang } from "@/lib/site";
 import { Icon, Check } from "./Icons";
 import { PhoneMock } from "./PhoneMock";
 import { WaitlistForm } from "./WaitlistForm";
+import { CaregiverSection } from "./CaregiverSection";
 
 function Header({ t }: { t: Dict }) {
   const other: Lang = t.lang === "ar" ? "en" : "ar";
   const links = [
     { href: "#features", label: t.nav.features },
+    { href: "#caregiver", label: t.nav.caregiver },
     { href: "#how", label: t.nav.how },
     { href: "#status", label: t.nav.status },
     { href: "#faq", label: t.nav.faq },
@@ -277,6 +279,7 @@ export function Landing({ t }: { t: Dict }) {
       <main id="main">
         <Hero t={t} />
         <Features t={t} />
+        <CaregiverSection t={t} />
         <How t={t} />
         <Status t={t} />
         <Privacy t={t} />
