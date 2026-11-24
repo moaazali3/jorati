@@ -48,6 +48,7 @@ app.*.map.json
 # .NET / C#
 **/bin/
 **/obj/
+backend/publish/
 *.user
 *.suo
 .vs/
