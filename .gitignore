@@ -53,3 +53,10 @@ backend/publish/
 *.suo
 .vs/
 TestResults/
+
+# Node / Landing Page
+landing/node_modules/
+landing/.next/
+landing/out/
+.next/
+node_modules/

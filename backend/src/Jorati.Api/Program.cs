@@ -90,6 +90,9 @@ using (var scope = app.Services.CreateScope())
 // Middleware Pipeline
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 var enableScalar = app.Environment.IsDevelopment() || 
                    builder.Configuration.GetValue<bool>("EnableScalar", true);
 
