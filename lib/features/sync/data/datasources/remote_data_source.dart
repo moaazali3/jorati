@@ -11,6 +11,12 @@ abstract class RemoteDataSource {
   Future<String> generateCaregiverInviteCode();
   Future<bool> acceptCaregiverInvite(String code);
   Future<List<Map<String, dynamic>>> getCaregiverPatients();
+  Future<Map<String, dynamic>> getPatientDashboard(String patientId, {DateTime? date});
+  Future<bool> markPatientDoseTaken({
+    required String patientId,
+    required String doseId,
+    String? note,
+  });
   Future<Map<String, dynamic>> login(String email, String password);
   Future<Map<String, dynamic>> register({
     required String email,
@@ -103,6 +109,42 @@ class HttpRemoteDataSource implements RemoteDataSource {
       return list.cast<Map<String, dynamic>>();
     } on DioException catch (e) {
       log('getCaregiverPatients error: ${e.message}');
+      throw Exception(_handleDioError(e));
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> getPatientDashboard(String patientId, {DateTime? date}) async {
+    try {
+      final queryParams = <String, dynamic>{};
+      if (date != null) {
+        queryParams['date'] = date.toUtc().toIso8601String();
+      }
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/api/v1/caregivers/patients/$patientId/dashboard',
+        queryParameters: queryParams,
+      );
+      return response.data ?? {};
+    } on DioException catch (e) {
+      log('getPatientDashboard error: ${e.message}');
+      throw Exception(_handleDioError(e));
+    }
+  }
+
+  @override
+  Future<bool> markPatientDoseTaken({
+    required String patientId,
+    required String doseId,
+    String? note,
+  }) async {
+    try {
+      final response = await _dio.post<dynamic>(
+        '/api/v1/caregivers/patients/$patientId/doses/$doseId/mark-taken',
+        data: {'note': note},
+      );
+      return response.statusCode == 200 || response.statusCode == 204;
+    } on DioException catch (e) {
+      log('markPatientDoseTaken error: ${e.message}');
       throw Exception(_handleDioError(e));
     }
   }
@@ -206,6 +248,67 @@ class FakeRemoteDataSource implements RemoteDataSource {
   @override
   Future<List<Map<String, dynamic>>> getCaregiverPatients() async =>
       <Map<String, dynamic>>[];
+
+  @override
+  Future<Map<String, dynamic>> getPatientDashboard(String patientId, {DateTime? date}) async => {
+        'patientId': patientId,
+        'fullName': 'والد تجريبي (الحاج أحمد)',
+        'email': 'father@test.com',
+        'totalDosesToday': 3,
+        'takenDosesCount': 1,
+        'missedDosesCount': 1,
+        'pendingDosesCount': 1,
+        'hasCriticalAlert': true,
+        'doses': [
+          {
+            'doseId': 'mock-dose-1',
+            'medicationId': 'med-1',
+            'medicationName': 'كونكور (Concor 5mg)',
+            'strength': '5mg',
+            'doseAmount': 1.0,
+            'doseUnit': 'قرص',
+            'isCritical': true,
+            'scheduledAtUtc': DateTime.now().toUtc().toIso8601String(),
+            'localWallClock': '08:00 ص',
+            'status': 'Missed',
+            'narrative': '🚨 تنبيه حرج: تم إغلاق المنبه وتخطي الجرعة دون أخذ الدواء!',
+          },
+          {
+            'doseId': 'mock-dose-2',
+            'medicationId': 'med-2',
+            'medicationName': 'جلوكوفاج (Glucophage 500mg)',
+            'strength': '500mg',
+            'doseAmount': 1.0,
+            'doseUnit': 'قرص',
+            'isCritical': false,
+            'scheduledAtUtc': DateTime.now().toUtc().toIso8601String(),
+            'localWallClock': '01:00 م',
+            'status': 'Taken',
+            'narrative': 'تم أخذ الدواء بنجاح في موعده (01:05 م)',
+          },
+          {
+            'doseId': 'mock-dose-3',
+            'medicationId': 'med-3',
+            'medicationName': 'أوميجا 3 (Omega 3)',
+            'strength': '1000mg',
+            'doseAmount': 1.0,
+            'doseUnit': 'كبسولة',
+            'isCritical': false,
+            'scheduledAtUtc': DateTime.now().toUtc().add(const Duration(hours: 4)).toIso8601String(),
+            'localWallClock': '08:00 م',
+            'status': 'Pending',
+            'narrative': 'في الانتظار - موعد التذكير: 08:00 م',
+          },
+        ],
+      };
+
+  @override
+  Future<bool> markPatientDoseTaken({
+    required String patientId,
+    required String doseId,
+    String? note,
+  }) async =>
+      true;
 
   @override
   Future<Map<String, dynamic>> login(String email, String password) async => {

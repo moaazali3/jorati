@@ -35,4 +35,29 @@ public class CaregiversController : ApiControllerBase
         var result = await Mediator.Send(new GetCaregiverPatientsQuery());
         return HandleResult(result);
     }
+
+    [HttpGet("patients/{patientId:guid}/dashboard")]
+    [ProducesResponseType(typeof(PatientDashboardDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> GetPatientDashboard([FromRoute] Guid patientId, [FromQuery] DateTime? date)
+    {
+        var result = await Mediator.Send(new GetPatientDashboardQuery(patientId, date));
+        return HandleResult(result);
+    }
+
+    [HttpPost("patients/{patientId:guid}/doses/{doseId:guid}/mark-taken")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> MarkDoseTaken([FromRoute] Guid patientId, [FromRoute] Guid doseId, [FromBody] MarkDoseTakenRequest? request)
+    {
+        var result = await Mediator.Send(new CaregiverMarkDoseTakenCommand(patientId, doseId, request?.Note));
+        return HandleResult(result);
+    }
 }
+
+public sealed record MarkDoseTakenRequest(string? Note = null);

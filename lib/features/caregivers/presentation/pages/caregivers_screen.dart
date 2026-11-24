@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/core/network/auth_token_manager.dart';
+import 'package:medication_reminder/features/caregivers/presentation/pages/patient_care_dashboard_screen.dart';
 import 'package:medication_reminder/features/sync/data/datasources/remote_data_source.dart';
 import 'package:medication_reminder/features/sync/domain/usecases/sync_worker.dart';
 import 'package:medication_reminder/l10n/app_localizations.dart';
@@ -383,7 +384,7 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                if (_linkedPatients.isEmpty)
+                if (_linkedPatients.isEmpty) ...[
                   Card(
                     child: ListTile(
                       leading: const CircleAvatar(
@@ -392,39 +393,96 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                       title: Text(l10n.noLinkedCaregivers),
                       subtitle: Text(l10n.caregiverConnectionHelp),
                     ),
-                  )
-                else
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (context) => const PatientCareDashboardScreen(
+                            patientId: 'demo-patient-id',
+                            patientName: 'الوالد (تجربة وضع المرافق)',
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.preview_rounded),
+                    label: const Text('معاينة لوحة متابعة المريض (وضع المرافق)'),
+                  ),
+                ] else
                   ..._linkedPatients.map(
                     (p) => Card(
                       margin: const EdgeInsets.only(bottom: 8),
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: colors.primaryContainer,
-                          child: Icon(Icons.person, color: colors.primary),
-                        ),
-                        title: Text(
-                          p['fullName']?.toString() ?? 'مريض مرتبط',
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        subtitle: Text(
-                          '${p['email'] ?? ''} • ${p['role'] ?? 'مرافق'}',
-                        ),
-                        trailing: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFE8F5E9),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Text(
-                            'نشط وموثق',
-                            style: TextStyle(
-                              color: Color(0xFF2E7D32),
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
+                      elevation: 1,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(color: colors.primary.withOpacity(0.2)),
+                      ),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (context) => PatientCareDashboardScreen(
+                                patientId: p['patientId']?.toString() ?? '',
+                                patientName: p['fullName']?.toString() ?? 'مريض مرتبط',
+                              ),
                             ),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          child: Row(
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: colors.primaryContainer,
+                                child: Icon(Icons.person, color: colors.primary),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      p['fullName']?.toString() ?? 'مريض مرتبط',
+                                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      '${p['email'] ?? ''} • ${p['role'] ?? 'مرافق'}',
+                                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 6,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: colors.primary.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'متابعة الجرعات',
+                                      style: TextStyle(
+                                        color: colors.primary,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Icon(Icons.arrow_forward_ios, size: 12, color: colors.primary),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
