@@ -15,14 +15,8 @@ class AuthTokenManager {
     const envUrl = String.fromEnvironment('BACKEND_URL');
     if (envUrl.isNotEmpty) return envUrl;
 
-    if (kIsWeb) return 'http://localhost:5000';
-    try {
-      if (Platform.isAndroid) {
-        // 10.0.2.2 points to localhost from Android Emulator
-        return 'http://10.0.2.2:5000';
-      }
-    } catch (_) {}
-    return 'http://localhost:5000';
+    // Production backend deployed on MonsterASP (Zero credit card)
+    return 'http://jorati.runasp.net';
   }
 
   Future<String?> getToken() async {
