@@ -1,13 +1,13 @@
 // Single place to edit site-wide facts. Empty strings hide the related UI.
 export const SITE = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://example.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://jorati.runasp.net").replace(/\/$/, ""),
   email: "moaazali3@gmail.com",
   maker: "Foundwerks",
   year: 2026,
   // Fill these when they exist. While empty, the page shows "coming soon" / hides the link.
   playStoreUrl: "",
-  githubUrl: "",
-  waitlistEndpoint: process.env.NEXT_PUBLIC_WAITLIST_ENDPOINT || "",
+  githubUrl: "https://github.com/moaazali3/jorati",
+  waitlistEndpoint: "/api/v1/waitlist",
 } as const;
 
 export type Lang = "ar" | "en";
