@@ -22,6 +22,13 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    // Select Patient role on role selection screen
+    final patientRole = find.text('Patient / Personal Use');
+    if (patientRole.evaluate().isNotEmpty) {
+      await tester.tap(patientRole);
+      await tester.pumpAndSettle();
+    }
+
     // Skip/Continue on name prompt screen
     final continueButton = find.text('Continue');
     final skipButton = find.text('Skip');

@@ -70,6 +70,17 @@ export type Dict = {
     columns: { title: string; tone: "done" | "doing" | "later"; items: string[] }[];
   };
   privacy: { title: string; body: string; disclaimerTitle: string; disclaimer: string };
+  privacyPage: {
+    title: string;
+    lead: string;
+    backHome: string;
+    sections: { heading: string; body: string }[];
+  };
+  notFound: {
+    title: string;
+    lead: string;
+    backHome: string;
+  };
   waitlist: {
     title: string;
     lead: string;
@@ -83,9 +94,11 @@ export type Dict = {
     mailtoText: string;
     mailtoSubject: string;
     fine: string;
+    consentText: string;
+    privacyLinkText: string;
   };
   faq: { title: string; items: { q: string; a: string }[] };
-  footer: { tagline: string; contact: string; github: string; rights: string };
+  footer: { tagline: string; contact: string; github: string; privacy: string; rights: string };
 };
 
 const ar: Dict = {
@@ -241,41 +254,68 @@ const ar: Dict = {
         title: "اتبنى وشغال دلوقتي",
         tone: "done",
         items: [
-          "إضافة الأدوية وجداولها المتقدمة",
+          "إضافة الأدوية وجداول الجرعات بمواعيد مرنة",
           "تسجيل الجرعات (أُخذت / أُجلت / أُلغيت)",
-          "متابعة المخزون والتنبيه قبل النفاد",
-          "تقارير وإحصائيات الالتزام الدوائي",
-          "واجهة عربي وإنجليزي متكاملة",
-          "سيرفر سحابي ومزامنة لحفظ البيانات (PostgreSQL)",
-          "لوحة رعاية ومتابعة للمرافقين (الاطمئنان على الوالد)",
+          "تنبيهات المنبه المحلية على الهاتف بدون إنترنت",
+          "متابعة كمية الدواء والتنبيه عند قرب انتهاء المخزون",
+          "تقارير وإحصائيات الالتزام الدوائي على جهازك",
+          "واجهة واضحة بخط كبير بالعربي والإنجليزي",
         ],
       },
       {
         title: "بنشتغل عليه",
         tone: "doing",
         items: [
-          "اختبار المنبهات على موبايلات شركات مختلفة",
-          "تحسين تجربة الاستخدام لكبار السن",
-          "تنبيهات الإشعارات الفورية للجرعات الحرجة",
-          "بناء نسخة الـ APK النهائية وتوزيعها",
+          "اختبار دقة المنبه في الخلفية على أجهزة مختلفة (سامسونج، شاومي، أوبو)",
+          "تحسين سهولة الاستخدام وحجم الأزرار لكبار السن",
+          "إعداد ملف التثبيت المباشر (APK)",
         ],
       },
       {
-        title: "قريباً",
+        title: "في خطتنا لاحقاً",
         tone: "later",
         items: [
-          "النشر الرسمي على Google Play",
-          "مزامنة أجهزة إضافية داخل العائلة",
+          "متابعة المرافق واطمئنان العائلة على الجرعات",
+          "مزامنة احتياطية بين أجهزة العائلة",
+          "النشر الرسمي على متجر Google Play",
         ],
       },
     ],
   },
   privacy: {
-    title: "بياناتك بأمان تام",
-    body: "بياناتك مشفرة ومحفوظة بأمان محلياً على جهازك وتعمل بدون إنترنت، مع إمكانية المزامنة السحابية المشفرة اختيارياً لتمكين ميزة متابعة المرافق والعائلة بأعلى درجات الخصوصية.",
+    title: "بياناتك محفوظة على جهازك فقط",
+    body: "أدويتك وجدولك وسجل جرعاتك كلها محفوظة محلياً على موبايلك ولا تغادره. التطبيق يعمل بدون إنترنت ولا يتطلب تسجيل حساب.",
     disclaimerTitle: "تنبيه مهم",
     disclaimer:
       "جرعتي أداة تذكير فقط، وليست نصيحة طبية. اتبع دايماً تعليمات دكتورك أو الصيدلي في الجرعات والمواعيد.",
+  },
+  privacyPage: {
+    title: "سياسة الخصوصية",
+    lead: "نحن نحترم خصوصيتك وخصوصية عائلتك بالكامل. هذه الصفحة توضح بشفافية وبكلام بسيط كيف نتعامل مع بياناتك.",
+    backHome: "العودة للرئيسية",
+    sections: [
+      {
+        heading: "ما الذي تجمعه هذه الصفحة؟",
+        body: "إذا قمت بالتسجيل في قائمة الانتظار، نجمع فقط عنوان البريد الإلكتروني الذي تكتبه بنفسك. لا نجمع اسمك، ولا موقعك، ولا أي بيانات شخصية أخرى.",
+      },
+      {
+        heading: "كيف نستخدم بريدك الإلكتروني؟",
+        body: "نستخدم بريدك فقط لإرسال إشعار واحد عند إطلاق التطبيق أو توفر النسخة التجريبية. لن نرسل لك أي رسائل إعلانية ولن نبيع أو نشارك بريدك مع أي طرف ثالث إطلاقاً.",
+      },
+      {
+        heading: "تطبيق جرعتي يعمل محلياً وبدون إنترنت",
+        body: "التطبيق نفسه مصمم ليعمل بدون إنترنت (Offline-first). قائمة أدويتك، ومواعيد جرعاتك، وتنبيهاتك، وسجل التزامك كلها تُحفظ محلياً على هاتفك ولا تُرفع إلى أي خوادم خارجية.",
+      },
+      {
+        heading: "طلب حذف بياناتك",
+        body: "يمكنك في أي وقت طلب حذف بريدك الإلكتروني من قائمة الانتظار نهائياً عبر مراسلتنا مباشرة على moaazali3@gmail.com وسيتم الحذف فوراً.",
+      },
+    ],
+  },
+  notFound: {
+    title: "الصفحة غير موجودة",
+    lead: "عذراً، الرابط الذي تحاول الوصول إليه غير موجود أو تم نقله.",
+    backHome: "العودة إلى الصفحة الرئيسية",
   },
   waitlist: {
     title: "عايز تعرف أول ما ينزل؟",
@@ -290,6 +330,8 @@ const ar: Dict = {
     mailtoText: "أو ابعت لنا رسالة مباشرة",
     mailtoSubject: "أبلغوني عند إطلاق جرعتي",
     fine: "بنستخدم إيميلك لرسالة الإطلاق فقط.",
+    consentText: "بتسجيل بريدك، أنت توافق على",
+    privacyLinkText: "سياسة الخصوصية",
   },
   faq: {
     title: "أسئلة شائعة",
@@ -328,6 +370,7 @@ const ar: Dict = {
     tagline: "ميعاد دوائك في وقته.",
     contact: "تواصل معنا",
     github: "الكود على GitHub",
+    privacy: "سياسة الخصوصية",
     rights: "جميع الحقوق محفوظة",
   },
 };
@@ -487,39 +530,66 @@ const en: Dict = {
         items: [
           "Adding medicines and flexible schedules",
           "Dose logging (Taken / Snoozed / Skipped)",
+          "Local reminders on your phone without internet",
           "Inventory tracking and low-stock alerts",
-          "Adherence analytics and reporting",
-          "Full Arabic & English support",
-          "Cloud synchronization & PostgreSQL database",
-          "Caregiver live monitoring dashboard",
+          "Adherence analytics and history on your device",
+          "Clear, senior-friendly Arabic and English interfaces",
         ],
       },
       {
         title: "In progress",
         tone: "doing",
         items: [
-          "Testing reminders across phone brands",
-          "Polishing the design for older adults",
-          "Critical dose caregiver push alerts",
-          "Release APK build and beta testing",
+          "Testing background alarms across phone brands (Samsung, Xiaomi, Oppo)",
+          "Fine-tuning ergonomics and button sizing for older adults",
+          "Direct APK download package for Android",
         ],
       },
       {
-        title: "Coming soon",
+        title: "Coming later",
         tone: "later",
         items: [
-          "Official Google Play launch",
-          "Multi-family member sync",
+          "Caregiver follow-up and peace-of-mind alerts",
+          "Family sync between devices",
+          "Official release on Google Play",
         ],
       },
     ],
   },
   privacy: {
-    title: "Your data stays safe",
-    body: "Your data is securely stored locally on your device and works 100% offline, with optional encrypted cloud sync to power the caregiver peace-of-mind feature safely.",
+    title: "Your data stays on your phone",
+    body: "Your medicines, schedule, and dose history are stored strictly on your device. Jor'ati runs entirely offline and requires no account.",
     disclaimerTitle: "Important",
     disclaimer:
       "Jor'ati is a reminder tool, not medical advice. Always follow your doctor's or pharmacist's instructions for doses and timing.",
+  },
+  privacyPage: {
+    title: "Privacy Policy",
+    lead: "We completely respect your privacy and your family's dignity. This page plainly explains how your data is handled.",
+    backHome: "Back to Home",
+    sections: [
+      {
+        heading: "What does this website collect?",
+        body: "If you join the waitlist, we only collect the email address you type in. We do not collect your name, location, or any other personal details.",
+      },
+      {
+        heading: "How is your email used?",
+        body: "We only use your email to send a single notification when the app or beta is ready. We will never send marketing spam, nor will we sell or share your address.",
+      },
+      {
+        heading: "Jor'ati app works offline-first",
+        body: "The app itself is designed to work completely offline. Your medicines, dose times, reminders, and adherence history remain stored safely on your phone and are not uploaded to external servers.",
+      },
+      {
+        heading: "Requesting data deletion",
+        body: "You can ask to have your email removed from the waitlist at any time by emailing us at moaazali3@gmail.com, and it will be deleted immediately.",
+      },
+    ],
+  },
+  notFound: {
+    title: "Page Not Found",
+    lead: "Sorry, the page you are looking for does not exist or has been moved.",
+    backHome: "Back to Home",
   },
   waitlist: {
     title: "Want to know when it's out?",
@@ -534,6 +604,8 @@ const en: Dict = {
     mailtoText: "Or send us a message directly",
     mailtoSubject: "Notify me when Jor'ati launches",
     fine: "We only use your email for the launch message.",
+    consentText: "By submitting, you agree to our",
+    privacyLinkText: "Privacy Policy",
   },
   faq: {
     title: "Frequently asked questions",
@@ -572,6 +644,7 @@ const en: Dict = {
     tagline: "Your medicine, right on time.",
     contact: "Contact",
     github: "Source on GitHub",
+    privacy: "Privacy Policy",
     rights: "All rights reserved",
   },
 };

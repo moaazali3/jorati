@@ -3,78 +3,88 @@ import 'package:flutter/material.dart';
 import 'package:medication_reminder/app/design_tokens.dart';
 
 class AppTheme {
-  static const Color _brandPrimary = Color(0xFF005F49);
+  static ThemeData get lightTheme => lightThemeFor(const Locale('ar'));
 
-  static ThemeData get lightTheme => _buildTheme(Brightness.light);
+  static ThemeData get darkTheme => darkThemeFor(const Locale('ar'));
 
-  static ThemeData get darkTheme => _buildTheme(Brightness.dark);
+  static ThemeData lightThemeFor([Locale? locale]) =>
+      _buildTheme(Brightness.light, locale);
 
-  static ThemeData _buildTheme(Brightness brightness) {
+  static ThemeData darkThemeFor([Locale? locale]) =>
+      _buildTheme(Brightness.dark, locale);
+
+  static ThemeData _buildTheme(Brightness brightness, [Locale? locale]) {
     final isDark = brightness == Brightness.dark;
+    final isArabic = (locale?.languageCode ?? 'ar') == 'ar';
+    final primaryFont = isArabic ? 'Noto Sans Arabic' : 'Noto Sans';
+    final fallbackFonts = isArabic
+        ? const ['Noto Sans', 'Noto Sans Arabic']
+        : const ['Noto Sans Arabic', 'Noto Sans'];
+
     final scheme = isDark
         ? const ColorScheme(
             brightness: Brightness.dark,
-            primary: Color(0xFF7DD8CF),
-            onPrimary: Color(0xFF003733),
-            primaryContainer: Color(0xFF0F766E),
-            onPrimaryContainer: Color(0xFFB8F2EA),
-            secondary: Color(0xFFFFC56A),
-            onSecondary: Color(0xFF4A2800),
-            secondaryContainer: Color(0xFF6D4300),
-            onSecondaryContainer: Color(0xFFFFDDB0),
-            tertiary: Color(0xFFA7F3D0),
-            onTertiary: Color(0xFF003824),
-            tertiaryContainer: Color(0xFF145C4B),
-            onTertiaryContainer: Color(0xFFC6F7DE),
-            error: Color(0xFFFFB4AB),
-            onError: Color(0xFF690005),
-            errorContainer: Color(0xFF93000A),
-            onErrorContainer: Color(0xFFFFDAD6),
-            surface: Color(0xFF0B2B2A),
-            onSurface: Color(0xFFE6F5F2),
-            onSurfaceVariant: Color(0xFFB6CCC8),
-            surfaceContainerLowest: Color(0xFF071F1E),
-            surfaceContainerLow: Color(0xFF102F2D),
-            surfaceContainer: Color(0xFF173936),
-            surfaceContainerHigh: Color(0xFF214440),
-            surfaceContainerHighest: Color(0xFF2B514D),
-            outline: Color(0xFF809C97),
-            outlineVariant: Color(0xFF435F5A),
-            inverseSurface: Color(0xFFE6F5F2),
-            onInverseSurface: Color(0xFF0B2B2A),
-            inversePrimary: _brandPrimary,
+            primary: AppDesignTokens.primaryDark,
+            onPrimary: AppDesignTokens.onPrimaryDark,
+            primaryContainer: AppDesignTokens.primaryContainerDark,
+            onPrimaryContainer: AppDesignTokens.onPrimaryContainerDark,
+            secondary: AppDesignTokens.secondaryDark,
+            onSecondary: AppDesignTokens.onSecondaryDark,
+            secondaryContainer: AppDesignTokens.secondaryContainerDark,
+            onSecondaryContainer: AppDesignTokens.onSecondaryContainerDark,
+            tertiary: AppDesignTokens.tertiaryDark,
+            onTertiary: AppDesignTokens.onTertiaryDark,
+            tertiaryContainer: AppDesignTokens.tertiaryContainerDark,
+            onTertiaryContainer: AppDesignTokens.onTertiaryContainerDark,
+            error: AppDesignTokens.errorDark,
+            onError: AppDesignTokens.onErrorDark,
+            errorContainer: AppDesignTokens.errorContainerDark,
+            onErrorContainer: AppDesignTokens.onErrorContainerDark,
+            surface: AppDesignTokens.surfaceDark,
+            onSurface: AppDesignTokens.onSurfaceDark,
+            onSurfaceVariant: AppDesignTokens.onSurfaceVariantDark,
+            surfaceContainerLowest: AppDesignTokens.surfaceContainerLowestDark,
+            surfaceContainerLow: AppDesignTokens.surfaceContainerLowDark,
+            surfaceContainer: AppDesignTokens.surfaceContainerDark,
+            surfaceContainerHigh: AppDesignTokens.surfaceContainerHighDark,
+            surfaceContainerHighest: AppDesignTokens.surfaceContainerHighestDark,
+            outline: AppDesignTokens.outlineDark,
+            outlineVariant: AppDesignTokens.outlineVariantDark,
+            inverseSurface: AppDesignTokens.inverseSurfaceDark,
+            onInverseSurface: AppDesignTokens.inverseOnSurfaceDark,
+            inversePrimary: AppDesignTokens.inversePrimaryDark,
           )
         : const ColorScheme(
             brightness: Brightness.light,
-            primary: Color(0xFF005F49),
-            onPrimary: Colors.white,
-            primaryContainer: Color(0xFF0D7A5F),
-            onPrimaryContainer: Colors.white,
-            secondary: Color(0xFF10B981),
-            onSecondary: Colors.white,
-            secondaryContainer: Color(0xFF6CF8BB),
-            onSecondaryContainer: Color(0xFF00714D),
-            tertiary: Color(0xFF005888),
-            onTertiary: Colors.white,
-            tertiaryContainer: Color(0xFFE2EFFF),
-            onTertiaryContainer: Color(0xFF005888),
-            error: Color(0xFFBA1A1A),
-            onError: Colors.white,
-            errorContainer: Color(0xFFFFDAD6),
-            onErrorContainer: Color(0xFF93000A),
-            surface: Color(0xFFFAF8FF),
-            onSurface: Color(0xFF131B2E),
-            onSurfaceVariant: Color(0xFF3E4944),
-            surfaceContainerLowest: Color(0xFFFFFFFF),
-            surfaceContainerLow: Color(0xFFF2F3FF),
-            surfaceContainer: Color(0xFFEAEDFF),
-            surfaceContainerHigh: Color(0xFFE2E7FF),
-            surfaceContainerHighest: Color(0xFFDAE2FD),
-            outline: Color(0xFF6E7A74),
-            outlineVariant: Color(0xFFBDC9C2),
-            inverseSurface: Color(0xFF283044),
-            onInverseSurface: Color(0xFFEEF0FF),
-            inversePrimary: Color(0xFF7CD8B8),
+            primary: AppDesignTokens.primary,
+            onPrimary: AppDesignTokens.onPrimary,
+            primaryContainer: AppDesignTokens.primaryContainer,
+            onPrimaryContainer: AppDesignTokens.onPrimaryContainer,
+            secondary: AppDesignTokens.statusSuccess,
+            onSecondary: AppDesignTokens.onSecondary,
+            secondaryContainer: AppDesignTokens.secondaryContainer,
+            onSecondaryContainer: AppDesignTokens.onSecondaryContainer,
+            tertiary: AppDesignTokens.tertiary,
+            onTertiary: AppDesignTokens.onTertiary,
+            tertiaryContainer: AppDesignTokens.tertiaryContainer,
+            onTertiaryContainer: AppDesignTokens.onTertiaryContainer,
+            error: AppDesignTokens.criticalRed,
+            onError: AppDesignTokens.onPrimary,
+            errorContainer: AppDesignTokens.criticalRedContainer,
+            onErrorContainer: AppDesignTokens.onCriticalRedContainer,
+            surface: AppDesignTokens.surface,
+            onSurface: AppDesignTokens.onSurface,
+            onSurfaceVariant: AppDesignTokens.onSurfaceVariant,
+            surfaceContainerLowest: AppDesignTokens.surfaceContainerLowest,
+            surfaceContainerLow: AppDesignTokens.surfaceContainerLow,
+            surfaceContainer: AppDesignTokens.surfaceContainer,
+            surfaceContainerHigh: AppDesignTokens.surfaceContainerHigh,
+            surfaceContainerHighest: AppDesignTokens.surfaceContainerHighest,
+            outline: AppDesignTokens.outline,
+            outlineVariant: AppDesignTokens.outlineVariant,
+            inverseSurface: AppDesignTokens.inverseSurface,
+            onInverseSurface: AppDesignTokens.inverseOnSurface,
+            inversePrimary: AppDesignTokens.inversePrimary,
           );
 
     final cardRadius = BorderRadius.circular(AppDesignTokens.radiusLarge);
@@ -88,6 +98,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: primaryFont,
+      fontFamilyFallback: fallbackFonts,
       scaffoldBackgroundColor: scheme.surface,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
@@ -102,72 +114,98 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: TextStyle(
           color: scheme.onSurface,
+          fontFamily: primaryFont,
           fontSize: 22,
           fontWeight: FontWeight.w700,
         ),
       ),
-      textTheme: const TextTheme(
+      textTheme: TextTheme(
         displayLarge: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 34,
           fontWeight: FontWeight.w700,
           height: 1.29,
         ),
-        displaySmall: TextStyle(
-          fontSize: 28,
+        displayMedium: TextStyle(
+          fontFamily: primaryFont,
+          fontSize: 32,
           fontWeight: FontWeight.w700,
           height: 1.35,
         ),
+        displaySmall: TextStyle(
+          fontFamily: primaryFont,
+          fontSize: 28,
+          fontWeight: FontWeight.w700,
+          height: 1.36,
+        ),
         headlineLarge: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 26,
           fontWeight: FontWeight.w700,
           height: 1.38,
         ),
         headlineMedium: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 22,
           fontWeight: FontWeight.w700,
           height: 1.45,
         ),
         headlineSmall: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 20,
           fontWeight: FontWeight.w600,
           height: 1.5,
         ),
         titleLarge: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 20,
           fontWeight: FontWeight.w700,
-          height: 1.4,
+          height: 1.5,
         ),
         titleMedium: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          height: 1.44,
+          height: 1.55,
         ),
         titleSmall: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 16,
           fontWeight: FontWeight.w600,
           height: 1.5,
         ),
         bodyLarge: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 18,
           fontWeight: FontWeight.w400,
           height: 1.55,
         ),
         bodyMedium: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 16,
           fontWeight: FontWeight.w400,
-          height: 1.6,
+          height: 1.625,
+        ),
+        bodySmall: TextStyle(
+          fontFamily: primaryFont,
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+          height: 1.5,
         ),
         labelLarge: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 18,
           fontWeight: FontWeight.w600,
           height: 1.44,
         ),
         labelMedium: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 16,
           fontWeight: FontWeight.w600,
           height: 1.5,
         ),
         labelSmall: TextStyle(
+          fontFamily: primaryFont,
           fontSize: 14,
           fontWeight: FontWeight.w600,
           height: 1.43,
@@ -180,7 +218,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: cardRadius,
           side: BorderSide(
-            color: isDark ? scheme.outlineVariant : const Color(0xFFE2E8F0),
+            color: isDark ? scheme.outlineVariant : AppDesignTokens.borderSubtle,
           ),
         ),
         elevation: 0,
@@ -253,7 +291,7 @@ class AppTheme {
             : AppDesignTokens.surfaceWhite,
         indicatorColor: isDark
             ? scheme.primary.withValues(alpha: 0.25)
-            : const Color(0xFFA7F3D0).withValues(alpha: 0.55),
+            : scheme.secondaryContainer.withValues(alpha: 0.55),
         height: 80,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
@@ -281,14 +319,14 @@ class AppTheme {
             : AppDesignTokens.surfaceWhite,
         selectedColor: scheme.primaryContainer,
         side: BorderSide(
-          color: isDark ? scheme.outlineVariant : const Color(0xFFCBD5E1),
+          color: scheme.outlineVariant,
         ),
         shape: RoundedRectangleBorder(
           borderRadius: buttonRadius,
         ),
         labelStyle: TextStyle(
           color: scheme.onSurface,
-          fontSize: 15,
+          fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
       ),

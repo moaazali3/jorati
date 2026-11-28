@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/core/network/auth_token_manager.dart';
 import 'package:medication_reminder/features/caregivers/presentation/pages/patient_care_dashboard_screen.dart';
@@ -64,16 +63,17 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
   }
 
   Future<void> _showAcceptInviteDialog() async {
+    final l10n = AppLocalizations.of(context)!;
     final controller = TextEditingController();
     final code = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('ربط مريض أو مرافق'),
+        title: Text(l10n.linkPatientOrCaregiver),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('أدخل رمز الدعوة المكون من 6 إلى 8 أحرف وأرقام:'),
+            Text(l10n.enterInviteCodeHelp),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
@@ -88,11 +88,11 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('إلغاء'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, controller.text.trim()),
-            child: const Text('ربط الآن'),
+            child: Text(l10n.linkNow),
           ),
         ],
       ),
@@ -108,9 +108,9 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
       await ds.acceptCaregiverInvite(code);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('تم ربط الحساب بنجاح عبر رمز الدعوة!'),
-            backgroundColor: Color(0xFF005F49),
+          SnackBar(
+            content: Text(l10n.accountLinkedSuccess),
+            backgroundColor: Theme.of(context).colorScheme.primary,
           ),
         );
         unawaited(_loadLinkedPatients());
@@ -118,7 +118,7 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
     } on Exception catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('فشل ربط الدعوة: $error')),
+          SnackBar(content: Text('${l10n.linkFailed}: $error')),
         );
       }
     } finally {
@@ -127,6 +127,7 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
   }
 
   Future<void> _showServerConfigDialog() async {
+    final l10n = AppLocalizations.of(context)!;
     final tokenManager = getIt.isRegistered<AuthTokenManager>()
         ? getIt<AuthTokenManager>()
         : AuthTokenManager();
@@ -137,12 +138,12 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
     final newUrl = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('إعدادات خادم الباك إند'),
+        title: Text(l10n.serverSettings),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('عنوان السيرفر (Server URL):'),
+            Text(l10n.serverUrl),
             const SizedBox(height: 8),
             TextField(
               controller: controller,
@@ -152,20 +153,22 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'ملاحظة: للأندرويد إيموليتور استخدم http://10.0.2.2:5000\nللأجهزة الحقيقية استخدم عنوان IP جهازك المحلي.',
-              style: TextStyle(fontSize: 11, color: Colors.grey),
+            Text(
+              l10n.serverUrlNote,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.outline,
+                  ),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('إلغاء'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, controller.text.trim()),
-            child: const Text('حفظ'),
+            child: Text(l10n.save),
           ),
         ],
       ),
@@ -175,7 +178,7 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
       await tokenManager.setServerUrl(newUrl);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('تم تحديث عنوان الخادم بنجاح!')),
+          SnackBar(content: Text(l10n.serverUrlUpdated)),
         );
       }
     }
@@ -223,18 +226,13 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
     final compactHero = MediaQuery.sizeOf(context).width < 420;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.caregiverPageTitle),
+        title: Text(
+          l10n.caregiverPageTitle,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+        ),
         actions: [
-          IconButton(
-            tooltip: 'إعدادات الخادم',
-            onPressed: _showServerConfigDialog,
-            icon: const Icon(Icons.dns_outlined),
-          ),
-          IconButton(
-            tooltip: l10n.settings,
-            onPressed: () => context.push('/settings'),
-            icon: const Icon(Icons.settings_outlined),
-          ),
           IconButton(
             icon: _syncing
                 ? const SizedBox(
@@ -323,12 +321,9 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                               children: [
                                 Text(
                                   '${l10n.inviteCode}: $_inviteCode',
-                                  style: TextStyle(
-                                    fontSize: 18,
+                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.bold,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
+                                    color: colors.primary,
                                   ),
                                 ),
                                 IconButton(
@@ -367,7 +362,7 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                                     ? null
                                     : _showAcceptInviteDialog,
                                 icon: const Icon(Icons.link_rounded),
-                                label: const Text('ربط مريض (إدخال رمز)'),
+                                label: Text(l10n.linkPatientEnterCode),
                               ),
                             ],
                           ),
@@ -400,15 +395,16 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute<void>(
-                          builder: (context) => const PatientCareDashboardScreen(
+                          builder: (context) => PatientCareDashboardScreen(
                             patientId: 'demo-patient-id',
-                            patientName: 'الوالد (تجربة وضع المرافق)',
+                            patientName: l10n.previewCaregiverDashboard,
+                            isPreview: true,
                           ),
                         ),
                       );
                     },
                     icon: const Icon(Icons.preview_rounded),
-                    label: const Text('معاينة لوحة متابعة المريض (وضع المرافق)'),
+                    label: Text(l10n.previewCaregiverDashboard),
                   ),
                 ] else
                   ..._linkedPatients.map(
@@ -417,7 +413,7 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                       elevation: 1,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(color: colors.primary.withOpacity(0.2)),
+                        side: BorderSide(color: colors.outlineVariant),
                       ),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(12),
@@ -427,7 +423,7 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                             MaterialPageRoute<void>(
                               builder: (context) => PatientCareDashboardScreen(
                                 patientId: p['patientId']?.toString() ?? '',
-                                patientName: p['fullName']?.toString() ?? 'مريض مرتبط',
+                                patientName: p['fullName']?.toString() ?? l10n.connectedPatient,
                               ),
                             ),
                           );
@@ -446,13 +442,17 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      p['fullName']?.toString() ?? 'مريض مرتبط',
-                                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                                      p['fullName']?.toString() ?? l10n.connectedPatient,
+                                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      '${p['email'] ?? ''} • ${p['role'] ?? 'مرافق'}',
-                                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                                      '${p['email'] ?? ''} • ${p['role'] ?? l10n.caregiverRole}',
+                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -463,19 +463,18 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: colors.primary.withOpacity(0.1),
+                                  color: colors.primaryContainer.withValues(alpha: 0.3),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'متابعة الجرعات',
-                                      style: TextStyle(
-                                        color: colors.primary,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      l10n.followDoses,
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                            color: colors.primary,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                     const SizedBox(width: 4),
                                     Icon(Icons.arrow_forward_ios, size: 12, color: colors.primary),
@@ -502,6 +501,12 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                     title: Text(l10n.noCaregiverAlerts),
                     subtitle: Text(l10n.caregiverAlertsHelp),
                   ),
+                ),
+                const SizedBox(height: 16),
+                OutlinedButton.icon(
+                  onPressed: _showServerConfigDialog,
+                  icon: const Icon(Icons.dns_outlined),
+                  label: Text(l10n.serverSettings),
                 ),
               ],
             ),

@@ -111,6 +111,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get editMedication => 'تعديل بيانات الدواء';
 
   @override
+  String get save => 'حفظ';
+
+  @override
   String get saveMedication => 'حفظ الدواء';
 
   @override
@@ -767,7 +770,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get searchMedicineHint => 'ابحث عن اسم الدواء... (Search medicine)';
+  String get searchMedicineHint => 'ابحث عن اسم الدواء...';
 
   @override
   String get voiceSearch => 'البحث الصوتي';
@@ -797,7 +800,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stockStable => 'متوفر ومستقر';
 
   @override
-  String get refillRequest => 'طلب إعادة صرف (Refill)';
+  String get refillRequest => 'طلب إعادة صرف الدواء';
 
   @override
   String get refillSent => 'تم إرسال طلب إعادة الصرف للصيدلية الشريكة بنجاح';
@@ -818,7 +821,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمكن لمرافقك الصحي ترتيب وصول أدوية الأمراض المزمنة إلى باب المنزل قبل نفادها تلقائياً.';
 
   @override
-  String get addNewMedicationButton => 'إضافة دواء جديد (Add Medication)';
+  String get addNewMedicationButton => 'إضافة دواء جديد';
 
   @override
   String get recordDose => 'تسجيل جرعة';
@@ -988,4 +991,172 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeLocationGuidance => 'مكان وشكل الدواء بالمنزل:';
+
+  @override
+  String get linkPatientOrCaregiver => 'ربط مريض أو مرافق';
+
+  @override
+  String get enterInviteCodeHelp =>
+      'أدخل رمز الدعوة المكون من 6 إلى 8 أحرف وأرقام:';
+
+  @override
+  String get linkNow => 'ربط الآن';
+
+  @override
+  String get accountLinkedSuccess => 'تم ربط الحساب بنجاح عبر رمز الدعوة!';
+
+  @override
+  String get linkFailed => 'فشل ربط الدعوة';
+
+  @override
+  String get serverSettings => 'إعدادات الخادم';
+
+  @override
+  String get serverUrl => 'عنوان السيرفر (Server URL)';
+
+  @override
+  String get serverUrlNote =>
+      'ملاحظة: للأندرويد إيموليتور استخدم http://10.0.2.2:5000 وللأجهزة الحقيقية استخدم عنوان IP جهازك المحلي.';
+
+  @override
+  String get serverUrlUpdated => 'تم تحديث عنوان الخادم بنجاح!';
+
+  @override
+  String get linkPatientEnterCode => 'ربط مريض (إدخال رمز)';
+
+  @override
+  String get previewCaregiverDashboard =>
+      'معاينة لوحة متابعة المريض (وضع المرافق)';
+
+  @override
+  String get followDoses => 'متابعة الجرعات';
+
+  @override
+  String get caregiverDashboardTitle => 'لوحة متابعة المريض';
+
+  @override
+  String get caregiverRole => 'مرافق';
+
+  @override
+  String get connectedPatient => 'مريض مرتبط';
+
+  @override
+  String get dosesTaken => 'أُخذت';
+
+  @override
+  String get dosesMissed => 'فائتة';
+
+  @override
+  String get dosesPending => 'قادمة';
+
+  @override
+  String get reassureWhatsApp => 'اطمئنان (واتساب/مشاركة)';
+
+  @override
+  String get caregiverAdministeredDose => 'أعطيته الجرعة بنفسي';
+
+  @override
+  String get patientAdherenceHigh => 'التزام ممتاز';
+
+  @override
+  String get patientAdherenceNeedsAttention => 'يحتاج إلى متابعة';
+
+  @override
+  String get chooseRoleTitle => 'كيف ستستخدم تطبيق جرعتي؟';
+
+  @override
+  String get chooseRoleSubtitle =>
+      'اختر دورك الآن، ويمكنك التغيير في أي وقت من الإعدادات.';
+
+  @override
+  String get rolePatientTitle => 'شخص عادي / مريض';
+
+  @override
+  String get rolePatientDescription =>
+      'أتابع مواعيد أدويتي وتنبيهاتي اليومية بنفسي.';
+
+  @override
+  String get roleCaregiverTitle => 'مرافق / فرد من العائلة';
+
+  @override
+  String get roleCaregiverDescription =>
+      'أطمئن على التزام شخص عزيز بأدويته وأتابع جرعاته.';
+
+  @override
+  String get accountRole => 'نوع الحساب';
+
+  @override
+  String get switchAccountRole => 'تغيير نوع الحساب';
+
+  @override
+  String get adherenceAndReportsTitle => 'الالتزام والتقارير';
+
+  @override
+  String streakDaysTitle(int days) {
+    return 'سلسلة التزام $days أيام';
+  }
+
+  @override
+  String get streakEncouragement => 'عمل رائع في الانتظام بمواعيد أدويتك.';
+
+  @override
+  String get streakEmptyEncouragement =>
+      'ابدأ بتسجيل جرعاتك اليوم لبناء سلسلة التزام.';
+
+  @override
+  String get adherenceRateLabel => 'نسبة الالتزام';
+
+  @override
+  String get weeklyOverviewHeading => 'نظرة عامة خلال الأسبوع';
+
+  @override
+  String get reportPeriodLast7Days => 'آخر 7 أيام';
+
+  @override
+  String get reportPeriodLast30Days => 'آخر 30 يومًا';
+
+  @override
+  String get reportTemplatesHeading => 'قوالب التقارير (PDF)';
+
+  @override
+  String get reportTemplatesSubtitle =>
+      'اختر القالب المناسب للطبيب أو للمتابعة العائلية.';
+
+  @override
+  String get reportTemplateDoctorTitle => 'ملخص طبيب (Adherence Summary)';
+
+  @override
+  String get reportTemplateDoctorDesc =>
+      'نسبة الالتزام، الجرعات المأخوذة والفائتة، قائمة الأدوية، ومربع لملاحظات الطبيب.';
+
+  @override
+  String get reportTemplateScheduleTitle =>
+      'جدول الأدوية الحالي (للثلاجة/الصيدلي)';
+
+  @override
+  String get reportTemplateScheduleDesc =>
+      'قائمة مرتبة بالأدوية النشطة والجرعات والتعليمات والأدوية الحرجة.';
+
+  @override
+  String get reportTemplateLogTitle => 'سجل الجرعات التفصيلي';
+
+  @override
+  String get reportTemplateLogDesc =>
+      'سجل زمني بحالة كل جرعة (تم التناول، فائتة، متخطاة، مؤجلة) للمراجعة.';
+
+  @override
+  String get exportSelectedPdfReport => 'تصدير ومشاركة التقرير (PDF)';
+
+  @override
+  String get exportBackupJsonButton => 'تصدير نسخة احتياطية (JSON)';
+
+  @override
+  String get reportExportSuccess => 'تم تجهيز التقرير بنجاح.';
+
+  @override
+  String get reportExportFailed => 'تعذر تصدير التقرير';
+
+  @override
+  String get noDataForReportPeriod =>
+      'لا توجد جرعات مسجّلة خلال هذه الفترة بعد.';
 }

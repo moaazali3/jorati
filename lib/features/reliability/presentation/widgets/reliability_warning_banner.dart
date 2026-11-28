@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:medication_reminder/app/design_tokens.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/core/permissions/reliability_checker.dart';
 import 'package:medication_reminder/features/reliability/presentation/pages/reliability_checklist_screen.dart';
@@ -45,21 +46,20 @@ class _ReliabilityWarningBannerState extends State<ReliabilityWarningBanner> {
         ? l10n.exactAlarmsNeedAttention
         : l10n.batteryOptimizationNeedAttention;
 
+    final colors = Theme.of(context).colorScheme;
     final bgColor = isDark
-        ? const Color(0xFF450A0A).withValues(alpha: 0.6)
-        : const Color(0xFFFEF2F2);
-    final borderColor = isDark
-        ? const Color(0xFF7F1D1D)
-        : const Color(0xFFFECACA);
+        ? colors.errorContainer.withValues(alpha: 0.3)
+        : AppDesignTokens.danger.withValues(alpha: 0.08);
+    final borderColor = AppDesignTokens.danger.withValues(alpha: 0.35);
     final textColor = isDark
-        ? const Color(0xFFFCA5A5)
-        : const Color(0xFFB91C1C);
+        ? colors.onErrorContainer
+        : AppDesignTokens.dangerOverdue;
     final titleColor = isDark
-        ? const Color(0xFFFEE2E2)
-        : const Color(0xFF991B1B);
+        ? colors.error
+        : AppDesignTokens.dangerOverdue;
     final iconColor = isDark
-        ? const Color(0xFFF87171)
-        : const Color(0xFFDC2626);
+        ? colors.error
+        : AppDesignTokens.danger;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -97,18 +97,15 @@ class _ReliabilityWarningBannerState extends State<ReliabilityWarningBanner> {
               children: [
                 Text(
                   l10n.remindersDelayed,
-                  style: TextStyle(
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
-                    fontSize: 14,
                     color: titleColor,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   message,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: textColor,
                     height: 1.3,
                   ),
@@ -135,13 +132,16 @@ class _ReliabilityWarningBannerState extends State<ReliabilityWarningBanner> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               minimumSize: const Size(60, 36),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(9999),
                 side: BorderSide(color: borderColor),
               ),
             ),
             child: Text(
               l10n.fix,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: iconColor,
+              ),
             ),
           ),
         ],

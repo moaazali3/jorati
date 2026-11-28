@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Dict } from "@/lib/content";
 import { SITE, PATHS, type Lang } from "@/lib/site";
 import { Icon, Check } from "./Icons";
-import { PhoneMock } from "./PhoneMock";
+import { Screenshots } from "./Screenshots";
 import { WaitlistForm } from "./WaitlistForm";
 import { CaregiverSection } from "./CaregiverSection";
 
@@ -66,28 +66,22 @@ function Hero({ t }: { t: Dict }) {
           <h1>{t.hero.title}</h1>
           <p className="lead">{t.hero.lead}</p>
           <div className="cta-row">
-            <a href="#waitlist" className="btn btn--primary">
-              {t.hero.ctaPrimary}
-            </a>
+            {SITE.playStoreUrl ? (
+              <a href={SITE.playStoreUrl} className="btn btn--primary" rel="noopener">
+                Google Play
+              </a>
+            ) : (
+              <a href="#waitlist" className="btn btn--primary">
+                {t.hero.ctaPrimary}
+              </a>
+            )}
             <a href="#how" className="btn btn--ghost">
               {t.hero.ctaSecondary}
             </a>
           </div>
-          <div className="play-row">
-            {SITE.playStoreUrl ? (
-              <a className="play-badge" href={SITE.playStoreUrl} rel="noopener">
-                Google Play
-              </a>
-            ) : (
-              <span className="play-badge play-badge--soon" aria-disabled="true">
-                <span className="play-dot" aria-hidden="true" />
-                {t.hero.playSoon}
-              </span>
-            )}
-          </div>
           <p className="hero-note">{t.hero.note}</p>
         </div>
-        <PhoneMock t={t} />
+        <Screenshots t={t} />
       </div>
     </section>
   );
@@ -226,6 +220,9 @@ function Faq({ t }: { t: Dict }) {
 }
 
 function Footer({ t }: { t: Dict }) {
+  const other: Lang = t.lang === "ar" ? "en" : "ar";
+  const privacyUrl = t.lang === "ar" ? "/privacy/" : "/en/privacy/";
+
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -237,12 +234,16 @@ function Footer({ t }: { t: Dict }) {
           </div>
         </div>
         <nav className="footer-links" aria-label="Footer">
+          <a href={privacyUrl}>{t.footer.privacy}</a>
           <a href={`mailto:${SITE.email}`}>{t.footer.contact}</a>
           {SITE.githubUrl ? (
             <a href={SITE.githubUrl} rel="noopener">
               {t.footer.github}
             </a>
           ) : null}
+          <a href={PATHS[other]} className="footer-lang-switch">
+            {t.switchLang.label}
+          </a>
         </nav>
         <p className="footer-copy">
           © {SITE.year} {SITE.maker}. {t.footer.rights}.

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:medication_reminder/app/design_tokens.dart';
+import 'package:medication_reminder/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -50,10 +52,11 @@ class _SplashScreenState extends State<SplashScreen>
 
     final prefs = await SharedPreferences.getInstance();
     final onboardingCompleted = prefs.getBool('onboarding_completed') ?? false;
+    final userRole = prefs.getString('app_user_role');
 
     if (!mounted) return;
     if (onboardingCompleted) {
-      context.go('/home');
+      context.go(userRole == 'caregiver' ? '/caregivers' : '/home');
     } else {
       context.go('/onboarding');
     }
@@ -68,11 +71,12 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context);
     final backgroundColor =
-        isDark ? const Color(0xFF131B2E) : const Color(0xFFECFDF5);
-    final primaryColor =
-        isDark ? const Color(0xFF6FFBBE) : const Color(0xFF0F766E);
+        isDark ? colors.surface : AppDesignTokens.surfaceCream;
+    final primaryColor = colors.primary;
 
     return Scaffold(
       backgroundColor: backgroundColor,
@@ -97,23 +101,19 @@ class _SplashScreenState extends State<SplashScreen>
                       ),
                       const SizedBox(height: 22),
                       Text(
-                        'جرعتي',
-                        style: TextStyle(
-                          fontSize: 34,
+                        l10n?.appTitle ?? 'جرعتي',
+                        style: Theme.of(context).textTheme.displayLarge?.copyWith(
                           fontWeight: FontWeight.w900,
-                          color: isDark ? Colors.white : const Color(0xFF0F766E),
+                          color: colors.primary,
                           letterSpacing: 0.5,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         "Jor'ati • MedReminder",
-                        style: TextStyle(
-                          fontSize: 15,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: isDark
-                              ? const Color(0xFF94A3B8)
-                              : const Color(0xFF0D7A5F),
+                          color: colors.onSurfaceVariant,
                           letterSpacing: 1,
                         ),
                       ),
@@ -121,12 +121,8 @@ class _SplashScreenState extends State<SplashScreen>
                       Text(
                         'رفيقك اليومي لتنظيم الأدوية والرعاية الصحية',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: isDark
-                              ? const Color(0xFFCBD5E1)
-                              : const Color(0xFF3E4944),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -137,6 +133,7 @@ class _SplashScreenState extends State<SplashScreen>
                     padding: const EdgeInsets.only(bottom: 24),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
                           Icons.shield_outlined,
@@ -144,14 +141,13 @@ class _SplashScreenState extends State<SplashScreen>
                           color: primaryColor,
                         ),
                         const SizedBox(width: 6),
-                        Text(
-                          'البيانات محفوظة على هذا الجهاز بأمان 🔒',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: isDark
-                                ? const Color(0xFF94A3B8)
-                                : const Color(0xFF6E7A74),
+                        Flexible(
+                          child: Text(
+                            l10n?.localDataSecure ?? 'البيانات محفوظة على هذا الجهاز بأمان',
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: colors.outline,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
                         ),
                       ],
@@ -217,8 +213,8 @@ class _JoratiLogoPainter extends CustomPainter {
 
     // Track circle (background ring)
     final trackColor = isDark
-        ? const Color(0xFF134E48).withValues(alpha: 0.5)
-        : const Color(0xFFA7F3D0);
+        ? AppDesignTokens.primaryContainerDark.withValues(alpha: 0.5)
+        : AppDesignTokens.primaryFixed.withValues(alpha: 0.5);
     final trackPaint = Paint()
       ..color = trackColor
       ..style = PaintingStyle.stroke
@@ -228,8 +224,8 @@ class _JoratiLogoPainter extends CustomPainter {
 
     // Dynamic loading arc rotating smoothly around the ring
     final arcColor = isDark
-        ? const Color(0xFF6FFBBE)
-        : const Color(0xFF0F766E);
+        ? AppDesignTokens.primaryDark
+        : AppDesignTokens.primary;
     final arcPaint = Paint()
       ..color = arcColor
       ..style = PaintingStyle.stroke
@@ -259,26 +255,26 @@ class _JoratiLogoPainter extends CustomPainter {
       ..rotate(-math.pi / 4)
       ..scale(pillBreath, pillBreath);
 
-    final tealPaint = Paint()
+    final primaryHalfPaint = Paint()
       ..color = arcColor
       ..style = PaintingStyle.fill;
-    final amberPaint = Paint()
-      ..color = const Color(0xFFF59E0B)
+    final secondaryHalfPaint = Paint()
+      ..color = isDark ? AppDesignTokens.secondaryDark : AppDesignTokens.primaryFixed
       ..style = PaintingStyle.fill;
 
     final capRadius = Radius.circular(24.0 * s);
     final gap = 0.8 * s;
 
-    // Left teal half of pill
+    // Left primary emerald half of pill
     final leftRect = Rect.fromLTRB(-60.0 * s, -24.0 * s, -gap, 24.0 * s);
     final leftRRect = RRect.fromRectAndCorners(
       leftRect,
       topLeft: capRadius,
       bottomLeft: capRadius,
     );
-    canvas.drawRRect(leftRRect, tealPaint);
+    canvas.drawRRect(leftRRect, primaryHalfPaint);
 
-    // Right amber half of pill
+    // Right secondary emerald half of pill
     final rightRect = Rect.fromLTRB(gap, -24.0 * s, 60.0 * s, 24.0 * s);
     final rightRRect = RRect.fromRectAndCorners(
       rightRect,
@@ -286,7 +282,7 @@ class _JoratiLogoPainter extends CustomPainter {
       bottomRight: capRadius,
     );
     canvas
-      ..drawRRect(rightRRect, amberPaint)
+      ..drawRRect(rightRRect, secondaryHalfPaint)
       ..restore();
   }
 

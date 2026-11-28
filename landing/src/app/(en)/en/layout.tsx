@@ -1,4 +1,5 @@
-import "@fontsource-variable/cairo";
+import "@fontsource-variable/noto-sans";
+import "@fontsource-variable/noto-sans-arabic";
 import "../../globals.css";
 import { buildMetadata, viewport as vp } from "@/lib/metadata";
 

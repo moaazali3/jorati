@@ -223,7 +223,27 @@ class HttpRemoteDataSource implements RemoteDataSource {
       if (map.containsKey('message')) return map['message'].toString();
       if (map.containsKey('title')) return map['title'].toString();
     }
-    return e.message ?? 'حدث خطأ غير متوقع أثناء الاتصال بالخادم.';
+
+    // Fall back to readable messages per status code so raw Dio/HTTP text never
+    // reaches the UI (e.g. a 404 from a route that does not match).
+    switch (e.response?.statusCode) {
+      case 400:
+        return 'البيانات المرسلة غير صحيحة. يرجى المحاولة مرة أخرى.';
+      case 401:
+        return 'انتهت جلسة الدخول. يرجى تسجيل الدخول من جديد.';
+      case 403:
+        return 'لا تملك صلاحية الوصول إلى بيانات هذا المريض.';
+      case 404:
+        return 'لم يتم العثور على بيانات المريض. تأكد من أن الحساب مرتبط بك.';
+      case 409:
+        return 'تم تنفيذ هذا الإجراء بالفعل.';
+      default:
+        break;
+    }
+    if (e.response?.statusCode != null && e.response!.statusCode! >= 500) {
+      return 'حدث خطأ في الخادم. يرجى المحاولة بعد قليل.';
+    }
+    return 'حدث خطأ غير متوقع أثناء الاتصال بالخادم.';
   }
 }
 

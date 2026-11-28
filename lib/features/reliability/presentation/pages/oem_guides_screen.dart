@@ -174,10 +174,9 @@ class _OemGuidesScreenState extends State<OemGuidesScreen> {
           children: [
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
             const Divider(height: 24),
             ...steps.asMap().entries.map((entry) {
@@ -192,14 +191,14 @@ class _OemGuidesScreenState extends State<OemGuidesScreen> {
                       radius: 12,
                       child: Text(
                         '$idx',
-                        style: const TextStyle(fontSize: 12),
+                        style: Theme.of(context).textTheme.labelSmall,
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         step,
-                        style: const TextStyle(fontSize: 14),
+                        style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ),
                   ],

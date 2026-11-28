@@ -296,6 +296,12 @@ abstract class AppLocalizations {
   /// **'Edit Medication'**
   String get editMedication;
 
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
   /// No description provided for @saveMedication.
   ///
   /// In en, this message translates to:
@@ -1897,6 +1903,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location & appearance at home:'**
   String get homeLocationGuidance;
+
+  /// No description provided for @linkPatientOrCaregiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Patient or Caregiver'**
+  String get linkPatientOrCaregiver;
+
+  /// No description provided for @enterInviteCodeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 to 8 character invite code:'**
+  String get enterInviteCodeHelp;
+
+  /// No description provided for @linkNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Now'**
+  String get linkNow;
+
+  /// No description provided for @accountLinkedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account linked successfully via invite code!'**
+  String get accountLinkedSuccess;
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to link invite'**
+  String get linkFailed;
+
+  /// No description provided for @serverSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Server Settings'**
+  String get serverSettings;
+
+  /// No description provided for @serverUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Server URL'**
+  String get serverUrl;
+
+  /// No description provided for @serverUrlNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: For Android emulator use http://10.0.2.2:5000, for real devices use your local IP.'**
+  String get serverUrlNote;
+
+  /// No description provided for @serverUrlUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Server URL updated successfully!'**
+  String get serverUrlUpdated;
+
+  /// No description provided for @linkPatientEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Patient (Enter Code)'**
+  String get linkPatientEnterCode;
+
+  /// No description provided for @previewCaregiverDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Patient Care Dashboard (Caregiver Mode)'**
+  String get previewCaregiverDashboard;
+
+  /// No description provided for @followDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'View Doses'**
+  String get followDoses;
+
+  /// No description provided for @caregiverDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Care Dashboard'**
+  String get caregiverDashboardTitle;
+
+  /// No description provided for @caregiverRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver'**
+  String get caregiverRole;
+
+  /// No description provided for @connectedPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked Patient'**
+  String get connectedPatient;
+
+  /// No description provided for @dosesTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get dosesTaken;
+
+  /// No description provided for @dosesMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get dosesMissed;
+
+  /// No description provided for @dosesPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get dosesPending;
+
+  /// No description provided for @reassureWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in (WhatsApp/Share)'**
+  String get reassureWhatsApp;
+
+  /// No description provided for @caregiverAdministeredDose.
+  ///
+  /// In en, this message translates to:
+  /// **'I gave the dose myself'**
+  String get caregiverAdministeredDose;
+
+  /// No description provided for @patientAdherenceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent Adherence'**
+  String get patientAdherenceHigh;
+
+  /// No description provided for @patientAdherenceNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Attention'**
+  String get patientAdherenceNeedsAttention;
+
+  /// No description provided for @chooseRoleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you use Jor\'ati?'**
+  String get chooseRoleTitle;
+
+  /// No description provided for @chooseRoleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your role now — you can switch anytime in Settings.'**
+  String get chooseRoleSubtitle;
+
+  /// No description provided for @rolePatientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient / Personal Use'**
+  String get rolePatientTitle;
+
+  /// No description provided for @rolePatientDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'I manage my own medication schedule and daily alarms.'**
+  String get rolePatientDescription;
+
+  /// No description provided for @roleCaregiverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver / Family Member'**
+  String get roleCaregiverTitle;
+
+  /// No description provided for @roleCaregiverDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'I check in on a loved one\'s doses and adherence.'**
+  String get roleCaregiverDescription;
+
+  /// No description provided for @accountRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Role'**
+  String get accountRole;
+
+  /// No description provided for @switchAccountRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch Account Role'**
+  String get switchAccountRole;
+
+  /// No description provided for @adherenceAndReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adherence & Reports'**
+  String get adherenceAndReportsTitle;
+
+  /// No description provided for @streakDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-Day Streak!'**
+  String streakDaysTitle(int days);
+
+  /// No description provided for @streakEncouragement.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job taking your medications consistently.'**
+  String get streakEncouragement;
+
+  /// No description provided for @streakEmptyEncouragement.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your doses today to start building your streak.'**
+  String get streakEmptyEncouragement;
+
+  /// No description provided for @adherenceRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Adherence'**
+  String get adherenceRateLabel;
+
+  /// No description provided for @weeklyOverviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Overview'**
+  String get weeklyOverviewHeading;
+
+  /// No description provided for @reportPeriodLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get reportPeriodLast7Days;
+
+  /// No description provided for @reportPeriodLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get reportPeriodLast30Days;
+
+  /// No description provided for @reportTemplatesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Templates (PDF)'**
+  String get reportTemplatesHeading;
+
+  /// No description provided for @reportTemplatesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the format that best fits your doctor visit or family follow-up.'**
+  String get reportTemplatesSubtitle;
+
+  /// No description provided for @reportTemplateDoctorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor Adherence Summary'**
+  String get reportTemplateDoctorTitle;
+
+  /// No description provided for @reportTemplateDoctorDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Adherence rate, taken vs. missed doses, active medications, and doctor notes box.'**
+  String get reportTemplateDoctorDesc;
+
+  /// No description provided for @reportTemplateScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Medication Sheet'**
+  String get reportTemplateScheduleTitle;
+
+  /// No description provided for @reportTemplateScheduleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean printable list of active medications, doses, instructions, and critical flags.'**
+  String get reportTemplateScheduleDesc;
+
+  /// No description provided for @reportTemplateLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed Dose History'**
+  String get reportTemplateLogTitle;
+
+  /// No description provided for @reportTemplateLogDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronological log of each dose status (taken, missed, skipped, snoozed).'**
+  String get reportTemplateLogDesc;
+
+  /// No description provided for @exportSelectedPdfReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export & Share PDF Report'**
+  String get exportSelectedPdfReport;
+
+  /// No description provided for @exportBackupJsonButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Backup (JSON)'**
+  String get exportBackupJsonButton;
+
+  /// No description provided for @reportExportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Report generated successfully.'**
+  String get reportExportSuccess;
+
+  /// No description provided for @reportExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export report'**
+  String get reportExportFailed;
+
+  /// No description provided for @noDataForReportPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded doses in this period yet.'**
+  String get noDataForReportPeriod;
 }
 
 class _AppLocalizationsDelegate

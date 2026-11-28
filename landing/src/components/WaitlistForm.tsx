@@ -79,7 +79,8 @@ export function WaitlistForm({ t }: { t: Dict }) {
         </p>
       </form>
       <p className="waitlist-fine">
-        {w.fine}{" "}
+        {w.fine} {w.consentText}{" "}
+        <a href={t.lang === "ar" ? "/privacy/" : "/en/privacy/"}>{w.privacyLinkText}</a>.{" "}
         <a href={mailto}>{w.mailtoText}</a>
       </p>
     </div>

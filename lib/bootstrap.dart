@@ -22,11 +22,36 @@ void bootstrap() {
         configureDependencies();
 
         final notificationService = getIt<NotificationService>();
-        await notificationService.initialize();
+        try {
+          await notificationService.initialize();
+        } on Object catch (error, stackTrace) {
+          log(
+            'Failed to initialize notifications during startup: $error',
+            stackTrace: stackTrace,
+          );
+        }
+
         final settingsCubit = getIt<SettingsCubit>();
-        await settingsCubit.loadSettings();
-        final initialAlarmEventId = await notificationService
-            .getInitialAlarmEventId();
+        try {
+          await settingsCubit.loadSettings();
+        } on Object catch (error, stackTrace) {
+          log(
+            'Failed to load settings during startup: $error',
+            stackTrace: stackTrace,
+          );
+        }
+
+        String? initialAlarmEventId;
+        try {
+          initialAlarmEventId = await notificationService
+              .getInitialAlarmEventId();
+        } on Object catch (error, stackTrace) {
+          log(
+            'Failed to inspect initial alarm launch details: $error',
+            stackTrace: stackTrace,
+          );
+        }
+
         final initialLocation = initialAlarmEventId != null
             ? '/alarm?eventId=${Uri.encodeQueryComponent(initialAlarmEventId)}'
             : '/splash';

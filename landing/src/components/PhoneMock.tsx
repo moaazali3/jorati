@@ -6,14 +6,14 @@ function Ring({ done, total }: { done: number; total: number }) {
   const c = 2 * Math.PI * r;
   return (
     <svg viewBox="0 0 88 88" width="88" height="88" className="mock-ring">
-      {/* Fixed colours: the mock screen looks the same in light and dark mode */}
-      <circle cx="44" cy="44" r={r} fill="none" stroke="#a7f3d0" strokeWidth="9" />
+      {/* Serene Medical Care emerald ring tokens */}
+      <circle cx="44" cy="44" r={r} fill="none" stroke="#98f4d3" strokeWidth="9" />
       <circle
         cx="44"
         cy="44"
         r={r}
         fill="none"
-        stroke="#0f766e"
+        stroke="#005f49"
         strokeWidth="9"
         strokeLinecap="round"
         strokeDasharray={`${(c * done) / total} ${c}`}

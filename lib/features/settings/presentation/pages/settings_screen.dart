@@ -27,6 +27,9 @@ class SettingsScreen extends StatelessWidget {
           final cubit = getIt<SettingsCubit>();
           final isArabic = state.locale.languageCode == 'ar';
           final colors = Theme.of(context).colorScheme;
+          final isEffectiveDark = state.themeMode == ThemeMode.dark ||
+              (state.themeMode == ThemeMode.system &&
+                  Theme.of(context).brightness == Brightness.dark);
 
           return Scaffold(
             appBar: AppBar(
@@ -104,10 +107,70 @@ class SettingsScreen extends StatelessWidget {
                       unawaited(cubit.setUseArabicDigits(enabled: val));
                     },
                   ),
+                ListTile(
+                  leading: Icon(
+                    state.userRole == AppUserRole.caregiver
+                        ? Icons.people_alt_outlined
+                        : Icons.person_outline_rounded,
+                  ),
+                  title: Text(l10n.accountRole),
+                  subtitle: Text(
+                    state.userRole == AppUserRole.caregiver
+                        ? l10n.roleCaregiverTitle
+                        : l10n.rolePatientTitle,
+                  ),
+                  trailing: const Icon(Icons.swap_horiz),
+                  onTap: () async {
+                    final selectedRole = await showDialog<AppUserRole>(
+                      context: context,
+                      builder: (dialogCtx) => SimpleDialog(
+                        title: Text(l10n.switchAccountRole),
+                        children: [
+                          SimpleDialogOption(
+                            onPressed: () =>
+                                Navigator.pop(dialogCtx, AppUserRole.patient),
+                            child: ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(Icons.medication_rounded),
+                              title: Text(l10n.rolePatientTitle),
+                              subtitle: Text(l10n.rolePatientDescription),
+                              trailing: state.userRole == AppUserRole.patient
+                                  ? Icon(
+                                      Icons.check_circle,
+                                      color: colors.primary,
+                                    )
+                                  : null,
+                            ),
+                          ),
+                          SimpleDialogOption(
+                            onPressed: () =>
+                                Navigator.pop(dialogCtx, AppUserRole.caregiver),
+                            child: ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(Icons.people_alt_rounded),
+                              title: Text(l10n.roleCaregiverTitle),
+                              subtitle: Text(l10n.roleCaregiverDescription),
+                              trailing: state.userRole == AppUserRole.caregiver
+                                  ? Icon(
+                                      Icons.check_circle,
+                                      color: colors.primary,
+                                    )
+                                  : null,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (selectedRole != null &&
+                        selectedRole != state.userRole) {
+                      await cubit.setUserRole(selectedRole);
+                    }
+                  },
+                ),
                 SwitchListTile(
                   secondary: const Icon(Icons.dark_mode),
                   title: Text(l10n.darkMode),
-                  value: state.themeMode == ThemeMode.dark,
+                  value: isEffectiveDark,
                   onChanged: (val) {
                     unawaited(
                       cubit.setThemeMode(
@@ -361,9 +424,9 @@ class _AccountTileState extends State<_AccountTile> {
                   await _loadUser();
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('تم تسجيل الدخول بنجاح!'),
-                        backgroundColor: Color(0xFF005F49),
+                      SnackBar(
+                        content: const Text('تم تسجيل الدخول بنجاح!'),
+                        backgroundColor: Theme.of(context).colorScheme.primary,
                       ),
                     );
                   }
@@ -385,10 +448,11 @@ class _AccountTileState extends State<_AccountTile> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return ListTile(
       leading: Icon(
         _isAuth ? Icons.verified_user : Icons.account_circle_outlined,
-        color: _isAuth ? const Color(0xFF005F49) : null,
+        color: _isAuth ? colors.primary : null,
       ),
       title: Text(_isAuth ? 'الحساب السحابي الموثق' : 'الحساب والمزامنة'),
       subtitle: Text(

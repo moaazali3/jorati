@@ -65,3 +65,11 @@ flutter:
   assets:
     - assets/images/
     - assets/brand/
+    - assets/fonts/
+  fonts:
+    - family: Noto Sans
+      fonts:
+        - asset: assets/fonts/NotoSans-VariableFont.ttf
+    - family: Noto Sans Arabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-VariableFont.ttf

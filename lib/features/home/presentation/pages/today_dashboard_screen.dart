@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:medication_reminder/app/design_tokens.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/core/utils/time_formatter.dart';
 import 'package:medication_reminder/features/medication/domain/entities/medication.dart';
 import 'package:medication_reminder/features/medication/domain/repositories/medication_repository.dart';
 import 'package:medication_reminder/features/schedule/domain/entities/dose_event.dart';
 import 'package:medication_reminder/features/schedule/presentation/bloc/today_schedule_bloc.dart';
-import 'package:medication_reminder/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:medication_reminder/l10n/app_localizations.dart';
 
 class TodayDashboardScreen extends StatefulWidget {
@@ -61,79 +60,19 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).toString();
-    final todayFormatted = DateFormat.yMMMMEEEEd(locale).format(DateTime.now());
-    final userName = context.watch<SettingsCubit>().state.userName;
-    final hour = DateTime.now().hour;
-    final String greeting;
-    if (userName.isNotEmpty) {
-      greeting = (hour < 12)
-          ? l10n.greetingWithName(userName)
-          : l10n.greetingWithNameAfternoon(userName);
-    } else {
-      greeting = (hour < 12) ? l10n.greetingMorning : l10n.greetingEvening;
-    }
 
     return BlocProvider.value(
       value: _bloc,
       child: Scaffold(
         appBar: AppBar(
-          title: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Image.asset(
-                  'assets/brand/jorati_mark.png',
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => const Icon(
-                    Icons.medication_rounded,
-                    color: Color(0xFF005F49),
-                    size: 26,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      greeting,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 17,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      todayFormatted,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          title: Text(
+            l10n.today,
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
           actions: [
-            IconButton(
-              tooltip: l10n.refreshStatus,
-              onPressed: _refreshDashboard,
-              icon: const Icon(Icons.refresh_rounded),
-            ),
             IconButton(
               tooltip: l10n.settings,
               onPressed: () => context.push('/settings'),
@@ -145,8 +84,8 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
           onPressed: _openAddMedication,
           icon: const Icon(Icons.add_rounded),
           label: Text(l10n.addMedication),
-          backgroundColor: const Color(0xFF005F49),
-          foregroundColor: Colors.white,
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          foregroundColor: Theme.of(context).colorScheme.onPrimary,
         ),
         body: BlocBuilder<TodayScheduleBloc, TodayScheduleState>(
           builder: (context, state) => state.when(
@@ -228,7 +167,7 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
                                   Text(l10n.doseTakenConfirmation),
                                 ],
                               ),
-                              backgroundColor: const Color(0xFF005F49),
+                              backgroundColor: AppDesignTokens.statusSuccess,
                               behavior: SnackBarBehavior.floating,
                             ),
                           );
@@ -249,7 +188,7 @@ class _TodayDashboardScreenState extends State<TodayDashboardScreen> {
                                   Text(l10n.doseSnoozedConfirmation),
                                 ],
                               ),
-                              backgroundColor: const Color(0xFFF59E0B),
+                              backgroundColor: AppDesignTokens.statusWarning,
                               behavior: SnackBarBehavior.floating,
                             ),
                           );
@@ -349,15 +288,14 @@ class _ProgressCard extends StatelessWidget {
                   strokeWidth: 8,
                   strokeCap: StrokeCap.round,
                   backgroundColor: colors.surfaceContainerHighest,
-                  valueColor: const AlwaysStoppedAnimation(Color(0xFF005F49)),
+                  valueColor: AlwaysStoppedAnimation(colors.secondary),
                 ),
                 Center(
                   child: Text(
                     '$percentage%',
-                    style: const TextStyle(
-                      fontSize: 18,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF005F49),
+                      color: colors.secondary,
                     ),
                   ),
                 ),
@@ -372,8 +310,7 @@ class _ProgressCard extends StatelessWidget {
               children: [
                 Text(
                   l10n.todaySummaryHeading,
-                  style: TextStyle(
-                    fontSize: 13,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: colors.onSurfaceVariant,
                   ),
@@ -381,8 +318,7 @@ class _ProgressCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   l10n.todayProgressCount(taken, total),
-                  style: const TextStyle(
-                    fontSize: 16,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -393,11 +329,10 @@ class _ProgressCard extends StatelessWidget {
                       : remaining == 0
                           ? l10n.todayProgressPraiseAll
                           : l10n.todayProgressPraisePart('$remaining'),
-                  style: TextStyle(
-                    fontSize: 12,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w500,
                     color: remaining == 0
-                        ? const Color(0xFF005F49)
+                        ? colors.primary
                         : colors.onSurfaceVariant,
                   ),
                 ),
@@ -436,7 +371,7 @@ class _HeroNextDoseCard extends StatelessWidget {
     final now = DateTime.now();
     final difference = event.scheduledAt.difference(now);
     final isFuture = difference.inMinutes > 0;
-    const statusColor = Color(0xFFF59E0B); // Amber for due/upcoming
+    const statusColor = AppDesignTokens.statusWarning; // Amber for due/upcoming
 
     // Instruction and meal guidance
     final mealInstruction = medication?.instructions != null &&
@@ -495,8 +430,7 @@ class _HeroNextDoseCard extends StatelessWidget {
                             isFuture
                                 ? '${l10n.nextDose}: ${formatCountdownDuration(context, difference)} • ${formatWallClock12h(context, event.localWallClock)}'
                                 : l10n.heroNextDoseDue(formatWallClock12h(context, event.localWallClock)),
-                            style: const TextStyle(
-                              fontSize: 12,
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(
                               fontWeight: FontWeight.w700,
                               color: statusColor,
                             ),
@@ -516,12 +450,12 @@ class _HeroNextDoseCard extends StatelessWidget {
                       width: 54,
                       height: 54,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF005F49).withValues(alpha: 0.1),
+                        color: colors.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.medication_rounded,
-                        color: Color(0xFF005F49),
+                        color: colors.primary,
                         size: 32,
                       ),
                     ),
@@ -532,9 +466,9 @@ class _HeroNextDoseCard extends StatelessWidget {
                         children: [
                           Text(
                             medication?.name ?? l10n.medicationUnavailable,
-                            style: const TextStyle(
-                              fontSize: 22,
+                            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                               fontWeight: FontWeight.w800,
+                              color: colors.onSurface,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -548,15 +482,14 @@ class _HeroNextDoseCard extends StatelessWidget {
                                   vertical: 3,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF005888).withValues(alpha: 0.1),
+                                  color: colors.tertiary.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
                                   medication?.form ?? l10n.medType,
-                                  style: const TextStyle(
-                                    fontSize: 11,
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF005888),
+                                    color: colors.tertiary,
                                   ),
                                 ),
                               ),
@@ -572,8 +505,7 @@ class _HeroNextDoseCard extends StatelessWidget {
                                   ),
                                   child: Text(
                                     '${medication!.doseAmount} ${medication!.doseUnit} · ${medication!.strength}',
-                                    style: TextStyle(
-                                      fontSize: 11,
+                                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                       fontWeight: FontWeight.w600,
                                       color: colors.onSurfaceVariant,
                                     ),
@@ -601,17 +533,16 @@ class _HeroNextDoseCard extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.restaurant_rounded,
                         size: 16,
-                        color: Color(0xFF005F49),
+                        color: colors.primary,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          mealInstruction,
-                          style: TextStyle(
-                            fontSize: 13,
+                           mealInstruction,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontWeight: FontWeight.w600,
                             color: colors.onSurface,
                           ),
@@ -623,23 +554,23 @@ class _HeroNextDoseCard extends StatelessWidget {
 
                 const SizedBox(height: 18),
 
-                // GIANT SENIOR-FRIENDLY TAKEN BUTTON (58dp height!)
+                // GIANT SENIOR-FRIENDLY TAKEN BUTTON (56dp height, pill shape!)
                 FilledButton.icon(
                   onPressed: onTaken,
                   icon: const Icon(Icons.check_circle_rounded, size: 26),
                   label: Text(
                     l10n.takeDoseNow,
-                    style: const TextStyle(
-                      fontSize: 19,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w800,
+                      color: colors.onPrimary,
                     ),
                   ),
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(58),
-                    backgroundColor: const Color(0xFF005F49),
-                    foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(AppDesignTokens.minTouchTargetSize),
+                    backgroundColor: colors.primary,
+                    foregroundColor: colors.onPrimary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: AppDesignTokens.pillRadius,
                     ),
                     elevation: 2,
                   ),
@@ -656,12 +587,14 @@ class _HeroNextDoseCard extends StatelessWidget {
                         icon: const Icon(Icons.snooze_rounded, size: 18),
                         label: Text(
                           l10n.snoozeMinutes,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
+                          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                         style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(46),
+                          minimumSize: const Size.fromHeight(AppDesignTokens.secondaryTouchTargetSize),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: AppDesignTokens.pillRadius,
                           ),
                         ),
                       ),
@@ -670,24 +603,17 @@ class _HeroNextDoseCard extends StatelessWidget {
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: onSkip,
-                        icon: const Icon(
-                          Icons.close_rounded,
-                          size: 18,
-                          color: Color(0xFFDC2626),
-                        ),
+                        icon: const Icon(Icons.close_rounded, size: 18),
                         label: Text(
                           l10n.skipDose,
-                          style: const TextStyle(
-                            color: Color(0xFFDC2626),
+                          style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(46),
-                          side: const BorderSide(color: Color(0xFFFECACA)),
-                          backgroundColor: const Color(0xFFFEF2F2),
+                          minimumSize: const Size.fromHeight(AppDesignTokens.secondaryTouchTargetSize),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: AppDesignTokens.pillRadius,
                           ),
                         ),
                       ),
@@ -775,10 +701,10 @@ class _LowStockSection extends StatelessWidget {
 
         return Container(
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF2C2216) : const Color(0xFFFFFBEB),
+            color: isDark ? colors.surfaceContainerHigh : AppDesignTokens.warningAmberContainer,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isDark ? const Color(0xFF4A381E) : const Color(0xFFFDE68A),
+              color: isDark ? colors.outlineVariant : AppDesignTokens.statusWarning.withValues(alpha: 0.3),
             ),
           ),
           padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 12, 12),
@@ -789,7 +715,7 @@ class _LowStockSection extends StatelessWidget {
                 children: [
                   const Icon(
                     Icons.inventory_2_outlined,
-                    color: Color(0xFFD97706),
+                    color: AppDesignTokens.statusWarning,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -943,13 +869,13 @@ class _DosePreview extends StatelessWidget {
           height: 44,
           decoration: BoxDecoration(
             color: taken
-                ? const Color(0xFF10B981).withValues(alpha: 0.15)
-                : const Color(0xFF005F49).withValues(alpha: 0.1),
+                ? AppDesignTokens.statusSuccess.withValues(alpha: 0.15)
+                : colors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
             taken ? Icons.check_rounded : Icons.medication_outlined,
-            color: taken ? const Color(0xFF10B981) : const Color(0xFF005F49),
+            color: taken ? AppDesignTokens.statusSuccess : colors.primary,
             size: 24,
           ),
         ),
@@ -962,29 +888,27 @@ class _DosePreview extends StatelessWidget {
           medication == null
               ? formatWallClock12h(context, event.localWallClock)
               : '${formatWallClock12h(context, event.localWallClock)} · ${medication!.doseAmount} ${medication!.doseUnit}',
-          style: TextStyle(
-            fontSize: 12,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
           ),
         ),
         trailing: taken
             ? Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppDesignTokens.statusSuccess.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(AppDesignTokens.radiusPill),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.check_rounded, size: 14, color: Color(0xFF10B981)),
+                    const Icon(Icons.check_rounded, size: 14, color: AppDesignTokens.statusSuccess),
                     const SizedBox(width: 4),
                     Text(
                       AppLocalizations.of(context)!.taken,
-                      style: const TextStyle(
-                        fontSize: 11,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF10B981),
+                        color: AppDesignTokens.statusSuccess,
                       ),
                     ),
                   ],
@@ -994,16 +918,18 @@ class _DosePreview extends StatelessWidget {
                 ? OutlinedButton(
                     onPressed: onTakeNow,
                     style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      minimumSize: const Size(40, 36),
-                      side: const BorderSide(color: Color(0xFF005F49)),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      minimumSize: const Size(48, 48),
+                      side: BorderSide(color: colors.primary),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDesignTokens.pillRadius,
+                      ),
                     ),
                     child: Text(
                       AppLocalizations.of(context)!.recordDose,
-                      style: const TextStyle(
-                        fontSize: 12,
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF005F49),
+                        color: colors.primary,
                       ),
                     ),
                   )

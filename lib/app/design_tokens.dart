@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract class AppDesignTokens {
-  // Brand colors - Serene Medical Care
+  // Brand colors - Serene Medical Care (DESIGN.md)
   static const Color primary = Color(0xFF005F49);
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color primaryContainer = Color(0xFF0D7A5F);
@@ -10,16 +10,27 @@ abstract class AppDesignTokens {
   static const Color primaryFixed = Color(0xFF98F4D3);
   static const Color primaryFixedDim = Color(0xFF7CD8B8);
   static const Color onPrimaryFixed = Color(0xFF002117);
+  static const Color onPrimaryFixedVariant = Color(0xFF00513E);
 
   static const Color secondary = Color(0xFF006C49);
   static const Color onSecondary = Color(0xFFFFFFFF);
   static const Color secondaryContainer = Color(0xFF6CF8BB);
   static const Color onSecondaryContainer = Color(0xFF00714D);
 
+  static const Color secondaryFixed = Color(0xFF6FFBBE);
+  static const Color secondaryFixedDim = Color(0xFF4EDEA3);
+  static const Color onSecondaryFixed = Color(0xFF002113);
+  static const Color onSecondaryFixedVariant = Color(0xFF005236);
+
   static const Color tertiary = Color(0xFF005888);
   static const Color onTertiary = Color(0xFFFFFFFF);
   static const Color tertiaryContainer = Color(0xFF1971A9);
   static const Color onTertiaryContainer = Color(0xFFE2EFFF);
+
+  static const Color tertiaryFixed = Color(0xFFCDE5FF);
+  static const Color tertiaryFixedDim = Color(0xFF94CCFF);
+  static const Color onTertiaryFixed = Color(0xFF001D32);
+  static const Color onTertiaryFixedVariant = Color(0xFF004B74);
 
   static const Color surface = Color(0xFFFAF8FF);
   static const Color surfaceCream = Color(0xFFF8FAF9);
@@ -33,33 +44,73 @@ abstract class AppDesignTokens {
 
   static const Color onSurface = Color(0xFF131B2E);
   static const Color onSurfaceVariant = Color(0xFF3E4944);
-  static const Color inverseSurface = Color(0xFF214440);
-  static const Color inverseOnSurface = Color(0xFFE6F5F2);
 
-  static const Color outline = Color(0xFF58736E);
-  static const Color outlineVariant = Color(0xFFB5D2C8);
-  static const Color borderSubtle = Color(0xFFD3E9DF);
+  // Reconciled with DESIGN.md:
+  // inverseSurface #283044, inverseOnSurface #EEF0FF (contrast > 12:1, passes AAA)
+  static const Color inverseSurface = Color(0xFF283044);
+  static const Color inverseOnSurface = Color(0xFFEEF0FF);
+  static const Color inversePrimary = Color(0xFF7CD8B8);
 
-  // Status indicators
+  // outline #6E7A74, outlineVariant #BDC9C2, borderSubtle #E2E8F0
+  static const Color outline = Color(0xFF6E7A74);
+  static const Color outlineVariant = Color(0xFFBDC9C2);
+  static const Color borderSubtle = Color(0xFFE2E8F0);
+
+  // Status indicators (DESIGN.md)
   static const Color statusSuccess = Color(0xFF10B981);
   static const Color statusWarning = Color(0xFFF59E0B);
   static const Color statusDanger = Color(0xFFEF4444);
   static const Color statusOverdue = Color(0xFF991B1B);
 
+  // Status convenience aliases
+  static const Color success = statusSuccess;
+  static const Color warning = statusWarning;
+  static const Color danger = statusDanger;
+  static const Color dangerOverdue = statusOverdue;
+
   static const Color criticalRed = Color(0xFFBA1A1A);
   static const Color criticalRedContainer = Color(0xFFFFDAD6);
+  static const Color onCriticalRedContainer = Color(0xFF93000A);
   static const Color warningAmber = Color(0xFFF59E0B);
   static const Color warningAmberContainer = Color(0xFFFFEDC2);
   static const Color successGreen = Color(0xFF10B981);
   static const Color successGreenContainer = Color(0xFFC9F0E8);
 
-  // Dark mode variants
-  static const Color primaryDark = Color(0xFF7DD8CF);
-  static const Color onPrimaryDark = Color(0xFF003733);
-  static const Color primaryContainerDark = Color(0xFF0F766E);
-  static const Color onPrimaryContainerDark = Color(0xFFB8F2EA);
-  static const Color surfaceDark = Color(0xFF0B2B2A);
-  static const Color surfaceContainerHighestDark = Color(0xFF2B514D);
+  // Dark mode variants (same emerald family, contrast AA for text, AAA for dose text)
+  static const Color primaryDark = Color(0xFF7CD8B8);
+  static const Color onPrimaryDark = Color(0xFF002117);
+  static const Color primaryContainerDark = Color(0xFF00513E);
+  static const Color onPrimaryContainerDark = Color(0xFF98F4D3);
+
+  static const Color secondaryDark = Color(0xFF4EDEA3);
+  static const Color onSecondaryDark = Color(0xFF002113);
+  static const Color secondaryContainerDark = Color(0xFF005236);
+  static const Color onSecondaryContainerDark = Color(0xFF6FFBBE);
+
+  static const Color tertiaryDark = Color(0xFF94CCFF);
+  static const Color onTertiaryDark = Color(0xFF001D32);
+  static const Color tertiaryContainerDark = Color(0xFF004B74);
+  static const Color onTertiaryContainerDark = Color(0xFFCDE5FF);
+
+  static const Color surfaceDark = Color(0xFF0B211B);
+  static const Color onSurfaceDark = Color(0xFFE6F5EE);
+  static const Color onSurfaceVariantDark = Color(0xFFBDC9C2);
+  static const Color surfaceContainerLowestDark = Color(0xFF061713);
+  static const Color surfaceContainerLowDark = Color(0xFF0F2721);
+  static const Color surfaceContainerDark = Color(0xFF132E27);
+  static const Color surfaceContainerHighDark = Color(0xFF1A3730);
+  static const Color surfaceContainerHighestDark = Color(0xFF22423A);
+  static const Color outlineDark = Color(0xFF6E7A74);
+  static const Color outlineVariantDark = Color(0xFF2A453E);
+  static const Color inverseSurfaceDark = Color(0xFFE6F5EE);
+  static const Color inverseOnSurfaceDark = Color(0xFF0B211B);
+  static const Color inversePrimaryDark = Color(0xFF005F49);
+
+  // Dark mode error colors
+  static const Color errorDark = Color(0xFFFFB4AB);
+  static const Color onErrorDark = Color(0xFF690005);
+  static const Color errorContainerDark = Color(0xFF93000A);
+  static const Color onErrorContainerDark = Color(0xFFFFDAD6);
 
   // Spacing
   static const double space4 = 4;

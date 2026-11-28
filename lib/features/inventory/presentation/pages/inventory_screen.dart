@@ -135,10 +135,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     SizedBox(height: 16),
                     Text(
                       l10n.noInventory,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                     ),
                     SizedBox(height: 8),
                     Text(
@@ -185,10 +184,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
                             children: [
                               Text(
                                 name,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                    ),
                               ),
                               const SizedBox(height: 4),
                               Text(

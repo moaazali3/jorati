@@ -113,6 +113,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editMedication => 'Edit Medication';
 
   @override
+  String get save => 'Save';
+
+  @override
   String get saveMedication => 'Save Medication';
 
   @override
@@ -995,4 +998,171 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeLocationGuidance => 'Location & appearance at home:';
+
+  @override
+  String get linkPatientOrCaregiver => 'Link Patient or Caregiver';
+
+  @override
+  String get enterInviteCodeHelp => 'Enter the 6 to 8 character invite code:';
+
+  @override
+  String get linkNow => 'Link Now';
+
+  @override
+  String get accountLinkedSuccess =>
+      'Account linked successfully via invite code!';
+
+  @override
+  String get linkFailed => 'Failed to link invite';
+
+  @override
+  String get serverSettings => 'Server Settings';
+
+  @override
+  String get serverUrl => 'Server URL';
+
+  @override
+  String get serverUrlNote =>
+      'Note: For Android emulator use http://10.0.2.2:5000, for real devices use your local IP.';
+
+  @override
+  String get serverUrlUpdated => 'Server URL updated successfully!';
+
+  @override
+  String get linkPatientEnterCode => 'Link Patient (Enter Code)';
+
+  @override
+  String get previewCaregiverDashboard =>
+      'Preview Patient Care Dashboard (Caregiver Mode)';
+
+  @override
+  String get followDoses => 'View Doses';
+
+  @override
+  String get caregiverDashboardTitle => 'Patient Care Dashboard';
+
+  @override
+  String get caregiverRole => 'Caregiver';
+
+  @override
+  String get connectedPatient => 'Linked Patient';
+
+  @override
+  String get dosesTaken => 'Taken';
+
+  @override
+  String get dosesMissed => 'Missed';
+
+  @override
+  String get dosesPending => 'Upcoming';
+
+  @override
+  String get reassureWhatsApp => 'Check in (WhatsApp/Share)';
+
+  @override
+  String get caregiverAdministeredDose => 'I gave the dose myself';
+
+  @override
+  String get patientAdherenceHigh => 'Excellent Adherence';
+
+  @override
+  String get patientAdherenceNeedsAttention => 'Needs Attention';
+
+  @override
+  String get chooseRoleTitle => 'How will you use Jor\'ati?';
+
+  @override
+  String get chooseRoleSubtitle =>
+      'Choose your role now — you can switch anytime in Settings.';
+
+  @override
+  String get rolePatientTitle => 'Patient / Personal Use';
+
+  @override
+  String get rolePatientDescription =>
+      'I manage my own medication schedule and daily alarms.';
+
+  @override
+  String get roleCaregiverTitle => 'Caregiver / Family Member';
+
+  @override
+  String get roleCaregiverDescription =>
+      'I check in on a loved one\'s doses and adherence.';
+
+  @override
+  String get accountRole => 'Account Role';
+
+  @override
+  String get switchAccountRole => 'Switch Account Role';
+
+  @override
+  String get adherenceAndReportsTitle => 'Adherence & Reports';
+
+  @override
+  String streakDaysTitle(int days) {
+    return '$days-Day Streak!';
+  }
+
+  @override
+  String get streakEncouragement =>
+      'Great job taking your medications consistently.';
+
+  @override
+  String get streakEmptyEncouragement =>
+      'Log your doses today to start building your streak.';
+
+  @override
+  String get adherenceRateLabel => 'Adherence';
+
+  @override
+  String get weeklyOverviewHeading => 'Weekly Overview';
+
+  @override
+  String get reportPeriodLast7Days => 'Last 7 days';
+
+  @override
+  String get reportPeriodLast30Days => 'Last 30 days';
+
+  @override
+  String get reportTemplatesHeading => 'Report Templates (PDF)';
+
+  @override
+  String get reportTemplatesSubtitle =>
+      'Pick the format that best fits your doctor visit or family follow-up.';
+
+  @override
+  String get reportTemplateDoctorTitle => 'Doctor Adherence Summary';
+
+  @override
+  String get reportTemplateDoctorDesc =>
+      'Adherence rate, taken vs. missed doses, active medications, and doctor notes box.';
+
+  @override
+  String get reportTemplateScheduleTitle => 'Current Medication Sheet';
+
+  @override
+  String get reportTemplateScheduleDesc =>
+      'Clean printable list of active medications, doses, instructions, and critical flags.';
+
+  @override
+  String get reportTemplateLogTitle => 'Detailed Dose History';
+
+  @override
+  String get reportTemplateLogDesc =>
+      'Chronological log of each dose status (taken, missed, skipped, snoozed).';
+
+  @override
+  String get exportSelectedPdfReport => 'Export & Share PDF Report';
+
+  @override
+  String get exportBackupJsonButton => 'Export Backup (JSON)';
+
+  @override
+  String get reportExportSuccess => 'Report generated successfully.';
+
+  @override
+  String get reportExportFailed => 'Could not export report';
+
+  @override
+  String get noDataForReportPeriod => 'No recorded doses in this period yet.';
 }

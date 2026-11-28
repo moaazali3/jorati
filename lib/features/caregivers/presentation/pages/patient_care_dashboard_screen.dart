@@ -1,18 +1,25 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:medication_reminder/app/design_tokens.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/features/sync/data/datasources/remote_data_source.dart';
+import 'package:medication_reminder/l10n/app_localizations.dart';
 import 'package:share_plus/share_plus.dart';
 
 class PatientCareDashboardScreen extends StatefulWidget {
   const PatientCareDashboardScreen({
     required this.patientId,
     required this.patientName,
+    this.isPreview = false,
     super.key,
   });
 
   final String patientId;
   final String patientName;
+
+  /// When true the screen renders sample data locally instead of calling the
+  /// caregiver dashboard endpoint (which only accepts real linked patient ids).
+  final bool isPreview;
 
   @override
   State<PatientCareDashboardScreen> createState() =>
@@ -32,6 +39,13 @@ class _PatientCareDashboardScreenState
     unawaited(_loadDashboard());
   }
 
+  RemoteDataSource _dataSource() {
+    if (widget.isPreview) return FakeRemoteDataSource();
+    return getIt.isRegistered<RemoteDataSource>()
+        ? getIt<RemoteDataSource>()
+        : FakeRemoteDataSource();
+  }
+
   Future<void> _loadDashboard() async {
     setState(() {
       _loading = true;
@@ -39,10 +53,7 @@ class _PatientCareDashboardScreenState
     });
 
     try {
-      final ds = getIt.isRegistered<RemoteDataSource>()
-          ? getIt<RemoteDataSource>()
-          : FakeRemoteDataSource();
-      final data = await ds.getPatientDashboard(widget.patientId);
+      final data = await _dataSource().getPatientDashboard(widget.patientId);
       if (mounted) {
         setState(() {
           _dashboardData = data;
@@ -98,10 +109,7 @@ class _PatientCareDashboardScreenState
 
     setState(() => _actionInProgress = true);
     try {
-      final ds = getIt.isRegistered<RemoteDataSource>()
-          ? getIt<RemoteDataSource>()
-          : FakeRemoteDataSource();
-      await ds.markPatientDoseTaken(
+      await _dataSource().markPatientDoseTaken(
         patientId: widget.patientId,
         doseId: doseId,
         note: noteController.text.trim().isEmpty ? null : noteController.text.trim(),
@@ -110,7 +118,7 @@ class _PatientCareDashboardScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('تم تسجيل جرعة $medicationName كـ مأخوذة بنجاح!'),
-            backgroundColor: const Color(0xFF005F49),
+            backgroundColor: Theme.of(context).colorScheme.primary,
           ),
         );
         await _loadDashboard();
@@ -136,35 +144,31 @@ class _PatientCareDashboardScreenState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              widget.patientName,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-            ),
-            const Text(
-              'لوحة رعاية ومتابعة المريض',
-              style: TextStyle(fontSize: 12, color: Colors.grey),
-            ),
-          ],
+        title: Text(
+          widget.patientName,
+          style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         actions: [
           IconButton(
-            tooltip: 'تحديث البيانات',
+            tooltip: l10n.retry,
             onPressed: _loading ? null : _loadDashboard,
             icon: const Icon(Icons.refresh),
           ),
         ],
       ),
-      body: _buildBody(theme, colors),
+      body: _buildBody(theme, colors, l10n),
     );
   }
 
-  Widget _buildBody(ThemeData theme, ColorScheme colors) {
+  Widget _buildBody(ThemeData theme, ColorScheme colors, AppLocalizations l10n) {
     if (_loading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -200,6 +204,37 @@ class _PatientCareDashboardScreenState
       );
     }
 
+    if (_dashboardData == null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.person_off_outlined, size: 48, color: Colors.grey),
+              const SizedBox(height: 16),
+              Text(
+                'لا توجد بيانات لهذا المريض',
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'تأكد من أن المريض ربط حسابه بك عبر رمز الدعوة، ثم أعد المحاولة.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.grey),
+              ),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                onPressed: _loadDashboard,
+                icon: const Icon(Icons.refresh),
+                label: const Text('إعادة المحاولة'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     final data = _dashboardData ?? {};
     final hasCriticalAlert = data['hasCriticalAlert'] as bool? ?? false;
     final totalDoses = data['totalDosesToday'] as int? ?? 0;
@@ -214,6 +249,31 @@ class _PatientCareDashboardScreenState
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (widget.isPreview) ...[
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: colors.secondaryContainer,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.visibility_outlined, color: colors.onSecondaryContainer),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'وضع المعاينة: هذه بيانات تجريبية لتوضيح شكل لوحة المتابعة، وليست بيانات مريض حقيقي.',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSecondaryContainer,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+
           // Peace of Mind Hero Card
           _buildPeaceOfMindCard(hasCriticalAlert, takenDoses, totalDoses),
 
@@ -229,20 +289,19 @@ class _PatientCareDashboardScreenState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'جدول جرعات اليوم',
+                l10n.today,
                 style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: colors.primaryContainer.withOpacity(0.5),
+                  color: colors.primaryContainer.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  'اليوم (${doses.length} جرعات)',
-                  style: TextStyle(
+                  '${doses.length}',
+                  style: theme.textTheme.labelSmall?.copyWith(
                     color: colors.primary,
-                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -255,23 +314,23 @@ class _PatientCareDashboardScreenState
           if (doses.isEmpty)
             Card(
               elevation: 0,
-              color: Colors.grey.shade50,
+              color: colors.surfaceContainerLowest,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: Colors.grey.shade200),
+                side: BorderSide(color: colors.outlineVariant),
               ),
-              child: const Padding(
-                padding: EdgeInsets.all(24),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
                 child: Center(
                   child: Text(
-                    'لا توجد جرعات مجدولة لهذا المريض اليوم.',
-                    style: TextStyle(color: Colors.grey),
+                    l10n.noDosesToday,
+                    style: theme.textTheme.bodyMedium?.copyWith(color: colors.outline),
                   ),
                 ),
               ),
             )
           else
-            ...doses.map((dose) => _buildDoseItemCard(dose, theme, colors)),
+            ...doses.map((dose) => _buildDoseItemCard(dose, theme, colors, l10n)),
 
           const SizedBox(height: 40),
         ],
@@ -284,41 +343,45 @@ class _PatientCareDashboardScreenState
     int takenCount,
     int totalCount,
   ) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     if (hasCriticalAlert) {
       return Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFEBEE),
+          color: AppDesignTokens.danger.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFEF5350)),
+          border: Border.all(color: AppDesignTokens.danger.withValues(alpha: 0.4)),
         ),
         child: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(10),
               decoration: const BoxDecoration(
-                color: Color(0xFFD32F2F),
+                color: AppDesignTokens.danger,
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.warning_amber_rounded, color: Colors.white, size: 28),
             ),
             const SizedBox(width: 16),
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'تنبيه حرج يحتاج متابعتك!',
-                    style: TextStyle(
-                      color: Color(0xFFB71C1C),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: AppDesignTokens.dangerOverdue,
                       fontWeight: FontWeight.bold,
-                      fontSize: 16,
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
                     'هناك جرعة دواء هامة تم إغلاق منبهها أو لم تؤخذ في موعدها. يرجى التواصل مع المريض للاطمئنان.',
-                    style: TextStyle(color: Color(0xFFC62828), fontSize: 12),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppDesignTokens.dangerOverdue,
+                    ),
                   ),
                 ],
               ),
@@ -332,16 +395,16 @@ class _PatientCareDashboardScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
+        color: AppDesignTokens.success.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF81C784)),
+        border: Border.all(color: AppDesignTokens.success.withValues(alpha: 0.4)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(10),
             decoration: const BoxDecoration(
-              color: Color(0xFF2E7D32),
+              color: AppDesignTokens.success,
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -356,11 +419,10 @@ class _PatientCareDashboardScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isAllTaken ? 'ممتاز! كل جرعات اليوم أُخذت' : 'الوالد في حالة متابعة منتظمة',
-                  style: const TextStyle(
-                    color: Color(0xFF1B5E20),
+                  isAllTaken ? 'ممتاز! كل جرعات اليوم أُخذت' : 'المريض في حالة متابعة منتظمة',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: colors.primary,
                     fontWeight: FontWeight.bold,
-                    fontSize: 16,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -368,7 +430,9 @@ class _PatientCareDashboardScreenState
                   isAllTaken
                       ? 'تم تناول جميع أدوية اليوم بنجاح وراحة بال تامة.'
                       : 'تم الالتزام بـ $takenCount من $totalCount جرعات حتى الآن.',
-                  style: const TextStyle(color: Color(0xFF2E7D32), fontSize: 12),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -379,33 +443,37 @@ class _PatientCareDashboardScreenState
   }
 
   Widget _buildStatsRow(int total, int taken, int missed, int pending) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
+
     return Row(
       children: [
-        Expanded(child: _buildStatBadge('المجموع', '$total', Colors.blueGrey)),
+        Expanded(child: _buildStatBadge(l10n.filterAll, '$total', colors.outline)),
         const SizedBox(width: 8),
-        Expanded(child: _buildStatBadge('أُخذت', '$taken', const Color(0xFF2E7D32))),
+        Expanded(child: _buildStatBadge(l10n.dosesTaken, '$taken', AppDesignTokens.success)),
         const SizedBox(width: 8),
-        Expanded(child: _buildStatBadge('فائتة', '$missed', const Color(0xFFC62828))),
+        Expanded(child: _buildStatBadge(l10n.dosesMissed, '$missed', AppDesignTokens.danger)),
         const SizedBox(width: 8),
-        Expanded(child: _buildStatBadge('قادمة', '$pending', const Color(0xFFE65100))),
+        Expanded(child: _buildStatBadge(l10n.dosesPending, '$pending', AppDesignTokens.warning)),
       ],
     );
   }
 
   Widget _buildStatBadge(String label, String count, Color color) {
+    final theme = Theme.of(context);
+
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
+        color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.2)),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
       child: Column(
         children: [
           Text(
             count,
-            style: TextStyle(
-              fontSize: 18,
+            style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
               color: color,
             ),
@@ -413,7 +481,7 @@ class _PatientCareDashboardScreenState
           const SizedBox(height: 2),
           Text(
             label,
-            style: TextStyle(fontSize: 11, color: color.withOpacity(0.8)),
+            style: theme.textTheme.labelSmall?.copyWith(color: color),
           ),
         ],
       ),
@@ -424,11 +492,12 @@ class _PatientCareDashboardScreenState
     Map<String, dynamic> dose,
     ThemeData theme,
     ColorScheme colors,
+    AppLocalizations l10n,
   ) {
     final doseId = dose['doseId']?.toString() ?? '';
     final medName = dose['medicationName']?.toString() ?? 'دواء';
     final strength = dose['strength']?.toString() ?? '';
-    final unit = dose['doseUnit']?.toString() ?? 'قرص';
+    final unit = dose['doseUnit']?.toString() ?? '';
     final amount = dose['doseAmount']?.toString() ?? '1';
     final isCritical = dose['isCritical'] as bool? ?? false;
     final time = dose['localWallClock']?.toString() ?? '';
@@ -440,20 +509,20 @@ class _PatientCareDashboardScreenState
 
     switch (status) {
       case 'Taken':
-        statusColor = const Color(0xFF2E7D32);
+        statusColor = AppDesignTokens.success;
         statusIcon = Icons.check_circle_rounded;
         break;
       case 'Snoozed':
-        statusColor = const Color(0xFFF57C00);
+        statusColor = AppDesignTokens.warning;
         statusIcon = Icons.snooze_rounded;
         break;
       case 'Skipped':
       case 'Missed':
-        statusColor = const Color(0xFFC62828);
+        statusColor = AppDesignTokens.danger;
         statusIcon = Icons.cancel_rounded;
         break;
       default:
-        statusColor = Colors.blueGrey;
+        statusColor = colors.outline;
         statusIcon = Icons.schedule_rounded;
         break;
     }
@@ -467,8 +536,8 @@ class _PatientCareDashboardScreenState
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
           color: isCritical && !isResolved
-              ? const Color(0xFFEF5350)
-              : Colors.grey.shade200,
+              ? AppDesignTokens.danger
+              : colors.outlineVariant,
           width: isCritical && !isResolved ? 1.5 : 1,
         ),
       ),
@@ -483,7 +552,7 @@ class _PatientCareDashboardScreenState
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: statusColor.withOpacity(0.1),
+                    color: statusColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(statusIcon, color: statusColor, size: 24),
@@ -498,15 +567,14 @@ class _PatientCareDashboardScreenState
                           Expanded(
                             child: Text(
                               medName,
-                              style: const TextStyle(
+                              style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 16,
                               ),
                             ),
                           ),
                           Text(
                             time,
-                            style: TextStyle(
+                            style: theme.textTheme.labelLarge?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: colors.primary,
                             ),
@@ -516,7 +584,9 @@ class _PatientCareDashboardScreenState
                       const SizedBox(height: 2),
                       Text(
                         '$amount $unit • $strength',
-                        style: const TextStyle(fontSize: 12, color: Colors.grey),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),
@@ -531,7 +601,7 @@ class _PatientCareDashboardScreenState
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: statusColor.withOpacity(0.06),
+                color: statusColor.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -541,14 +611,13 @@ class _PatientCareDashboardScreenState
                       margin: const EdgeInsets.only(left: 8),
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFB71C1C),
+                        color: AppDesignTokens.danger,
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      child: const Text(
+                      child: Text(
                         'دواء حرج',
-                        style: TextStyle(
+                        style: theme.textTheme.labelSmall?.copyWith(
                           color: Colors.white,
-                          fontSize: 10,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -556,8 +625,7 @@ class _PatientCareDashboardScreenState
                   Expanded(
                     child: Text(
                       narrative,
-                      style: TextStyle(
-                        fontSize: 12,
+                      style: theme.textTheme.bodySmall?.copyWith(
                         color: statusColor,
                         fontWeight: FontWeight.w600,
                       ),
@@ -582,12 +650,16 @@ class _PatientCareDashboardScreenState
                     ),
                     onPressed: () => _shareCheckInMessage(medName, time),
                     icon: const Icon(Icons.chat_outlined, size: 16),
-                    label: const Text('اطمئنان (واتساب/مشاركة)', style: TextStyle(fontSize: 12)),
+                    label: Text(
+                      l10n.reassureWhatsApp,
+                      style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+                    ),
                   ),
                   const SizedBox(width: 8),
                   FilledButton.icon(
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF005F49),
+                      backgroundColor: colors.primary,
+                      foregroundColor: colors.onPrimary,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       visualDensity: VisualDensity.compact,
                     ),
@@ -595,7 +667,13 @@ class _PatientCareDashboardScreenState
                         ? null
                         : () => _confirmMarkTaken(doseId, medName),
                     icon: const Icon(Icons.check, size: 16),
-                    label: const Text('أعطيته الجرعة بنفسي', style: TextStyle(fontSize: 12)),
+                    label: Text(
+                      l10n.caregiverAdministeredDose,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: colors.onPrimary,
+                      ),
+                    ),
                   ),
                 ],
               ),

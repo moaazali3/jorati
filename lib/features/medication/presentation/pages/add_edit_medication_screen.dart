@@ -266,13 +266,13 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
               label: _formLabel(l10n, form),
               child: Material(
                 color: selected
-                    ? const Color(0xFF005F49).withValues(alpha: 0.12)
+                    ? colors.primary.withValues(alpha: 0.12)
                     : colors.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                   side: BorderSide(
                     color: selected
-                        ? const Color(0xFF005F49)
+                        ? colors.primary
                         : colors.outlineVariant.withValues(alpha: 0.8),
                     width: selected ? 2.5 : 1,
                   ),
@@ -283,13 +283,13 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                   child: Stack(
                     children: [
                       if (selected)
-                        const PositionedDirectional(
+                        PositionedDirectional(
                           top: 8,
                           end: 8,
                           child: Icon(
                             Icons.check_circle_rounded,
                             size: 18,
-                            color: Color(0xFF005F49),
+                            color: colors.primary,
                           ),
                         ),
                       Padding(
@@ -305,7 +305,7 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                               child: _formIcon(
                                 form,
                                 selected
-                                    ? const Color(0xFF005F49)
+                                    ? colors.primary
                                     : colors.onSurfaceVariant,
                               ),
                             ),
@@ -315,13 +315,12 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                               textAlign: TextAlign.center,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13,
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 fontWeight: selected
                                     ? FontWeight.w800
                                     : FontWeight.w600,
                                 color: selected
-                                    ? const Color(0xFF005F49)
+                                    ? colors.primary
                                     : colors.onSurface,
                               ),
                             ),
@@ -402,15 +401,15 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
       ('فيتامين د', _MedicationForm.drops, '1000 IU'),
     ];
 
+    final colors = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.quickSuggestions,
-          style: TextStyle(
-            fontSize: 12,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
             fontWeight: FontWeight.w600,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            color: colors.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: 6),
@@ -426,15 +425,15 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                     ? Icons.check_circle_rounded
                     : Icons.add_circle_outline_rounded,
                 size: 16,
-                color: isSelected ? const Color(0xFF005F49) : null,
+                color: isSelected ? colors.primary : null,
               ),
               backgroundColor: isSelected
-                  ? const Color(0xFF005F49).withValues(alpha: 0.12)
+                  ? colors.primary.withValues(alpha: 0.12)
                   : null,
               side: BorderSide(
                 color: isSelected
-                    ? const Color(0xFF005F49)
-                    : Theme.of(context).colorScheme.outlineVariant,
+                    ? colors.primary
+                    : colors.outlineVariant,
               ),
               onPressed: () {
                 setState(() {
@@ -451,17 +450,15 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
   }
 
   Widget _buildDoseAmountStepper(AppLocalizations l10n) {
+    final colors = Theme.of(context).colorScheme;
     final currentVal = double.tryParse(_doseAmountController.text) ?? 1.0;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
+        color: colors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Theme.of(context)
-              .colorScheme
-              .outlineVariant
-              .withValues(alpha: 0.6),
+          color: colors.outlineVariant.withValues(alpha: 0.6),
         ),
       ),
       child: Row(
@@ -472,16 +469,14 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
               children: [
                 Text(
                   l10n.doseAmount,
-                  style: const TextStyle(
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
-                    fontSize: 15,
                   ),
                 ),
                 Text(
                   _unitLabel(l10n, _selectedDoseUnit),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -513,10 +508,9 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                   ? '1'
                   : _doseAmountController.text,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 26,
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.w900,
-                color: Color(0xFF005F49),
+                color: colors.primary,
               ),
             ),
           ),
@@ -533,8 +527,8 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
             },
             icon: const Icon(Icons.add_rounded, size: 24),
             style: IconButton.styleFrom(
-              backgroundColor: const Color(0xFF005F49),
-              foregroundColor: Colors.white,
+              backgroundColor: colors.primary,
+              foregroundColor: colors.onPrimary,
               minimumSize: const Size(48, 48),
             ),
             tooltip: l10n.incrementDose,
@@ -545,6 +539,7 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
   }
 
   Widget _buildMealTimingSelector(AppLocalizations l10n) {
+    final colors = Theme.of(context).colorScheme;
     final options = [
       l10n.instructionMealAfter,
       l10n.instructionMealBefore,
@@ -570,10 +565,10 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
             return ChoiceChip(
               label: Text(opt),
               selected: isSelected,
-              selectedColor: const Color(0xFF005F49).withValues(alpha: 0.15),
+              selectedColor: colors.primary.withValues(alpha: 0.15),
               labelStyle: TextStyle(
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
-                color: isSelected ? const Color(0xFF005F49) : null,
+                color: isSelected ? colors.primary : null,
               ),
               onSelected: (selected) {
                 setState(() {
@@ -1278,10 +1273,10 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                 : _onSave,
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),
-              backgroundColor: const Color(0xFF005F49),
-              foregroundColor: Colors.white,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              foregroundColor: Theme.of(context).colorScheme.onPrimary,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(9999),
               ),
               elevation: 2,
             ),
@@ -1300,10 +1295,10 @@ class _AddEditMedicationScreenState extends State<AddEditMedicationScreen> {
                         : isEditing
                         ? l10n.updateMedication
                         : l10n.saveMedication,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
                   ),
           ),
         ),

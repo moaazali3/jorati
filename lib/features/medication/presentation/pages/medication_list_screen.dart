@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:medication_reminder/app/design_tokens.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/features/medication/domain/entities/medication.dart';
 import 'package:medication_reminder/features/medication/domain/repositories/medication_repository.dart';
 import 'package:medication_reminder/features/medication/presentation/bloc/medication_bloc.dart';
 import 'package:medication_reminder/features/schedule/domain/entities/dose_schedule.dart';
-import 'package:medication_reminder/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:medication_reminder/l10n/app_localizations.dart';
 
 class MedicationListScreen extends StatefulWidget {
@@ -56,134 +56,39 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return BlocProvider.value(
       value: _bloc,
       child: Scaffold(
         appBar: AppBar(
-          titleSpacing: 16,
-          title: Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF005F49),
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF005F49).withValues(alpha: 0.25),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
+          title: Text(
+            l10n.medications,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
                 ),
-                child: const Icon(
-                  Icons.medication_rounded,
-                  color: Colors.white,
-                  size: 22,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          isArabic ? 'تذكير بالدواء' : 'MedReminder',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: colors.primary,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '|',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: colors.outlineVariant,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            isArabic ? 'MedReminder' : 'تذكير بالدواء',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: colors.onSurfaceVariant,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      l10n.medications,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
           actions: [
-            // Language Toggle Capsule Button
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: Material(
-                color: colors.surfaceContainerHigh,
-                borderRadius: BorderRadius.circular(20),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
-                  onTap: () {
-                    final cubit = context.read<SettingsCubit>();
-                    final nextLang = isArabic ? 'en' : 'ar';
-                    unawaited(cubit.setLanguage(nextLang));
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    child: Text(
-                      'عربي / EN',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                        color: colors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
             IconButton(
               tooltip: l10n.inventory,
               onPressed: () => context.push('/inventory'),
               icon: const Icon(Icons.inventory_2_outlined),
             ),
-            const SizedBox(width: 4),
           ],
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: _openAddMedication,
           tooltip: l10n.addMedication,
-          backgroundColor: const Color(0xFF005F49),
-          foregroundColor: Colors.white,
+          backgroundColor: colors.primary,
+          foregroundColor: colors.onPrimary,
           icon: const Icon(Icons.add_circle_outline_rounded, size: 24),
           label: Text(
             l10n.addMedication,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: colors.onPrimary,
+                ),
           ),
         ),
         body: BlocBuilder<MedicationBloc, MedicationState>(
@@ -327,14 +232,15 @@ class _MedicationListViewState extends State<_MedicationListView> {
 
   void _onVoiceSearchPressed() {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
     unawaited(
       showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          icon: const Icon(
+          icon: Icon(
             Icons.mic_rounded,
             size: 48,
-            color: Color(0xFF005F49),
+            color: colors.primary,
           ),
           title: Text(l10n.voiceSearch),
           content: Text(
@@ -373,6 +279,7 @@ class _MedicationListViewState extends State<_MedicationListView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
 
     // Calculate filter counts
     var lowStockCount = 0;
@@ -481,12 +388,15 @@ class _MedicationListViewState extends State<_MedicationListView> {
             icon: const Icon(Icons.add_circle_rounded, size: 24),
             label: Text(
               l10n.addNewMedicationButton,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: colors.onPrimary,
+                  ),
             ),
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),
-              backgroundColor: const Color(0xFF005F49),
-              foregroundColor: Colors.white,
+              backgroundColor: colors.primary,
+              foregroundColor: colors.onPrimary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(9999),
               ),
@@ -523,12 +433,10 @@ class _CabinetHeaderCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark
-            ? colors.surfaceContainerLow
-            : const Color(0xFFF8FAF9),
+        color: isDark ? colors.surfaceContainerLow : colors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: isDark ? colors.outlineVariant : const Color(0xFFE2E8F0),
+          color: colors.outlineVariant,
         ),
         boxShadow: [
           BoxShadow(
@@ -549,19 +457,19 @@ class _CabinetHeaderCard extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF98F4D3),
+                  color: colors.primaryContainer,
                   borderRadius: BorderRadius.circular(9999),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF98F4D3).withValues(alpha: 0.4),
+                      color: colors.primary.withValues(alpha: 0.25),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
                   ],
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.medication_rounded,
-                  color: Color(0xFF005F49),
+                  color: colors.onPrimaryContainer,
                   size: 26,
                 ),
               ),
@@ -572,20 +480,17 @@ class _CabinetHeaderCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.medCabinetTitle,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: colors.onSurface,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: colors.onSurface,
+                          ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${l10n.medCabinetSubtitle} • ${l10n.medsRegisteredCount(totalMeds)}',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: colors.onSurfaceVariant,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
                     ),
                   ],
                 ),
@@ -597,10 +502,10 @@ class _CabinetHeaderCard extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                    color: AppDesignTokens.warning.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(9999),
                     border: Border.all(
-                      color: const Color(0xFFF59E0B).withValues(alpha: 0.4),
+                      color: AppDesignTokens.warning.withValues(alpha: 0.4),
                     ),
                   ),
                   child: Row(
@@ -609,16 +514,15 @@ class _CabinetHeaderCard extends StatelessWidget {
                       const Icon(
                         Icons.inventory_2_rounded,
                         size: 16,
-                        color: Color(0xFFF59E0B),
+                        color: AppDesignTokens.warning,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         l10n.stockAlertCount(lowStockCount),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFFF59E0B),
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: AppDesignTokens.warning,
+                            ),
                       ),
                     ],
                   ),
@@ -631,10 +535,10 @@ class _CabinetHeaderCard extends StatelessWidget {
           Container(
             height: 52,
             decoration: BoxDecoration(
-              color: isDark ? colors.surfaceContainer : Colors.white,
+              color: isDark ? colors.surfaceContainer : colors.surface,
               borderRadius: BorderRadius.circular(9999),
               border: Border.all(
-                color: isDark ? colors.outlineVariant : const Color(0xFFE2E8F0),
+                color: colors.outlineVariant,
               ),
               boxShadow: [
                 BoxShadow(
@@ -657,18 +561,14 @@ class _CabinetHeaderCard extends StatelessWidget {
                   child: TextField(
                     controller: searchController,
                     onChanged: onSearchChanged,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: colors.onSurface,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: colors.onSurface,
+                        ),
                     decoration: InputDecoration(
                       hintText: l10n.searchMedicineHint,
-                      hintStyle: TextStyle(
-                        fontSize: 15,
-                        color: colors.outline,
-                        fontWeight: FontWeight.normal,
-                      ),
+                      hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            color: colors.outline,
+                          ),
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
@@ -686,17 +586,17 @@ class _CabinetHeaderCard extends StatelessWidget {
                     },
                   ),
                 Material(
-                  color: const Color(0xFF98F4D3).withValues(alpha: 0.45),
+                  color: colors.primaryContainer.withValues(alpha: 0.45),
                   shape: const CircleBorder(),
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: onVoiceSearch,
-                    child: const SizedBox(
+                    child: SizedBox(
                       width: 38,
                       height: 38,
                       child: Icon(
                         Icons.mic_rounded,
-                        color: Color(0xFF005F49),
+                        color: colors.primary,
                         size: 22,
                       ),
                     ),
@@ -800,18 +700,18 @@ class _FilterChipItem extends StatelessWidget {
     BorderSide border;
 
     if (isSelected) {
-      bg = const Color(0xFF005F49);
-      fg = Colors.white;
+      bg = colors.primary;
+      fg = colors.onPrimary;
       border = BorderSide.none;
     } else if (isWarning) {
-      bg = isDark ? colors.surfaceContainerLow : Colors.white;
-      fg = const Color(0xFF991B1B);
-      border = BorderSide(color: const Color(0xFFEF4444).withValues(alpha: 0.3));
+      bg = isDark ? colors.surfaceContainerLow : colors.surface;
+      fg = AppDesignTokens.dangerOverdue;
+      border = BorderSide(color: AppDesignTokens.danger.withValues(alpha: 0.3));
     } else {
-      bg = isDark ? colors.surfaceContainerLow : Colors.white;
+      bg = isDark ? colors.surfaceContainerLow : colors.surface;
       fg = colors.onSurfaceVariant;
       border = BorderSide(
-        color: isDark ? colors.outlineVariant : const Color(0xFFE2E8F0),
+        color: colors.outlineVariant,
       );
     }
 
@@ -837,27 +737,27 @@ class _FilterChipItem extends StatelessWidget {
                   height: 8,
                   margin: const EdgeInsetsDirectional.only(end: 6),
                   decoration: const BoxDecoration(
-                    color: Color(0xFFEF4444),
+                    color: AppDesignTokens.danger,
                     shape: BoxShape.circle,
                   ),
                 ),
               ],
               Text(
                 label,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: fg,
-                ),
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: fg,
+                    ),
               ),
               const SizedBox(width: 4),
               Text(
                 subLabel,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: isSelected ? Colors.white.withValues(alpha: 0.85) : colors.outline,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: isSelected
+                          ? colors.onPrimary.withValues(alpha: 0.85)
+                          : colors.outline,
+                    ),
               ),
             ],
           ),
@@ -893,19 +793,19 @@ class _PremiumMedicationCard extends StatelessWidget {
     // Status edge color
     Color statusEdgeColor;
     if (data.isLowStock) {
-      statusEdgeColor = const Color(0xFFF59E0B); // Amber
+      statusEdgeColor = AppDesignTokens.warning; // Amber
     } else if (data.isAsNeeded) {
-      statusEdgeColor = const Color(0xFF005888); // Blue
+      statusEdgeColor = colors.secondary; // Emerald secondary
     } else {
-      statusEdgeColor = const Color(0xFF10B981); // Emerald
+      statusEdgeColor = AppDesignTokens.success; // Emerald success
     }
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? colors.surfaceContainerLow : Colors.white,
+        color: isDark ? colors.surfaceContainerLow : colors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: isDark ? colors.outlineVariant : const Color(0xFFE2E8F0),
+          color: colors.outlineVariant,
         ),
         boxShadow: [
           BoxShadow(
@@ -948,11 +848,10 @@ class _PremiumMedicationCard extends StatelessWidget {
                                   Flexible(
                                     child: Text(
                                       med.name,
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                        color: colors.onSurface,
-                                      ),
+                                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: colors.onSurface,
+                                          ),
                                     ),
                                   ),
                                   const SizedBox(width: 8),
@@ -963,19 +862,18 @@ class _PremiumMedicationCard extends StatelessWidget {
                                     ),
                                     decoration: BoxDecoration(
                                       color: data.isAsNeeded
-                                          ? const Color(0xFFCDE5FF)
+                                          ? colors.secondaryContainer
                                           : colors.surfaceContainer,
                                       borderRadius: BorderRadius.circular(9999),
                                     ),
                                     child: Text(
                                       med.strength.isNotEmpty ? med.strength : med.form,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: data.isAsNeeded
-                                            ? const Color(0xFF004B74)
-                                            : colors.onSurfaceVariant,
-                                      ),
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            color: data.isAsNeeded
+                                                ? colors.onSecondaryContainer
+                                                : colors.onSurfaceVariant,
+                                          ),
                                     ),
                                   ),
                                 ],
@@ -986,17 +884,15 @@ class _PremiumMedicationCard extends StatelessWidget {
                                   Icon(
                                     _instructionIcon(med.form),
                                     size: 18,
-                                    color: const Color(0xFF005F49),
+                                    color: colors.primary,
                                   ),
                                   const SizedBox(width: 6),
                                   Expanded(
                                     child: Text(
                                       '${med.doseAmount} ${med.doseUnit} · ${med.strength} · ${med.form}',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                        color: colors.onSurfaceVariant,
-                                      ),
+                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                          ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -1041,7 +937,7 @@ class _PremiumMedicationCard extends StatelessWidget {
                             icon: Icons.schedule_rounded,
                             label: l10n.scheduledTime,
                             value: data.scheduleSummary(context, l10n),
-                            iconColor: const Color(0xFF005F49),
+                            iconColor: colors.primary,
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1055,8 +951,8 @@ class _PremiumMedicationCard extends StatelessWidget {
                                 ? l10n.listLowStock
                                 : (data.isAsNeeded ? l10n.filterAsNeeded : l10n.stockStable),
                             iconColor: data.isLowStock
-                                ? const Color(0xFFF59E0B)
-                                : const Color(0xFF10B981),
+                                ? AppDesignTokens.warning
+                                : AppDesignTokens.success,
                           ),
                         ),
                       ],
@@ -1087,14 +983,15 @@ class _PremiumMedicationCard extends StatelessWidget {
   }
 
   void _handleRefill(BuildContext context, String medName, AppLocalizations l10n) {
+    final colors = Theme.of(context).colorScheme;
     unawaited(
       showDialog<void>(
         context: context,
       builder: (ctx) => AlertDialog(
-        icon: const Icon(
+        icon: Icon(
           Icons.local_pharmacy_rounded,
           size: 48,
-          color: Color(0xFF005F49),
+          color: colors.primary,
         ),
         title: Text(l10n.refillRequest),
         content: Text(
@@ -1105,7 +1002,7 @@ class _PremiumMedicationCard extends StatelessWidget {
           FilledButton(
             onPressed: () => Navigator.pop(ctx),
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF005F49),
+              backgroundColor: colors.primary,
             ),
             child: Text(l10n.ok),
           ),
@@ -1179,7 +1076,7 @@ class _PremiumMedicationCard extends StatelessWidget {
               }
             },
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF005F49),
+              backgroundColor: Theme.of(context).colorScheme.primary,
             ),
             child: Text(l10n.saveStock),
           ),
@@ -1234,18 +1131,19 @@ class _PillVisualBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final lower = form.toLowerCase();
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = Theme.of(context).colorScheme;
 
     if (lower.contains('inhaler') || lower.contains('بخاخ')) {
       return Container(
         width: 54,
         height: 54,
         decoration: BoxDecoration(
-          color: const Color(0xFFCDE5FF).withValues(alpha: 0.6),
+          color: colors.secondaryContainer.withValues(alpha: 0.6),
           borderRadius: BorderRadius.circular(18),
         ),
-        child: const Icon(
+        child: Icon(
           Icons.air_rounded,
-          color: Color(0xFF005888),
+          color: colors.onSecondaryContainer,
           size: 28,
         ),
       );
@@ -1256,12 +1154,12 @@ class _PillVisualBox extends StatelessWidget {
         width: 54,
         height: 54,
         decoration: BoxDecoration(
-          color: const Color(0xFFE2EFFF),
+          color: colors.secondaryContainer,
           borderRadius: BorderRadius.circular(18),
         ),
-        child: const Icon(
+        child: Icon(
           Icons.water_drop_rounded,
-          color: Color(0xFF005888),
+          color: colors.onSecondaryContainer,
           size: 26,
         ),
       );
@@ -1272,7 +1170,7 @@ class _PillVisualBox extends StatelessWidget {
       width: 54,
       height: 54,
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF214440) : const Color(0xFFEAEDFF),
+        color: isDark ? colors.surfaceContainerHighest : colors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Center(
@@ -1294,7 +1192,7 @@ class _PillVisualBox extends StatelessWidget {
             child: Container(
               width: 1,
               height: 12,
-              color: const Color(0xFFBDC9C2),
+              color: colors.outlineVariant,
             ),
           ),
         ),
@@ -1324,7 +1222,7 @@ class _DetailBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: isDark ? colors.surfaceContainer : const Color(0xFFF8FAF9),
+        color: isDark ? colors.surfaceContainer : colors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -1338,19 +1236,16 @@ class _DetailBox extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                    color: colors.outline,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: colors.outline,
+                      ),
                 ),
                 Text(
                   value,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: colors.onSurface,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: colors.onSurface,
+                      ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -1387,17 +1282,17 @@ class _LowStockBanner extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: const Color(0xFFF59E0B).withValues(alpha: isDark ? 0.2 : 0.12),
+            color: AppDesignTokens.warning.withValues(alpha: isDark ? 0.2 : 0.12),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: const Color(0xFFF59E0B).withValues(alpha: 0.3),
+              color: AppDesignTokens.warning.withValues(alpha: 0.3),
             ),
           ),
           child: Row(
             children: [
               const Icon(
                 Icons.error_outline_rounded,
-                color: Color(0xFFF59E0B),
+                color: AppDesignTokens.warning,
                 size: 22,
               ),
               const SizedBox(width: 10),
@@ -1411,19 +1306,17 @@ class _LowStockBanner extends StatelessWidget {
                             ? remaining.toInt().toString()
                             : remaining.toString(),
                       ),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                        color: colors.onSurface,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: colors.onSurface,
+                          ),
                     ),
                     Text(
                       l10n.remainingDaysAlert,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF991B1B),
-                      ),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: AppDesignTokens.dangerOverdue,
+                          ),
                     ),
                   ],
                 ),
@@ -1436,11 +1329,10 @@ class _LowStockBanner extends StatelessWidget {
                 ),
                 child: Text(
                   '${remaining.toInt()} / ${(threshold * 2).toInt()}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF991B1B),
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: AppDesignTokens.dangerOverdue,
+                      ),
                 ),
               ),
             ],
@@ -1456,16 +1348,15 @@ class _LowStockBanner extends StatelessWidget {
                 label: Text(l10n.refillRequest),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(46),
-                  backgroundColor: const Color(0xFFF59E0B).withValues(alpha: 0.2),
+                  backgroundColor: AppDesignTokens.warning.withValues(alpha: 0.2),
                   foregroundColor: colors.onSurface,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(9999),
                   ),
                   elevation: 0,
-                  textStyle: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  textStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
               ),
             ),
@@ -1477,7 +1368,7 @@ class _LowStockBanner extends StatelessWidget {
               style: IconButton.styleFrom(
                 backgroundColor: isDark
                     ? colors.surfaceContainer
-                    : const Color(0xFFF8FAF9),
+                    : colors.surfaceContainerLow,
               ),
             ),
           ],
@@ -1505,14 +1396,14 @@ class _HealthyStockBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: isDark ? colors.surfaceContainer : const Color(0xFFF8FAF9),
+        color: isDark ? colors.surfaceContainer : colors.surfaceContainerLow,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
           const Icon(
             Icons.check_circle_rounded,
-            color: Color(0xFF10B981),
+            color: AppDesignTokens.success,
             size: 20,
           ),
           const SizedBox(width: 8),
@@ -1522,21 +1413,18 @@ class _HealthyStockBanner extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: '${l10n.listStockLabel}: ',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: colors.onSurface,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: colors.onSurface,
+                        ),
                   ),
                   TextSpan(
                     text: data.inventory != null
                         ? '${data.currentQuantity.toInt()} ${data.unit}'
                         : l10n.listStockAvailable,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: colors.onSurfaceVariant,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
                   ),
                 ],
               ),
@@ -1548,11 +1436,10 @@ class _HealthyStockBanner extends StatelessWidget {
             label: Text(l10n.updateMedication),
             style: TextButton.styleFrom(
               visualDensity: VisualDensity.compact,
-              foregroundColor: const Color(0xFF005F49),
-              textStyle: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-              ),
+              foregroundColor: colors.primary,
+              textStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
           ),
         ],
@@ -1581,23 +1468,22 @@ class _EmptyCabinetState extends StatelessWidget {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: const Color(0xFF98F4D3).withValues(alpha: 0.5),
+              color: colors.primaryContainer.withValues(alpha: 0.5),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.medication_rounded,
               size: 38,
-              color: Color(0xFF005F49),
+              color: colors.primary,
             ),
           ),
           const SizedBox(height: 16),
           Text(
             hasSearch ? l10n.noSearchResults : l10n.noMedicationsYet,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: colors.onSurface,
-            ),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: colors.onSurface,
+                ),
           ),
           if (!hasSearch) ...[
             const SizedBox(height: 16),
@@ -1606,7 +1492,7 @@ class _EmptyCabinetState extends StatelessWidget {
               icon: const Icon(Icons.add_rounded),
               label: Text(l10n.addMedication),
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF005F49),
+                backgroundColor: colors.primary,
               ),
             ),
           ],

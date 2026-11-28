@@ -70,10 +70,12 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
             ),
           ],
         ),
-        floatingActionButton: FloatingActionButton.extended(
+        floatingActionButton: FloatingActionButton(
           onPressed: _openAddMedication,
-          icon: const Icon(Icons.add),
-          label: Text(l10n.addMedication),
+          tooltip: l10n.addMedication,
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          foregroundColor: Theme.of(context).colorScheme.onPrimary,
+          child: const Icon(Icons.add_rounded),
         ),
         body: Column(
           children: [
@@ -140,7 +142,12 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                       }
 
                       return SingleChildScrollView(
-                        padding: const EdgeInsets.all(AppDesignTokens.space16),
+                        padding: const EdgeInsets.fromLTRB(
+                          AppDesignTokens.space16,
+                          AppDesignTokens.space16,
+                          AppDesignTokens.space16,
+                          104,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -524,8 +531,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                   children: [
                     Text(
                       medication?.name ?? l10n.medicationUnavailable,
-                      style: const TextStyle(
-                        fontSize: 17,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -533,8 +539,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                       const SizedBox(height: 3),
                       Text(
                         '${medication.doseAmount} ${medication.doseUnit}${medication.strength.isNotEmpty ? ' · ${medication.strength}' : ''}',
-                        style: TextStyle(
-                          fontSize: 13,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: colors.onSurfaceVariant,
                         ),
@@ -562,8 +567,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                     const SizedBox(width: 4),
                     Text(
                       time12h,
-                      style: TextStyle(
-                        fontSize: 13,
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                         color: colors.onSurface,
                         fontFeatures: const [FontFeature.tabularFigures()],
@@ -593,10 +597,9 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                     const SizedBox(width: 5),
                     Text(
                       statusLabel,
-                      style: TextStyle(
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: statusColor,
                         fontWeight: FontWeight.w700,
-                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -611,11 +614,11 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                       status: EventStatus.skipped,
                     ),
                   ),
-                  icon: const Icon(Icons.close_rounded, size: 16, color: Color(0xFFDC2626)),
+                  icon: const Icon(Icons.close_rounded, size: 16, color: AppDesignTokens.danger),
                   label: Text(
                     l10n.skip,
-                    style: const TextStyle(
-                      color: Color(0xFFDC2626),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: AppDesignTokens.danger,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -623,13 +626,11 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     minimumSize: const Size(0, 36),
                     side: BorderSide(
-                      color: isDark ? const Color(0xFF7F1D1D) : const Color(0xFFFECACA),
+                      color: AppDesignTokens.danger.withValues(alpha: 0.35),
                     ),
-                    backgroundColor: isDark
-                        ? const Color(0xFF450A0A).withValues(alpha: 0.3)
-                        : const Color(0xFFFEF2F2),
+                    backgroundColor: AppDesignTokens.danger.withValues(alpha: isDark ? 0.2 : 0.08),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(9999),
                     ),
                   ),
                 ),
@@ -644,15 +645,18 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                   icon: const Icon(Icons.check_rounded, size: 18),
                   label: Text(
                     l10n.taken,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colors.onPrimary,
+                    ),
                   ),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF005F49),
-                    foregroundColor: Colors.white,
+                    backgroundColor: colors.primary,
+                    foregroundColor: colors.onPrimary,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                     minimumSize: const Size(0, 36),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(9999),
                     ),
                   ),
                 ),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:medication_reminder/app/design_tokens.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/core/notifications/notification_service.dart';
 import 'package:medication_reminder/features/schedule/domain/usecases/reminder_planner.dart';
@@ -21,14 +22,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final TextEditingController _nameController = TextEditingController();
   int _currentPage = 0;
   bool _showLanguagePicker = true;
+  bool _showRolePicker = false;
   bool _showNamePrompt = false;
   bool _isStarting = false;
+  AppUserRole _selectedRole = AppUserRole.patient;
 
   Future<void> _chooseLanguage(String languageCode) async {
     await getIt<SettingsCubit>().setLanguage(languageCode);
     if (mounted) {
       setState(() {
         _showLanguagePicker = false;
+        _showRolePicker = true;
+      });
+    }
+  }
+
+  Future<void> _chooseRole(AppUserRole role) async {
+    await getIt<SettingsCubit>().setUserRole(role);
+    if (mounted) {
+      setState(() {
+        _selectedRole = role;
+        _showRolePicker = false;
         _showNamePrompt = true;
       });
     }
@@ -36,6 +50,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _finishOnboarding() async {
     final l10n = AppLocalizations.of(context)!;
+    if (_selectedRole == AppUserRole.caregiver) {
+      setState(() => _isStarting = true);
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setBool('onboarding_completed', true);
+      if (mounted) context.go('/caregivers');
+      return;
+    }
+
     final shouldContinue = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -120,7 +142,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     label: const Text('العربية'),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(64),
-                      textStyle: const TextStyle(fontSize: 21),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDesignTokens.pillRadius,
+                      ),
+                      textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -130,8 +157,68 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     label: const Text('English'),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(64),
-                      textStyle: const TextStyle(fontSize: 21),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDesignTokens.pillRadius,
+                      ),
+                      textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                     ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (_showRolePicker) {
+      return Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Icon(
+                    Icons.groups_rounded,
+                    size: 72,
+                    color: colors.primary,
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    l10n.chooseRoleTitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.chooseRoleSubtitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                  ),
+                  const SizedBox(height: 28),
+                  _RoleSelectionCard(
+                    icon: Icons.medication_rounded,
+                    title: l10n.rolePatientTitle,
+                    description: l10n.rolePatientDescription,
+                    accentColor: colors.primary,
+                    onTap: () => unawaited(_chooseRole(AppUserRole.patient)),
+                  ),
+                  const SizedBox(height: 18),
+                  _RoleSelectionCard(
+                    icon: Icons.people_alt_rounded,
+                    title: l10n.roleCaregiverTitle,
+                    description: l10n.roleCaregiverDescription,
+                    accentColor: colors.tertiary,
+                    onTap: () => unawaited(_chooseRole(AppUserRole.caregiver)),
                   ),
                 ],
               ),
@@ -192,7 +279,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                    style: const TextStyle(fontSize: 18),
+                    style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 24),
                   FilledButton(
@@ -205,10 +292,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     },
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(56),
-                      textStyle: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: AppDesignTokens.pillRadius,
                       ),
+                      textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                     ),
                     child: Text(l10n.continueLabel),
                   ),
@@ -326,10 +415,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       },
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(60),
-                  textStyle: const TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: AppDesignTokens.pillRadius,
                   ),
+                  textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                 ),
                 child: _isStarting
                     ? const SizedBox.square(
@@ -344,6 +435,80 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RoleSelectionCard extends StatelessWidget {
+  const _RoleSelectionCard({
+    required this.icon,
+    required this.title,
+    required this.description,
+    required this.accentColor,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String description;
+  final Color accentColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: colors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: colors.outlineVariant),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(24),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Row(
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: accentColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(icon, size: 30, color: accentColor),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      description,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 18,
+                color: colors.onSurfaceVariant,
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:medication_reminder/app/design_tokens.dart';
 import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/core/database/database.dart';
 import 'package:medication_reminder/core/notifications/alarm_audio.dart';
@@ -162,7 +163,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? colors.surface : const Color(0xFFFAF8FF),
+      backgroundColor: isDark ? colors.surface : AppDesignTokens.surface,
       body: SafeArea(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
@@ -243,12 +244,12 @@ class _AlarmScreenState extends State<AlarmScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       decoration: BoxDecoration(
-        color: isDark ? colors.surfaceContainerHigh : const Color(0xFFF8FAF9),
+        color: isDark ? colors.surfaceContainerHigh : AppDesignTokens.surfaceCream,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isDark
               ? colors.outlineVariant.withValues(alpha: 0.3)
-              : const Color(0xFFE2E8F0),
+              : AppDesignTokens.borderSubtle,
         ),
       ),
       child: Column(
@@ -257,11 +258,11 @@ class _AlarmScreenState extends State<AlarmScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xFF0D7A5F),
+              color: AppDesignTokens.primaryContainer,
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF0D7A5F).withValues(alpha: 0.25),
+                  color: AppDesignTokens.primaryContainer.withValues(alpha: 0.25),
                   blurRadius: 6,
                   offset: const Offset(0, 2),
                 ),
@@ -274,16 +275,15 @@ class _AlarmScreenState extends State<AlarmScreen> {
                   width: 8,
                   height: 8,
                   decoration: const BoxDecoration(
-                    color: Color(0xFF6FFBBE),
+                    color: AppDesignTokens.secondaryFixed,
                     shape: BoxShape.circle,
                   ),
                 ),
                 const SizedBox(width: 8),
                 Text(
                   l10n.alarmDueNow,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AppDesignTokens.onPrimary,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3,
                   ),
@@ -296,18 +296,16 @@ class _AlarmScreenState extends State<AlarmScreen> {
           // Prominent Time Display
           Text(
             time,
-            style: const TextStyle(
-              fontSize: 36,
+            style: Theme.of(context).textTheme.displayLarge?.copyWith(
               fontWeight: FontWeight.w900,
-              color: Color(0xFF131B2E),
+              color: colors.onSurface,
               letterSpacing: -1,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             l10n.doseAlertTitle,
-            style: TextStyle(
-              fontSize: 14,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
               fontWeight: FontWeight.w500,
               color: colors.onSurfaceVariant,
             ),
@@ -340,7 +338,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
         border: Border.all(
           color: isDark
               ? colors.outlineVariant.withValues(alpha: 0.3)
-              : const Color(0xFFEAEDFF),
+              : AppDesignTokens.surfaceContainer,
         ),
       ),
       child: Column(
@@ -353,7 +351,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
               decoration: BoxDecoration(
                 color: isDark
                     ? colors.surfaceContainerHighest
-                    : const Color(0xFFF8FAF9),
+                    : AppDesignTokens.surfaceCream,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -363,14 +361,14 @@ class _AlarmScreenState extends State<AlarmScreen> {
                     height: 40,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF006C49), Color(0xFF1971A9)],
+                        colors: [AppDesignTokens.secondary, AppDesignTokens.tertiaryContainer],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF006C49).withValues(alpha: 0.22),
+                          color: AppDesignTokens.secondary.withValues(alpha: 0.22),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -393,7 +391,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
                     decoration: BoxDecoration(
                       color: isDark
                           ? colors.surfaceContainerHigh
-                          : const Color(0xFFE2EFFF),
+                          : AppDesignTokens.onTertiaryContainer,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -402,15 +400,14 @@ class _AlarmScreenState extends State<AlarmScreen> {
                         const Icon(
                           Icons.check_circle_rounded,
                           size: 13,
-                          color: Color(0xFF005F49),
+                          color: AppDesignTokens.primary,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           medication.form.isNotEmpty
                               ? medication.form
                               : l10n.alarmPillShapeBadge,
-                          style: TextStyle(
-                            fontSize: 11,
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
                             fontWeight: FontWeight.w600,
                             color: colors.onSurface,
                           ),
@@ -428,11 +425,10 @@ class _AlarmScreenState extends State<AlarmScreen> {
           Text(
             medication.name,
             textAlign: TextAlign.start,
-            style: const TextStyle(
-              fontSize: 24,
+            style: Theme.of(context).textTheme.headlineLarge?.copyWith(
               fontWeight: FontWeight.w800,
-              color: Color(0xFF131B2E),
-              height: 1.2,
+              color: colors.onSurface,
+              height: 1.25,
             ),
           ),
           const SizedBox(height: 8),
@@ -444,27 +440,24 @@ class _AlarmScreenState extends State<AlarmScreen> {
             children: [
               Text(
                 '${medication.doseAmount} ${medication.doseUnit}',
-                style: const TextStyle(
-                  fontSize: 20,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF005F49),
+                  color: colors.primary,
                 ),
               ),
               if (medication.strength.isNotEmpty) ...[
-                const Text(
+                Text(
                   '•',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Color(0xFF6E7A74),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: colors.outline,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   medication.strength,
-                  style: const TextStyle(
-                    fontSize: 18,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF131B2E),
+                    color: colors.onSurface,
                   ),
                 ),
               ],
@@ -478,7 +471,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
             decoration: BoxDecoration(
               color: isDark
                   ? colors.surfaceContainerHighest
-                  : const Color(0xFFEAEDFF).withValues(alpha: 0.6),
+                  : AppDesignTokens.surfaceContainer.withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
@@ -492,7 +485,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
                   ),
                   child: const Icon(
                     Icons.restaurant_rounded,
-                    color: Color(0xFF005F49),
+                    color: AppDesignTokens.primary,
                     size: 22,
                   ),
                 ),
@@ -505,17 +498,15 @@ class _AlarmScreenState extends State<AlarmScreen> {
                         instruction != null && instruction.isNotEmpty
                             ? instruction
                             : l10n.instructionMealAfter,
-                        style: const TextStyle(
-                          fontSize: 15,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF131B2E),
+                          color: colors.onSurface,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         l10n.waterGuidance,
-                        style: TextStyle(
-                          fontSize: 13,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: colors.onSurfaceVariant,
                         ),
                       ),
@@ -535,15 +526,15 @@ class _AlarmScreenState extends State<AlarmScreen> {
               decoration: BoxDecoration(
                 color: isDark
                     ? colors.surfaceContainerHigh
-                    : const Color(0xFFF8FAF9),
+                    : AppDesignTokens.surfaceCream,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.info_outline_rounded,
-                    color: Color(0xFF1971A9),
+                    color: colors.tertiary,
                     size: 20,
                   ),
                   const SizedBox(width: 10),
@@ -553,17 +544,15 @@ class _AlarmScreenState extends State<AlarmScreen> {
                       children: [
                         Text(
                           l10n.homeLocationGuidance,
-                          style: const TextStyle(
-                            fontSize: 13,
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF005888),
+                            color: colors.tertiary,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           medication.notes!.trim(),
-                          style: TextStyle(
-                            fontSize: 13,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: colors.onSurfaceVariant,
                             height: 1.4,
                           ),
@@ -589,20 +578,20 @@ class _AlarmScreenState extends State<AlarmScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Primary Giant Confirmation Action (68dp min height)
+        // 1. Primary Giant Confirmation Action (≥ 56dp height, pill shape)
         Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: _working ? null : () => unawaited(_onTakeDoseWithDelight()),
-            borderRadius: BorderRadius.circular(36),
+            borderRadius: BorderRadius.circular(AppDesignTokens.radiusPill),
             child: Ink(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               decoration: BoxDecoration(
-                color: const Color(0xFF005F49),
-                borderRadius: BorderRadius.circular(36),
+                color: colors.primary,
+                borderRadius: BorderRadius.circular(AppDesignTokens.radiusPill),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF005F49).withValues(alpha: 0.35),
+                    color: colors.primary.withValues(alpha: 0.35),
                     blurRadius: 14,
                     offset: const Offset(0, 5),
                   ),
@@ -613,13 +602,13 @@ class _AlarmScreenState extends State<AlarmScreen> {
                   Container(
                     width: 44,
                     height: 44,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF6FFBBE),
+                    decoration: BoxDecoration(
+                      color: colors.secondaryContainer,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.check_rounded,
-                      color: Color(0xFF002113),
+                      color: colors.onSecondaryContainer,
                       size: 28,
                     ),
                   ),
@@ -630,25 +619,23 @@ class _AlarmScreenState extends State<AlarmScreen> {
                       children: [
                         Text(
                           l10n.takeDoseNow,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 19,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            color: colors.onPrimary,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         Text(
                           l10n.alarmRecordAndStop,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.85),
-                            fontSize: 12,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: colors.onPrimary.withValues(alpha: 0.85),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.arrow_forward_ios_rounded,
-                    color: Color(0xFFA8FFDF),
+                    color: colors.onPrimaryContainer,
                     size: 20,
                   ),
                 ],
@@ -656,25 +643,25 @@ class _AlarmScreenState extends State<AlarmScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppDesignTokens.space18),
 
-        // 2. Snooze Button (60dp min height)
+        // 2. Snooze Button (≥ 56dp height, pill shape, secondary hierarchy)
         Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: _working
                 ? null
                 : () => unawaited(_resolveDose(EventStatus.snoozed)),
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(AppDesignTokens.radiusPill),
             child: Ink(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               decoration: BoxDecoration(
-                color: isDark ? colors.surfaceContainerHigh : Colors.white,
-                borderRadius: BorderRadius.circular(30),
+                color: isDark ? colors.surfaceContainerHigh : AppDesignTokens.surfaceWhite,
+                borderRadius: BorderRadius.circular(AppDesignTokens.radiusPill),
                 border: Border.all(
                   color: isDark
                       ? colors.outlineVariant
-                      : const Color(0xFFE2E8F0),
+                      : AppDesignTokens.borderSubtle,
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -690,12 +677,12 @@ class _AlarmScreenState extends State<AlarmScreen> {
                     width: 38,
                     height: 38,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                      color: AppDesignTokens.warningAmber.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.snooze_rounded,
-                      color: Color(0xFFF59E0B),
+                      color: AppDesignTokens.warningAmber,
                       size: 22,
                     ),
                   ),
@@ -706,16 +693,14 @@ class _AlarmScreenState extends State<AlarmScreen> {
                       children: [
                         Text(
                           l10n.snoozeMinutes,
-                          style: TextStyle(
-                            fontSize: 16,
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white : const Color(0xFF131B2E),
+                            color: colors.onSurface,
                           ),
                         ),
                         Text(
                           l10n.alarmSnoozeSub,
-                          style: TextStyle(
-                            fontSize: 12,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
                         ),
@@ -732,45 +717,42 @@ class _AlarmScreenState extends State<AlarmScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AppDesignTokens.space18),
 
-        // 3. Skip Action Button (proper tactile button)
+        // 3. Skip Action Button (≥ 56dp height, pill shape, tactile secondary)
         Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: _working
                 ? null
                 : () => unawaited(_resolveDose(EventStatus.skipped)),
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppDesignTokens.radiusPill),
             child: Ink(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               decoration: BoxDecoration(
                 color: isDark
-                    ? const Color(0xFF331616)
-                    : const Color(0xFFFEF2F2),
-                borderRadius: BorderRadius.circular(28),
+                    ? colors.surfaceContainerLow
+                    : AppDesignTokens.surfaceCream,
+                borderRadius: BorderRadius.circular(AppDesignTokens.radiusPill),
                 border: Border.all(
-                  color: isDark
-                      ? const Color(0xFF7F1D1D)
-                      : const Color(0xFFFECACA),
+                  color: colors.outlineVariant,
                   width: 1.5,
                 ),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.close_rounded,
-                    color: Color(0xFFDC2626),
+                    color: colors.error,
                     size: 20,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     l10n.skipDose,
-                    style: const TextStyle(
-                      fontSize: 15,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFDC2626),
+                      color: colors.error,
                     ),
                   ),
                 ],
@@ -784,13 +766,14 @@ class _AlarmScreenState extends State<AlarmScreen> {
 
   Future<void> _onTakeDoseWithDelight() async {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
 
     // Show instant delightful feedback dialog
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (dialogCtx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: AppDesignTokens.heroCardRadius),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -798,13 +781,13 @@ class _AlarmScreenState extends State<AlarmScreen> {
             Container(
               width: 64,
               height: 64,
-              decoration: const BoxDecoration(
-                color: Color(0xFF6FFBBE),
+              decoration: BoxDecoration(
+                color: colors.secondaryContainer,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.check_circle_rounded,
-                color: Color(0xFF005F49),
+                color: colors.onSecondaryContainer,
                 size: 40,
               ),
             ),
@@ -812,19 +795,17 @@ class _AlarmScreenState extends State<AlarmScreen> {
             Text(
               l10n.alarmDelightTakenTitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 20,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF131B2E),
+                color: colors.onSurface,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               l10n.alarmDelightTakenBody,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 14,
-                color: Color(0xFF3E4944),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 20),
@@ -833,15 +814,17 @@ class _AlarmScreenState extends State<AlarmScreen> {
                 Navigator.of(dialogCtx).pop();
               },
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF005F49),
-                minimumSize: const Size.fromHeight(48),
+                minimumSize: Size.fromHeight(AppDesignTokens.minTouchTargetSize),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: AppDesignTokens.pillRadius,
                 ),
               ),
               child: Text(
                 l10n.alarmDelightDone,
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: colors.onPrimary,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],

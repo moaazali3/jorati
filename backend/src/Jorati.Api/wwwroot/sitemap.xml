@@ -14,4 +14,18 @@
 <changefreq>monthly</changefreq>
 <priority>0.9</priority>
 </url>
+<url>
+<loc>http://jorati.runasp.net/privacy/</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="http://jorati.runasp.net/privacy/" />
+<xhtml:link rel="alternate" hreflang="en" href="http://jorati.runasp.net/en/privacy/" />
+<changefreq>yearly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>http://jorati.runasp.net/en/privacy/</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="http://jorati.runasp.net/privacy/" />
+<xhtml:link rel="alternate" hreflang="en" href="http://jorati.runasp.net/en/privacy/" />
+<changefreq>yearly</changefreq>
+<priority>0.5</priority>
+</url>
 </urlset>

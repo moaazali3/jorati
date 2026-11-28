@@ -23,8 +23,8 @@ class App extends StatelessWidget {
             themeMode: settingsState.themeMode,
             themeAnimationDuration: const Duration(milliseconds: 280),
             themeAnimationCurve: Curves.easeOutCubic,
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
+            theme: AppTheme.lightThemeFor(settingsState.locale),
+            darkTheme: AppTheme.darkThemeFor(settingsState.locale),
             localizationsDelegates: const [
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
