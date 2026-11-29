@@ -397,10 +397,10 @@ class _AlarmScreenState extends State<AlarmScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.check_circle_rounded,
                           size: 13,
-                          color: AppDesignTokens.primary,
+                          color: colors.primary,
                         ),
                         const SizedBox(width: 4),
                         Text(

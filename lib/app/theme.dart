@@ -210,6 +210,9 @@ class AppTheme {
           fontWeight: FontWeight.w600,
           height: 1.43,
         ),
+      ).apply(
+        bodyColor: scheme.onSurface,
+        displayColor: scheme.onSurface,
       ),
       cardTheme: CardThemeData(
         color: isDark
@@ -252,7 +255,7 @@ class AppTheme {
             AppDesignTokens.minTouchTargetSize,
           ),
           backgroundColor: scheme.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: scheme.onPrimary,
           shape: RoundedRectangleBorder(borderRadius: buttonRadius),
           textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
         ),
@@ -281,9 +284,24 @@ class AppTheme {
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: scheme.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: scheme.onPrimary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         elevation: 3,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.primaryContainer
+                : scheme.surfaceContainerLow,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.onPrimaryContainer
+                : scheme.onSurface,
+          ),
+          side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: isDark
@@ -329,6 +347,11 @@ class AppTheme {
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
+        secondaryLabelStyle: TextStyle(
+          color: scheme.onPrimaryContainer,
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       dividerTheme: DividerThemeData(
         color: scheme.outlineVariant,
@@ -347,7 +370,7 @@ class AppTheme {
         dialBackgroundColor: scheme.surfaceContainerHighest,
         dialTextColor: scheme.onSurface,
         dayPeriodColor: scheme.primaryContainer,
-        dayPeriodTextColor: Colors.white,
+        dayPeriodTextColor: scheme.onPrimaryContainer,
         entryModeIconColor: scheme.primary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
