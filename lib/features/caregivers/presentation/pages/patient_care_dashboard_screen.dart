@@ -10,16 +10,11 @@ class PatientCareDashboardScreen extends StatefulWidget {
   const PatientCareDashboardScreen({
     required this.patientId,
     required this.patientName,
-    this.isPreview = false,
     super.key,
   });
 
   final String patientId;
   final String patientName;
-
-  /// When true the screen renders sample data locally instead of calling the
-  /// caregiver dashboard endpoint (which only accepts real linked patient ids).
-  final bool isPreview;
 
   @override
   State<PatientCareDashboardScreen> createState() =>
@@ -39,12 +34,7 @@ class _PatientCareDashboardScreenState
     unawaited(_loadDashboard());
   }
 
-  RemoteDataSource _dataSource() {
-    if (widget.isPreview) return FakeRemoteDataSource();
-    return getIt.isRegistered<RemoteDataSource>()
-        ? getIt<RemoteDataSource>()
-        : FakeRemoteDataSource();
-  }
+  RemoteDataSource _dataSource() => getIt<RemoteDataSource>();
 
   Future<void> _loadDashboard() async {
     setState(() {
@@ -249,31 +239,6 @@ class _PatientCareDashboardScreenState
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          if (widget.isPreview) ...[
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: colors.secondaryContainer,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.visibility_outlined, color: colors.onSecondaryContainer),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      'وضع المعاينة: هذه بيانات تجريبية لتوضيح شكل لوحة المتابعة، وليست بيانات مريض حقيقي.',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.onSecondaryContainer,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-          ],
-
           // Peace of Mind Hero Card
           _buildPeaceOfMindCard(hasCriticalAlert, takenDoses, totalDoses),
 

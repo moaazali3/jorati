@@ -164,6 +164,13 @@ class SettingsScreen extends StatelessWidget {
                     if (selectedRole != null &&
                         selectedRole != state.userRole) {
                       await cubit.setUserRole(selectedRole);
+                      if (context.mounted) {
+                        context.go(
+                          selectedRole == AppUserRole.caregiver
+                              ? '/caregivers'
+                              : '/home',
+                        );
+                      }
                     }
                   },
                 ),
@@ -408,9 +415,7 @@ class _AccountTileState extends State<_AccountTile> {
                 if (email.isEmpty || pass.isEmpty) return;
 
                 try {
-                  final ds = getIt.isRegistered<RemoteDataSource>()
-                      ? getIt<RemoteDataSource>()
-                      : FakeRemoteDataSource();
+                  final ds = getIt<RemoteDataSource>();
                   if (isRegister) {
                     await ds.register(
                       email: email,

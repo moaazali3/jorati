@@ -384,6 +384,26 @@
   "exportBackupJsonButton": "تصدير نسخة احتياطية (JSON)",
   "reportExportSuccess": "تم تجهيز التقرير بنجاح.",
   "reportExportFailed": "تعذر تصدير التقرير",
-  "noDataForReportPeriod": "لا توجد جرعات مسجّلة خلال هذه الفترة بعد."
+  "noDataForReportPeriod": "لا توجد جرعات مسجّلة خلال هذه الفترة بعد.",
+  "monitoringTab": "المتابعة",
+  "caregiverSignInTitle": "تسجيل حساب المرافق",
+  "caregiverSignInSubtitle": "للاطمئنان على أدوية شخص عزيز عن بُعد، سجّل الدخول أو أنشئ حسابًا جديدًا.",
+  "createAccountLabel": "إنشاء حساب جديد",
+  "signInLabel": "تسجيل الدخول",
+  "fullNameLabel": "الاسم الكامل",
+  "emailLabel": "البريد الإلكتروني",
+  "passwordLabel": "كلمة المرور",
+  "haveAccountSignIn": "لديك حساب بالفعل؟ تسجيل الدخول",
+  "noAccountCreate": "ليس لديك حساب؟ إنشاء حساب جديد",
+  "caregiverInviteStepTitle": "اربط حساب المريض الآن",
+  "caregiverInviteStepSubtitle": "اطلب كود الدعوة من تطبيق المريض (من تبويب المرافقون) وأدخله هنا للبدء في المتابعة.",
+  "skipForNow": "تخطّي الآن",
+  "caregiverHomeTitle": "متابعة المرضى",
+  "linkedPatientsHeading": "الأشخاص الذين تتابعهم",
+  "noLinkedPatientsYet": "لم تقم بربط أي مريض بعد",
+  "caregiverEmptyInstructions": "اطلب كود الدعوة من المريض داخل تطبيقه، ثم اضغط على «إدخال كود الدعوة» للربط والبدء بالمتابعة المباشرة.",
+  "signInRequiredForCaregiver": "سجّل الدخول لتفعيل المتابعة السحابية",
+  "signInToContinue": "تسجيل الدخول / إنشاء حساب",
+  "signInToGenerateInvite": "لتوليد كود دعوة ومشاركة التزامك مع عائلتك، سجّل الدخول أولًا بحساب سحابي."
 }
 

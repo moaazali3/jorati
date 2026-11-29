@@ -384,6 +384,26 @@
   "exportBackupJsonButton": "Export Backup (JSON)",
   "reportExportSuccess": "Report generated successfully.",
   "reportExportFailed": "Could not export report",
-  "noDataForReportPeriod": "No recorded doses in this period yet."
+  "noDataForReportPeriod": "No recorded doses in this period yet.",
+  "monitoringTab": "Monitoring",
+  "caregiverSignInTitle": "Caregiver Account",
+  "caregiverSignInSubtitle": "To check in on a loved one's medications remotely, sign in or create an account.",
+  "createAccountLabel": "Create Account",
+  "signInLabel": "Sign In",
+  "fullNameLabel": "Full Name",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "haveAccountSignIn": "Already have an account? Sign in",
+  "noAccountCreate": "Don't have an account? Create one",
+  "caregiverInviteStepTitle": "Link a Patient Now",
+  "caregiverInviteStepSubtitle": "Ask the patient for their invite code (from their Caregivers tab) and enter it below.",
+  "skipForNow": "Skip for now",
+  "caregiverHomeTitle": "Patient Monitoring",
+  "linkedPatientsHeading": "People You Follow",
+  "noLinkedPatientsYet": "No linked patients yet",
+  "caregiverEmptyInstructions": "Ask the patient to generate an invite code in their app, then tap \"Link Patient\" to connect and monitor their doses live.",
+  "signInRequiredForCaregiver": "Sign in to enable live family follow-up",
+  "signInToContinue": "Sign In / Create Account",
+  "signInToGenerateInvite": "To generate an invite code and share adherence with your family, sign in with a cloud account first."
 }
 

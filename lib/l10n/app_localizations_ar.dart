@@ -1159,4 +1159,69 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get noDataForReportPeriod =>
       'لا توجد جرعات مسجّلة خلال هذه الفترة بعد.';
+
+  @override
+  String get monitoringTab => 'المتابعة';
+
+  @override
+  String get caregiverSignInTitle => 'تسجيل حساب المرافق';
+
+  @override
+  String get caregiverSignInSubtitle =>
+      'للاطمئنان على أدوية شخص عزيز عن بُعد، سجّل الدخول أو أنشئ حسابًا جديدًا.';
+
+  @override
+  String get createAccountLabel => 'إنشاء حساب جديد';
+
+  @override
+  String get signInLabel => 'تسجيل الدخول';
+
+  @override
+  String get fullNameLabel => 'الاسم الكامل';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get haveAccountSignIn => 'لديك حساب بالفعل؟ تسجيل الدخول';
+
+  @override
+  String get noAccountCreate => 'ليس لديك حساب؟ إنشاء حساب جديد';
+
+  @override
+  String get caregiverInviteStepTitle => 'اربط حساب المريض الآن';
+
+  @override
+  String get caregiverInviteStepSubtitle =>
+      'اطلب كود الدعوة من تطبيق المريض (من تبويب المرافقون) وأدخله هنا للبدء في المتابعة.';
+
+  @override
+  String get skipForNow => 'تخطّي الآن';
+
+  @override
+  String get caregiverHomeTitle => 'متابعة المرضى';
+
+  @override
+  String get linkedPatientsHeading => 'الأشخاص الذين تتابعهم';
+
+  @override
+  String get noLinkedPatientsYet => 'لم تقم بربط أي مريض بعد';
+
+  @override
+  String get caregiverEmptyInstructions =>
+      'اطلب كود الدعوة من المريض داخل تطبيقه، ثم اضغط على «إدخال كود الدعوة» للربط والبدء بالمتابعة المباشرة.';
+
+  @override
+  String get signInRequiredForCaregiver =>
+      'سجّل الدخول لتفعيل المتابعة السحابية';
+
+  @override
+  String get signInToContinue => 'تسجيل الدخول / إنشاء حساب';
+
+  @override
+  String get signInToGenerateInvite =>
+      'لتوليد كود دعوة ومشاركة التزامك مع عائلتك، سجّل الدخول أولًا بحساب سحابي.';
 }

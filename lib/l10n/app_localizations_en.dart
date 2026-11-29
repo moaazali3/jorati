@@ -1165,4 +1165,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDataForReportPeriod => 'No recorded doses in this period yet.';
+
+  @override
+  String get monitoringTab => 'Monitoring';
+
+  @override
+  String get caregiverSignInTitle => 'Caregiver Account';
+
+  @override
+  String get caregiverSignInSubtitle =>
+      'To check in on a loved one\'s medications remotely, sign in or create an account.';
+
+  @override
+  String get createAccountLabel => 'Create Account';
+
+  @override
+  String get signInLabel => 'Sign In';
+
+  @override
+  String get fullNameLabel => 'Full Name';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get haveAccountSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get noAccountCreate => 'Don\'t have an account? Create one';
+
+  @override
+  String get caregiverInviteStepTitle => 'Link a Patient Now';
+
+  @override
+  String get caregiverInviteStepSubtitle =>
+      'Ask the patient for their invite code (from their Caregivers tab) and enter it below.';
+
+  @override
+  String get skipForNow => 'Skip for now';
+
+  @override
+  String get caregiverHomeTitle => 'Patient Monitoring';
+
+  @override
+  String get linkedPatientsHeading => 'People You Follow';
+
+  @override
+  String get noLinkedPatientsYet => 'No linked patients yet';
+
+  @override
+  String get caregiverEmptyInstructions =>
+      'Ask the patient to generate an invite code in their app, then tap \"Link Patient\" to connect and monitor their doses live.';
+
+  @override
+  String get signInRequiredForCaregiver =>
+      'Sign in to enable live family follow-up';
+
+  @override
+  String get signInToContinue => 'Sign In / Create Account';
+
+  @override
+  String get signInToGenerateInvite =>
+      'To generate an invite code and share adherence with your family, sign in with a cloud account first.';
 }

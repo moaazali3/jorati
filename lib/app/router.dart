@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medication_reminder/app/shell_scaffold.dart';
 import 'package:medication_reminder/features/adherence/presentation/pages/adherence_screen.dart';
@@ -9,6 +10,7 @@ import 'package:medication_reminder/features/medication/presentation/pages/add_e
 import 'package:medication_reminder/features/medication/presentation/pages/medication_list_screen.dart';
 import 'package:medication_reminder/features/onboarding/presentation/pages/onboarding_screen.dart';
 import 'package:medication_reminder/features/schedule/presentation/pages/today_timeline_screen.dart';
+import 'package:medication_reminder/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:medication_reminder/features/settings/presentation/pages/settings_screen.dart';
 import 'package:medication_reminder/features/splash/presentation/pages/splash_screen.dart';
 
@@ -61,32 +63,54 @@ GoRouter _createRouter(String initialLocation) => GoRouter(
     ),
     ShellRoute(
       builder: (context, state, child) {
-        var index = 0;
-        final location = state.uri.toString();
-        if (location.startsWith('/schedule')) {
-          index = 1;
-        } else if (location.startsWith('/medications') ||
-            location.startsWith('/inventory')) {
-          index = 2;
-        } else if (location.startsWith('/caregivers') ||
-            location.startsWith('/settings')) {
-          index = 3;
-        }
-        return ShellScaffold(
-          currentIndex: index,
-          onTapTab: (newIndex) {
-            switch (newIndex) {
-              case 0:
-                context.go('/home');
-              case 1:
-                context.go('/schedule');
-              case 2:
-                context.go('/medications');
-              case 3:
-                context.go('/caregivers');
+        return BlocBuilder<SettingsCubit, SettingsState>(
+          builder: (context, settingsState) {
+            final isCaregiver = settingsState.userRole == AppUserRole.caregiver;
+            final location = state.uri.toString();
+
+            if (isCaregiver) {
+              final caregiverIndex = location.startsWith('/settings') ? 1 : 0;
+              return ShellScaffold(
+                isCaregiverMode: true,
+                currentIndex: caregiverIndex,
+                onTapTab: (newIndex) {
+                  if (newIndex == 1) {
+                    context.go('/settings');
+                  } else {
+                    context.go('/caregivers');
+                  }
+                },
+                child: child,
+              );
             }
+
+            var index = 0;
+            if (location.startsWith('/schedule')) {
+              index = 1;
+            } else if (location.startsWith('/medications') ||
+                location.startsWith('/inventory')) {
+              index = 2;
+            } else if (location.startsWith('/caregivers') ||
+                location.startsWith('/settings')) {
+              index = 3;
+            }
+            return ShellScaffold(
+              currentIndex: index,
+              onTapTab: (newIndex) {
+                switch (newIndex) {
+                  case 0:
+                    context.go('/home');
+                  case 1:
+                    context.go('/schedule');
+                  case 2:
+                    context.go('/medications');
+                  case 3:
+                    context.go('/caregivers');
+                }
+              },
+              child: child,
+            );
           },
-          child: child,
         );
       },
       routes: [

@@ -2209,6 +2209,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No recorded doses in this period yet.'**
   String get noDataForReportPeriod;
+
+  /// No description provided for @monitoringTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitoring'**
+  String get monitoringTab;
+
+  /// No description provided for @caregiverSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Caregiver Account'**
+  String get caregiverSignInTitle;
+
+  /// No description provided for @caregiverSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To check in on a loved one\'s medications remotely, sign in or create an account.'**
+  String get caregiverSignInSubtitle;
+
+  /// No description provided for @createAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccountLabel;
+
+  /// No description provided for @signInLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signInLabel;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullNameLabel;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @haveAccountSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get haveAccountSignIn;
+
+  /// No description provided for @noAccountCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? Create one'**
+  String get noAccountCreate;
+
+  /// No description provided for @caregiverInviteStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a Patient Now'**
+  String get caregiverInviteStepTitle;
+
+  /// No description provided for @caregiverInviteStepSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the patient for their invite code (from their Caregivers tab) and enter it below.'**
+  String get caregiverInviteStepSubtitle;
+
+  /// No description provided for @skipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get skipForNow;
+
+  /// No description provided for @caregiverHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Monitoring'**
+  String get caregiverHomeTitle;
+
+  /// No description provided for @linkedPatientsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'People You Follow'**
+  String get linkedPatientsHeading;
+
+  /// No description provided for @noLinkedPatientsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No linked patients yet'**
+  String get noLinkedPatientsYet;
+
+  /// No description provided for @caregiverEmptyInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the patient to generate an invite code in their app, then tap \"Link Patient\" to connect and monitor their doses live.'**
+  String get caregiverEmptyInstructions;
+
+  /// No description provided for @signInRequiredForCaregiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to enable live family follow-up'**
+  String get signInRequiredForCaregiver;
+
+  /// No description provided for @signInToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In / Create Account'**
+  String get signInToContinue;
+
+  /// No description provided for @signInToGenerateInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'To generate an invite code and share adherence with your family, sign in with a cloud account first.'**
+  String get signInToGenerateInvite;
 }
 
 class _AppLocalizationsDelegate
