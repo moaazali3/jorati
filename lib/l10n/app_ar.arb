@@ -404,6 +404,20 @@
   "caregiverEmptyInstructions": "اطلب كود الدعوة من المريض داخل تطبيقه، ثم اضغط على «إدخال كود الدعوة» للربط والبدء بالمتابعة المباشرة.",
   "signInRequiredForCaregiver": "سجّل الدخول لتفعيل المتابعة السحابية",
   "signInToContinue": "تسجيل الدخول / إنشاء حساب",
-  "signInToGenerateInvite": "لتوليد كود دعوة ومشاركة التزامك مع عائلتك، سجّل الدخول أولًا بحساب سحابي."
+  "signInToGenerateInvite": "لتوليد كود دعوة ومشاركة التزامك مع عائلتك، سجّل الدخول أولًا بحساب سحابي.",
+  "authWelcomeBackTitle": "مرحبًا بعودتك",
+  "authWelcomeBackSubtitle": "سجّل الدخول لمزامنة أدويتك ومتابعة عائلتك بأمان.",
+  "authCreateAccountSubtitle": "أنشئ حسابًا سحابيًا لربط المرافقين وحفظ بياناتك.",
+  "phoneOptionalLabel": "رقم الهاتف (اختياري)",
+  "validationNameRequired": "يرجى إدخال الاسم الكامل",
+  "validationEmailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
+  "validationPasswordTooShort": "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+  "authSuccessMessage": "تم تسجيل الدخول بنجاح!",
+  "signedInAccountTitle": "الحساب المسجّل",
+  "signOutLabel": "تسجيل الخروج",
+  "signedOutMessage": "تم تسجيل الخروج بنجاح",
+  "cloudAccountVerified": "الحساب السحابي الموثّق",
+  "accountAndSyncTitle": "الحساب والمزامنة",
+  "localAccountTapToSignIn": "حساب محلي • اضغط لتسجيل الدخول أو إنشاء حساب"
 }
 

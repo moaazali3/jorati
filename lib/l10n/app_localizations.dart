@@ -2329,6 +2329,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To generate an invite code and share adherence with your family, sign in with a cloud account first.'**
   String get signInToGenerateInvite;
+
+  /// No description provided for @authWelcomeBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get authWelcomeBackTitle;
+
+  /// No description provided for @authWelcomeBackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync your medications and stay connected with family.'**
+  String get authWelcomeBackSubtitle;
+
+  /// No description provided for @authCreateAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a cloud account to link caregivers and back up your data.'**
+  String get authCreateAccountSubtitle;
+
+  /// No description provided for @phoneOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number (Optional)'**
+  String get phoneOptionalLabel;
+
+  /// No description provided for @validationNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name'**
+  String get validationNameRequired;
+
+  /// No description provided for @validationEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get validationEmailInvalid;
+
+  /// No description provided for @validationPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get validationPasswordTooShort;
+
+  /// No description provided for @authSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in successfully!'**
+  String get authSuccessMessage;
+
+  /// No description provided for @signedInAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed-In Account'**
+  String get signedInAccountTitle;
+
+  /// No description provided for @signOutLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOutLabel;
+
+  /// No description provided for @signedOutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out successfully'**
+  String get signedOutMessage;
+
+  /// No description provided for @cloudAccountVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Cloud Account'**
+  String get cloudAccountVerified;
+
+  /// No description provided for @accountAndSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & Sync'**
+  String get accountAndSyncTitle;
+
+  /// No description provided for @localAccountTapToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Local account • Tap to sign in or create an account'**
+  String get localAccountTapToSignIn;
 }
 
 class _AppLocalizationsDelegate

@@ -404,6 +404,20 @@
   "caregiverEmptyInstructions": "Ask the patient to generate an invite code in their app, then tap \"Link Patient\" to connect and monitor their doses live.",
   "signInRequiredForCaregiver": "Sign in to enable live family follow-up",
   "signInToContinue": "Sign In / Create Account",
-  "signInToGenerateInvite": "To generate an invite code and share adherence with your family, sign in with a cloud account first."
+  "signInToGenerateInvite": "To generate an invite code and share adherence with your family, sign in with a cloud account first.",
+  "authWelcomeBackTitle": "Welcome Back",
+  "authWelcomeBackSubtitle": "Sign in to sync your medications and stay connected with family.",
+  "authCreateAccountSubtitle": "Create a cloud account to link caregivers and back up your data.",
+  "phoneOptionalLabel": "Phone Number (Optional)",
+  "validationNameRequired": "Please enter your full name",
+  "validationEmailInvalid": "Please enter a valid email address",
+  "validationPasswordTooShort": "Password must be at least 6 characters",
+  "authSuccessMessage": "Signed in successfully!",
+  "signedInAccountTitle": "Signed-In Account",
+  "signOutLabel": "Sign Out",
+  "signedOutMessage": "Signed out successfully",
+  "cloudAccountVerified": "Verified Cloud Account",
+  "accountAndSyncTitle": "Account & Sync",
+  "localAccountTapToSignIn": "Local account • Tap to sign in or create an account"
 }
 

@@ -63,8 +63,8 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
   Future<void> _generateInvite() async {
     final l10n = AppLocalizations.of(context)!;
     if (!_isAuthenticated) {
-      await context.push('/settings');
-      await _loadState();
+      final signedIn = await context.push<bool>('/auth') ?? false;
+      if (signedIn) await _loadState();
       return;
     }
 
@@ -91,8 +91,8 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
   Future<void> _showAcceptInviteDialog() async {
     final l10n = AppLocalizations.of(context)!;
     if (!_isAuthenticated) {
-      await context.push('/settings');
-      await _loadState();
+      final signedIn = await context.push<bool>('/auth') ?? false;
+      if (signedIn) await _loadState();
       return;
     }
 
@@ -376,8 +376,8 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                 const SizedBox(height: 20),
                 FilledButton.icon(
                   onPressed: () async {
-                    await context.push('/settings');
-                    await _loadState();
+                    final signedIn = await context.push<bool>('/auth') ?? false;
+                    if (signedIn) await _loadState();
                   },
                   icon: const Icon(Icons.login_rounded),
                   label: Text(l10n.signInToContinue),
@@ -522,8 +522,8 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
               if (!_isAuthenticated)
                 FilledButton.icon(
                   onPressed: () async {
-                    await context.push('/settings');
-                    await _loadState();
+                    final signedIn = await context.push<bool>('/auth') ?? false;
+                    if (signedIn) await _loadState();
                   },
                   icon: const Icon(Icons.login_rounded),
                   label: Text(l10n.signInToContinue),

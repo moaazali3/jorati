@@ -1230,4 +1230,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signInToGenerateInvite =>
       'To generate an invite code and share adherence with your family, sign in with a cloud account first.';
+
+  @override
+  String get authWelcomeBackTitle => 'Welcome Back';
+
+  @override
+  String get authWelcomeBackSubtitle =>
+      'Sign in to sync your medications and stay connected with family.';
+
+  @override
+  String get authCreateAccountSubtitle =>
+      'Create a cloud account to link caregivers and back up your data.';
+
+  @override
+  String get phoneOptionalLabel => 'Phone Number (Optional)';
+
+  @override
+  String get validationNameRequired => 'Please enter your full name';
+
+  @override
+  String get validationEmailInvalid => 'Please enter a valid email address';
+
+  @override
+  String get validationPasswordTooShort =>
+      'Password must be at least 6 characters';
+
+  @override
+  String get authSuccessMessage => 'Signed in successfully!';
+
+  @override
+  String get signedInAccountTitle => 'Signed-In Account';
+
+  @override
+  String get signOutLabel => 'Sign Out';
+
+  @override
+  String get signedOutMessage => 'Signed out successfully';
+
+  @override
+  String get cloudAccountVerified => 'Verified Cloud Account';
+
+  @override
+  String get accountAndSyncTitle => 'Account & Sync';
+
+  @override
+  String get localAccountTapToSignIn =>
+      'Local account • Tap to sign in or create an account';
 }

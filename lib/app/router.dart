@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:medication_reminder/app/shell_scaffold.dart';
 import 'package:medication_reminder/features/adherence/presentation/pages/adherence_screen.dart';
 import 'package:medication_reminder/features/alarm/presentation/pages/alarm_screen.dart';
+import 'package:medication_reminder/features/auth/presentation/pages/auth_screen.dart';
 import 'package:medication_reminder/features/caregivers/presentation/pages/caregivers_screen.dart';
 import 'package:medication_reminder/features/home/presentation/pages/today_dashboard_screen.dart';
 import 'package:medication_reminder/features/inventory/presentation/pages/inventory_screen.dart';
@@ -36,6 +37,20 @@ GoRouter _createRouter(String initialLocation) => GoRouter(
     GoRoute(
       path: '/onboarding',
       builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: '/auth',
+      builder: (context, state) => AuthScreen(
+        initialRegister: state.uri.queryParameters['mode'] == 'register',
+      ),
+    ),
+    GoRoute(
+      path: '/login',
+      builder: (context, state) => const AuthScreen(),
+    ),
+    GoRoute(
+      path: '/register',
+      builder: (context, state) => const AuthScreen(initialRegister: true),
     ),
     GoRoute(
       path: '/alarm',

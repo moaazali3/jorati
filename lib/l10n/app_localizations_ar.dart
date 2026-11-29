@@ -1224,4 +1224,50 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get signInToGenerateInvite =>
       'لتوليد كود دعوة ومشاركة التزامك مع عائلتك، سجّل الدخول أولًا بحساب سحابي.';
+
+  @override
+  String get authWelcomeBackTitle => 'مرحبًا بعودتك';
+
+  @override
+  String get authWelcomeBackSubtitle =>
+      'سجّل الدخول لمزامنة أدويتك ومتابعة عائلتك بأمان.';
+
+  @override
+  String get authCreateAccountSubtitle =>
+      'أنشئ حسابًا سحابيًا لربط المرافقين وحفظ بياناتك.';
+
+  @override
+  String get phoneOptionalLabel => 'رقم الهاتف (اختياري)';
+
+  @override
+  String get validationNameRequired => 'يرجى إدخال الاسم الكامل';
+
+  @override
+  String get validationEmailInvalid => 'يرجى إدخال بريد إلكتروني صحيح';
+
+  @override
+  String get validationPasswordTooShort =>
+      'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+
+  @override
+  String get authSuccessMessage => 'تم تسجيل الدخول بنجاح!';
+
+  @override
+  String get signedInAccountTitle => 'الحساب المسجّل';
+
+  @override
+  String get signOutLabel => 'تسجيل الخروج';
+
+  @override
+  String get signedOutMessage => 'تم تسجيل الخروج بنجاح';
+
+  @override
+  String get cloudAccountVerified => 'الحساب السحابي الموثّق';
+
+  @override
+  String get accountAndSyncTitle => 'الحساب والمزامنة';
+
+  @override
+  String get localAccountTapToSignIn =>
+      'حساب محلي • اضغط لتسجيل الدخول أو إنشاء حساب';
 }
