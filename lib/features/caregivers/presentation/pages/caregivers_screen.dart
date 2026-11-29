@@ -13,6 +13,7 @@ import 'package:medication_reminder/features/settings/presentation/cubit/setting
 import 'package:medication_reminder/features/sync/data/datasources/remote_data_source.dart';
 import 'package:medication_reminder/features/sync/domain/usecases/sync_worker.dart';
 import 'package:medication_reminder/l10n/app_localizations.dart';
+import 'package:share_plus/share_plus.dart';
 
 class CaregiversScreen extends StatefulWidget {
   const CaregiversScreen({super.key});
@@ -34,6 +35,14 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
   void initState() {
     super.initState();
     unawaited(_loadState());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_loading) {
+      unawaited(_loadState());
+    }
   }
 
   Future<void> _loadState() async {
@@ -255,6 +264,15 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
         context,
       ).showSnackBar(SnackBar(content: Text(l10n.codeCopied)));
     }
+  }
+
+  Future<void> _shareInviteCode() async {
+    final l10n = AppLocalizations.of(context)!;
+    final code = _inviteCode;
+    if (code == null) return;
+    await SharePlus.instance.share(
+      ShareParams(text: '${l10n.appTitle} — ${l10n.inviteCode}: $code'),
+    );
   }
 
   @override
@@ -558,7 +576,12 @@ class _CaregiversScreenState extends State<CaregiversScreen> {
                       ),
                       IconButton(
                         icon: const Icon(Icons.copy),
+                        tooltip: l10n.codeCopied,
                         onPressed: _copyInviteCode,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.share_rounded),
+                        onPressed: _shareInviteCode,
                       ),
                     ],
                   ),

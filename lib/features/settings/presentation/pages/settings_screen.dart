@@ -185,68 +185,74 @@ class SettingsScreen extends StatelessWidget {
                     );
                   },
                 ),
-                const Divider(),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                  child: Text(
-                    l10n.alarmsAndReliability,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: colors.primary,
-                    ),
-                  ),
-                ),
-                const _AlarmSoundTile(),
-                ListTile(
-                  leading: const Icon(Icons.verified_user_outlined),
-                  title: Text(l10n.reliabilityChecklist),
-                  subtitle: Text(l10n.reliabilityChecklistSub),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    unawaited(
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const ReliabilityChecklistScreen(),
-                        ),
+                if (state.userRole == AppUserRole.patient) ...[
+                  const Divider(),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                    child: Text(
+                      l10n.alarmsAndReliability,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: colors.primary,
                       ),
-                    );
-                  },
-                ),
-                SwitchListTile(
-                  secondary: const Icon(Icons.lock_outline),
-                  title: Text(l10n.lockScreenPrivacy),
-                  subtitle: Text(l10n.lockScreenPrivacySub),
-                  value: state.hideMedNameOnLockScreen,
-                  onChanged: (val) {
-                    unawaited(cubit.setHideMedNameOnLockScreen(enabled: val));
-                  },
-                ),
+                    ),
+                  ),
+                  const _AlarmSoundTile(),
+                  ListTile(
+                    leading: const Icon(Icons.verified_user_outlined),
+                    title: Text(l10n.reliabilityChecklist),
+                    subtitle: Text(l10n.reliabilityChecklistSub),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      unawaited(
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const ReliabilityChecklistScreen(),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.lock_outline),
+                    title: Text(l10n.lockScreenPrivacy),
+                    subtitle: Text(l10n.lockScreenPrivacySub),
+                    value: state.hideMedNameOnLockScreen,
+                    onChanged: (val) {
+                      unawaited(cubit.setHideMedNameOnLockScreen(enabled: val));
+                    },
+                  ),
+                ],
                 const Divider(),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                   child: Text(
-                    l10n.reportsAndExport,
+                    state.userRole == AppUserRole.patient
+                        ? l10n.reportsAndExport
+                        : l10n.accountAndSyncTitle,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: colors.primary,
                     ),
                   ),
                 ),
-                ListTile(
-                  leading: const Icon(Icons.assessment_outlined),
-                  title: Text(l10n.adherenceReports),
-                  subtitle: Text(l10n.adherenceReportsSub),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/adherence'),
-                ),
+                if (state.userRole == AppUserRole.patient)
+                  ListTile(
+                    leading: const Icon(Icons.assessment_outlined),
+                    title: Text(l10n.adherenceReports),
+                    subtitle: Text(l10n.adherenceReportsSub),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/adherence'),
+                  ),
                 const _AccountTile(),
-                ListTile(
-                  leading: const Icon(Icons.cloud_sync_outlined),
-                  title: Text(l10n.cloudSync),
-                  subtitle: Text(l10n.cloudSyncSub),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/sync'),
-                ),
+                if (state.userRole == AppUserRole.patient)
+                  ListTile(
+                    leading: const Icon(Icons.cloud_sync_outlined),
+                    title: Text(l10n.cloudSync),
+                    subtitle: Text(l10n.cloudSyncSub),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/sync'),
+                  ),
                 const Divider(),
                 ListTile(
                   leading: const Icon(Icons.info_outline),
