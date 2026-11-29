@@ -60,3 +60,30 @@ landing/.next/
 landing/out/
 .next/
 node_modules/
+
+# Secrets & Environment Files (Never commit!)
+.env
+.env.*
+!.env.example
+landing/.env
+landing/.env.*
+!landing/.env.example
+backend/src/Jorati.Api/appsettings.Production.json
+backend/src/Jorati.Api/appsettings.Local.json
+backend/src/Jorati.Api/appsettings.*.local.json
+*.pubxml
+*.pubxml.user
+
+# Signing Keys & Mobile Credentials
+android/key.properties
+*.jks
+*.keystore
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
+# Local Databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+

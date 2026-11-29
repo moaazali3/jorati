@@ -1,82 +1,89 @@
-# Jorati (جرعتي) - Medication Reminder (Flutter App)
+# Jor'ati (جرعتي) — Offline-First Medication Reminder & Caregiver Companion
 
-An offline-first medication reminder app built with Clean Architecture, Flutter BLoC, Drift, and local notifications.
+**Jor'ati (جرعتي)** is an Arabic-first (RTL) & English, offline-first medication reminder built for **older adults and the family members who care for them**.
 
-> **Implementation status:** Cloud sync and caregiver endpoints are not connected to a backend. Database encryption currently uses a hard-coded key on Android and is not enabled on other platforms. Do not use this build to store real health data until encryption and backend configuration are completed.
+🌐 **Live Landing Page & API**: [jorati.runasp.net](http://jorati.runasp.net)
 
----
-
-## 🏗️ Architecture Overview
-
-```
-lib/
-  main_dev.dart / main_prod.dart / bootstrap.dart
-  app/                      # Theme, Router (GoRouter), Shell Scaffold, DI (GetIt)
-  core/
-    background/             # Workmanager daily health-check worker
-    database/               # Drift SQLite persistence (encryption is not production-ready)
-    error/                  # Sealed Failure hierarchy
-    network/                # Dio client with retry and logging interceptors
-    notifications/          # FlutterLocalNotifications wrapper & background isolate callbacks
-    permissions/            # ReliabilityChecker & permission handlers
-    utils/                  # Testable Clock & Logger abstractions
-  features/
-    adherence/              # Stats, FLChart graphs, PDF report generator
-    alarm/                  # Full-screen lock-screen intent Alarm Screen
-    caregivers/             # Family invites, patient timeline, cloud sync
-    intake/                 # Taken/skipped/missed logging
-    inventory/              # Stock levels & low-stock refill alerts
-    medications/            # CRUD, BLoC, and multi-step schedule builder
-    onboarding/             # Feature carousel
-    reliability/            # Live status checklist & OEM manufacturer guide
-    schedule/               # Pure Dart DoseOccurrenceGenerator & ReminderPlanner
-    settings/               # Language (ar/en), dark mode, backup JSON
-```
+> [!NOTE]
+> **Project Status — Active Development (Final Steps Before v1.0)**
+> Core offline scheduling, Android full-screen alarms, caregiver invite flow, PDF reports, the .NET 10 backend, and the bilingual landing page are built and working. Final polish steps (Play Store release signing, production encryption hardening, and real-device QA) are currently in progress.
 
 ---
 
-## ⚡ Key Features
+## ✨ What's Inside This Monorepo
 
-1. **Complex Schedule Engine**: Supports `DailyTimes`, `SpecificWeekdays`, `EveryXHours`, `EveryXDays`, `CyclePatterns` (e.g. 21 on / 7 off), and `AsNeeded` doses.
-2. **Offline-First Storage**: Medication and dose data are stored locally. Encryption is not production-ready; see the implementation status above.
-3. **Reliability & OEM Guidance**: Built-in permission checkers for Exact Alarms, Lock Screen visibility, and OEM-specific guides for Xiaomi, Samsung, Oppo, Vivo, and Huawei.
-4. **PDF Reports & Backup**: Generate PDF Adherence Reports for doctors and export local backup JSON files.
-5. **Caregiver Cloud Sync**: API contract and outbox worker are present, but remote calls are deliberately disabled until a real backend and authentication are configured.
+| Folder | Stack | Purpose |
+| :--- | :--- | :--- |
+| `lib/` & `android/` | **Flutter**, BLoC, Drift (SQLite), GoRouter, `flutter_local_notifications` | Offline-first mobile app with senior-friendly UI ("Serene Medical Care") |
+| `backend/` | **.NET 10**, Clean Architecture, CQRS (MediatR), EF Core, PostgreSQL | Auth (JWT + BCrypt), Cloud Sync, Caregiver Invites, and Patient Dashboard API |
+| `landing/` | **Next.js** (App Router, Static Export), TypeScript, self-hosted Noto Sans | Bilingual (`ar` / `en`) product website and waitlist |
 
 ---
 
-## 🚀 How to Run
+## 🚀 Key Features
 
-### 1. Install Dependencies
+- **Offline-First & Reliable Alarms**: Local SQLite persistence (Drift), exact alarms, full-screen lock-screen alarm UI, snooze/skip/taken actions, and built-in OEM battery reliability checklist (Xiaomi, Samsung, Oppo, Vivo, Huawei).
+- **Senior-Friendly Design ("Serene Medical Care")**: High-contrast emerald palette, bundled `Noto Sans` & `Noto Sans Arabic` typography, large touch targets (≥ 56dp), full RTL/LTR support, and verified font scaling up to `2.0x`.
+- **Flexible Schedule Engine**: Daily fixed times, specific weekdays, every X hours/days, cycle patterns (e.g., 21 on / 7 off), and as-needed doses.
+- **Caregiver Mode**: Role selection during onboarding (**Patient** or **Caregiver**), invite-code linking, and a live Caregiver Dashboard showing taken/missed/pending doses and critical alerts.
+- **Adherence & PDF Report Templates**: Real adherence tracking with 3 Arabic/English PDF report templates (Doctor Adherence Summary, Current Medication Sheet, and Detailed Dose History) plus JSON backup export.
+- **Inventory Tracking**: Automatic stock deduction and low-stock refill alerts.
+
+---
+
+## 🛠️ Roadmap to v1.0
+
+- [x] Offline medication & schedule engine + unit/widget tests
+- [x] Android exact alarms, lock-screen alarm UI & OEM reliability guides
+- [x] Senior-friendly design system (`DESIGN.md`) + RTL/Arabic & Dark Mode
+- [x] Role-based onboarding (Patient / Caregiver) & Caregiver Dashboard
+- [x] Real adherence analytics & 3 printable PDF report templates
+- [x] .NET 10 Clean Architecture API + Bilingual Next.js landing page
+- [ ] Production release keystore & Google Play Store submission
+- [ ] Device-keystore-backed SQLite encryption key management
+- [ ] Push escalation notifications for missed critical doses
+
+---
+
+## 💻 Local Setup
+
+### 1. Flutter App
 ```bash
 flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter gen-l10n
+flutter run --flavor dev -t lib/main_dev.dart
 ```
 
-### 2. Run Code Generation
+Run analysis and tests:
 ```bash
-flutter pub run build_runner build -d
+flutter analyze
+flutter test
 ```
 
-### 3. Run Development Flavor
+### 2. .NET 10 Backend
+Configure your local database connection string and JWT secret using **.NET User Secrets** or environment variables (never commit real secrets to `appsettings.json`):
 ```bash
-flutter run -t lib/main_dev.dart
+cd backend/src/Jorati.Api
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=jorati_db;Username=postgres;Password=YOUR_PASSWORD"
+dotnet user-secrets set "Jwt:Secret" "YOUR_STRONG_SECRET_AT_LEAST_32_CHARACTERS_LONG"
+dotnet run
 ```
 
-### 4. Run Production Flavor
+Run backend tests:
 ```bash
-flutter run -t lib/main_prod.dart
+dotnet test backend/Jorati.slnx
+```
+
+### 3. Landing Page (Next.js)
+```bash
+cd landing
+npm install
+npm run dev
 ```
 
 ---
 
-## 🧪 Testing & Code Quality
+## 📄 Privacy & Medical Disclaimer
 
-### Static Analysis
-```bash
-flutter analyze
-```
-
-### Unit & Widget Tests
-```bash
-flutter test
-```
+Jor'ati is designed as a personal medication reminder and family follow-up assistant. It is **not** a medical device and does not replace professional medical advice.
