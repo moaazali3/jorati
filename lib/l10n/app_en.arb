@@ -28,7 +28,7 @@
   "cloudSyncFailed": "Sync could not be completed",
   "medications": "Medications",
   "inventory": "Inventory",
-  "editStock": "Edit stock",
+  "editStock": "Edit Stock",
   "settings": "Settings",
   "myMedications": "My Medications",
   "addMedication": "Add Medication",
@@ -90,19 +90,73 @@
   "stockUpdated": "Stock updated",
   "invalidStockValue": "Enter a valid stock amount (zero or more).",
   "listScheduleDaily": "Daily · {times}",
-  "@listScheduleDaily": {"placeholders": {"times": {"type": "String"}}},
+  "@listScheduleDaily": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "listScheduleWeekdays": "{days} · {times}",
-  "@listScheduleWeekdays": {"placeholders": {"days": {"type": "String"}, "times": {"type": "String"}}},
+  "@listScheduleWeekdays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "listScheduleEveryHours": "Every {hours} hours",
-  "@listScheduleEveryHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@listScheduleEveryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "listScheduleEveryDays": "Every {days} days · {times}",
-  "@listScheduleEveryDays": {"placeholders": {"days": {"type": "int"}, "times": {"type": "String"}}},
+  "@listScheduleEveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "listScheduleCycle": "{onDays} days on · {offDays} days off · {times}",
-  "@listScheduleCycle": {"placeholders": {"onDays": {"type": "int"}, "offDays": {"type": "int"}, "times": {"type": "String"}}},
+  "@listScheduleCycle": {
+    "placeholders": {
+      "onDays": {
+        "type": "int"
+      },
+      "offDays": {
+        "type": "int"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "listScheduleAsNeeded": "As needed · {hours}h between doses",
-  "@listScheduleAsNeeded": {"placeholders": {"hours": {"type": "int"}}},
+  "@listScheduleAsNeeded": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "listScheduleSelectedDates": "{count} scheduled doses",
-  "@listScheduleSelectedDates": {"placeholders": {"count": {"type": "int"}}},
+  "@listScheduleSelectedDates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deleteMedication": "Delete medication",
   "deleteMedicationConfirmation": "Delete this medication and its recorded schedule?",
   "retry": "Try again",
@@ -115,8 +169,12 @@
   "doseTakenCount": "{taken} of {total} doses taken",
   "@doseTakenCount": {
     "placeholders": {
-      "taken": {"type": "Object"},
-      "total": {"type": "Object"}
+      "taken": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
     }
   },
   "dailyTimes": "Every Day (Specific Times)",
@@ -147,19 +205,36 @@
   "dashboardLowStockTitle": "Running low",
   "dashboardLowStockDescription": "These medicines are at or below their refill threshold.",
   "dashboardStockAmount": "{quantity} {unit} left · alert at {threshold}",
-  "@dashboardStockAmount": {"placeholders": {"quantity": {"type": "String"}, "unit": {"type": "String"}, "threshold": {"type": "String"}}},
+  "@dashboardStockAmount": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
   "dashboardManageStock": "Manage stock",
   "dashboardStockCheckUnavailable": "Medication stock could not be checked.",
   "dashboardRetryStockCheck": "Retry stock check",
   "dashboardMoreLowStock": "+{count} more",
-  "@dashboardMoreLowStock": {"placeholders": {"count": {"type": "int"}}},
+  "@dashboardMoreLowStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lowStockThreshold": "Low Stock Alert Level",
   "notes": "Notes / Special Instructions",
   "photoPath": "Photo Path / URL",
   "savedSuccessfully": "Medication saved successfully!",
   "saveFailed": "Save failed",
   "inventoryAndStock": "Inventory & Stock",
-  "editStock": "Edit Stock",
   "saveStock": "Save Stock",
   "cancel": "Cancel",
   "noInventory": "No inventory tracked yet.",
@@ -229,12 +304,19 @@
   "alarmSetupTitle": "Set up medication alarms",
   "alarmSetupExplanation": "Android will ask to allow notifications, exact alarms, and full-screen alarms. Allow these so reminders can arrive on time and open over the lock screen when supported.",
   "alarmSetupIncomplete": "Setup could not finish. You can review alarm access in Settings.",
-  "doseAlertTitle": "Medication dose",
+  "doseAlertTitle": "Time for your dose",
   "doseAtTime": "Scheduled for {time}",
-  "@doseAtTime": {"placeholders": {"time": {"type": "String"}}},
+  "@doseAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "alarmDoseUnavailable": "Dose details are unavailable. Return to the app and check your schedule.",
+  "doseAlreadyRecorded": "This dose was already recorded.",
   "doseTakenConfirmation": "Dose marked as taken.",
-  "doseSnoozedConfirmation": "Reminder snoozed.",
+  "doseSnoozedConfirmation": "Reminder snoozed for {minutes} minutes.",
   "alarmActionFailed": "Could not update this dose. Please try again.",
   "todaySummaryHeading": "Today's doses",
   "fix": "Fix",
@@ -249,9 +331,21 @@
   "medCabinetTitle": "Medication Cabinet",
   "medCabinetSubtitle": "Medicines & Inventory",
   "medsRegisteredCount": "{count} registered medications",
-  "@medsRegisteredCount": {"placeholders": {"count": {"type": "int"}}},
+  "@medsRegisteredCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockAlertCount": "Stock alert ({count})",
-  "@stockAlertCount": {"placeholders": {"count": {"type": "int"}}},
+  "@stockAlertCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchMedicineHint": "Search medicine name...",
   "voiceSearch": "Voice search",
   "filterAll": "All",
@@ -265,7 +359,13 @@
   "refillRequest": "Request Refill",
   "refillSent": "Refill request sent to partner pharmacy",
   "remainingPillsOnly": "Remaining: {count} only",
-  "@remainingPillsOnly": {"placeholders": {"count": {"type": "String"}}},
+  "@remainingPillsOnly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "remainingDaysAlert": "Low supply! Please reorder soon",
   "monthlyDeliveryTitle": "Monthly Medication Delivery",
   "monthlyDeliveryDesc": "Your health caregiver can arrange home delivery for chronic condition medicines before they run out.",
@@ -276,23 +376,62 @@
   "seniorGreetingAfternoon": "Good afternoon, Uncle Abu Ahmed 🌸",
   "worksOffline": "Works offline",
   "heroNextDoseHeader": "Next dose in {minutes} min • {time}",
-  "@heroNextDoseHeader": {"placeholders": {"minutes": {"type": "int"}, "time": {"type": "String"}}},
+  "@heroNextDoseHeader": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "heroNextDoseDue": "Dose due now • {time}",
-  "@heroNextDoseDue": {"placeholders": {"time": {"type": "String"}}},
-  "takeDoseNow": "✓ Took dose now",
-  "snoozeMinutes": "Snooze 15 min",
+  "@heroNextDoseDue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "takeDoseNow": "I took it",
+  "snoozeMinutes": "Snooze {minutes} min",
+  "@snoozeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "skipDose": "Skip",
+  "skipDoseConfirmTitle": "Skip this dose?",
+  "skipDoseConfirmBody": "Are you sure? This dose will not be recorded.",
   "todayProgressCount": "Taken {taken} of {total} doses today",
-  "@todayProgressCount": {"placeholders": {"taken": {"type": "int"}, "total": {"type": "int"}}},
+  "@todayProgressCount": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "todayProgressPraiseAll": "Great job! All today's doses completed 🌟",
   "todayProgressPraisePart": "Great start, {remaining} doses remaining for today!",
-  "@todayProgressPraisePart": {"placeholders": {"remaining": {"type": "String"}}},
+  "@todayProgressPraisePart": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
   "caregiverSyncBar": "Shared with your caregiver Ahmed • Verified",
   "caregiverSyncOffline": "Data saved on your device and syncs automatically",
-  "instructionMealAfter": "Right after meal 🍽️",
-  "instructionMealBefore": "30 min before meal 🍽️",
-  "instructionMealWith": "With food 🍽️",
-  "instructionNone": "With a glass of water 💧",
+  "instructionMealAfter": "Right after meal",
+  "instructionMealBefore": "30 min before meal",
+  "instructionMealWith": "With food",
+  "instructionNone": "With a glass of water",
   "doseCategoryDiabetes": "Diabetes Management",
   "doseCategoryHypertension": "Blood Pressure",
   "doseCategoryHeart": "Heart Health",
@@ -304,12 +443,24 @@
   "notSet": "Not set",
   "saveName": "Save Name",
   "greetingWithName": "Good morning, {name} 🌸",
-  "@greetingWithName": {"placeholders": {"name": {"type": "String"}}},
+  "@greetingWithName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "greetingWithNameAfternoon": "Good afternoon, {name} 🌸",
-  "@greetingWithNameAfternoon": {"placeholders": {"name": {"type": "String"}}},
+  "@greetingWithNameAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "noCaregiversLinked": "Link a caregiver to keep your family updated",
   "addCaregiverAction": "Add Caregiver",
-  "waterGuidance": "With a glass of water 💧",
+  "waterGuidance": "With a glass of water",
   "localDataSecure": "Data is securely stored on this device 🔒",
   "quickSuggestions": "Common medications:",
   "mealTimingPrompt": "Meal timing",
@@ -317,16 +468,47 @@
   "incrementDose": "Increase dose",
   "alarmSoundActive": "Alarm sound active 🔔",
   "alarmVibrateActive": "Vibration active 📳",
-  "alarmDueNow": "• Time to take your medication",
+  "alarmDueNow": "Time to take your medication",
   "alarmCaregiverReassurance": "Caregiver will be notified if no response in 30 min",
   "alarmCaregiverEscalationTitle": "Extra protection for you and family",
   "alarmRecordAndStop": "Record dose & stop alarm",
-  "alarmSnoozeSub": "Will take it in a few moments",
-  "alarmPillShapeBadge": "Solid tablet",
-  "alarmDelightTakenTitle": "Good health & wellness! 🌸",
+  "alarmSnoozeSub": "Remind me again in {minutes} min",
+  "@alarmSnoozeSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "alarmDelightTakenTitle": "Good health & wellness!",
   "alarmDelightTakenBody": "Dose recorded successfully and alarm silenced.",
   "alarmDelightDone": "All done",
-  "homeLocationGuidance": "Location & appearance at home:",
+  "alarmLeaveTitle": "Leave without choosing?",
+  "alarmLeaveBody": "You haven't chosen an action yet. The dose will stay unrecorded.",
+  "leave": "Leave",
+  "homeLocationGuidance": "Notes",
+  "doseOfToday": "Dose {current} of {total} today",
+  "@doseOfToday": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stockRemaining": "Remaining: {amount} {unit}",
+  "@stockRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "linkPatientOrCaregiver": "Link Patient or Caregiver",
   "enterInviteCodeHelp": "Enter the 6 to 8 character invite code:",
   "linkNow": "Link Now",
@@ -418,6 +600,12 @@
   "signedOutMessage": "Signed out successfully",
   "cloudAccountVerified": "Verified Cloud Account",
   "accountAndSyncTitle": "Account & Sync",
-  "localAccountTapToSignIn": "Local account • Tap to sign in or create an account"
+  "localAccountTapToSignIn": "Local account • Tap to sign in or create an account",
+  "@doseSnoozedConfirmation": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }
-
