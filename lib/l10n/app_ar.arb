@@ -28,7 +28,7 @@
   "cloudSyncFailed": "تعذّرت المزامنة",
   "medications": "أدويتي",
   "inventory": "المخزون",
-  "editStock": "تعديل المخزون",
+  "editStock": "تعديل الكمية",
   "settings": "الإعدادات",
   "myMedications": "قائمة أدويتي",
   "addMedication": "إضافة دواء جديد",
@@ -90,19 +90,73 @@
   "stockUpdated": "تم تحديث المخزون",
   "invalidStockValue": "أدخل كمية صحيحة تساوي صفراً أو أكثر",
   "listScheduleDaily": "يومياً · {times}",
-  "@listScheduleDaily": {"placeholders": {"times": {"type": "String"}}},
+  "@listScheduleDaily": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "listScheduleWeekdays": "{days} · {times}",
-  "@listScheduleWeekdays": {"placeholders": {"days": {"type": "String"}, "times": {"type": "String"}}},
+  "@listScheduleWeekdays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "listScheduleEveryHours": "كل {hours} ساعات",
-  "@listScheduleEveryHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@listScheduleEveryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "listScheduleEveryDays": "كل {days} أيام · {times}",
-  "@listScheduleEveryDays": {"placeholders": {"days": {"type": "int"}, "times": {"type": "String"}}},
+  "@listScheduleEveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "listScheduleCycle": "تناول {onDays} يوم · توقف {offDays} يوم · {times}",
-  "@listScheduleCycle": {"placeholders": {"onDays": {"type": "int"}, "offDays": {"type": "int"}, "times": {"type": "String"}}},
+  "@listScheduleCycle": {
+    "placeholders": {
+      "onDays": {
+        "type": "int"
+      },
+      "offDays": {
+        "type": "int"
+      },
+      "times": {
+        "type": "String"
+      }
+    }
+  },
   "listScheduleAsNeeded": "عند الحاجة · فاصل {hours} ساعات بين الجرعات",
-  "@listScheduleAsNeeded": {"placeholders": {"hours": {"type": "int"}}},
+  "@listScheduleAsNeeded": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "listScheduleSelectedDates": "{count} جرعات بموعد محدد",
-  "@listScheduleSelectedDates": {"placeholders": {"count": {"type": "int"}}},
+  "@listScheduleSelectedDates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deleteMedication": "حذف الدواء",
   "deleteMedicationConfirmation": "هل تريد حذف هذا الدواء وكل مواعيده المسجلة؟",
   "retry": "إعادة المحاولة",
@@ -115,8 +169,12 @@
   "doseTakenCount": "{taken} من {total} جرعات تم تناولها",
   "@doseTakenCount": {
     "placeholders": {
-      "taken": {"type": "Object"},
-      "total": {"type": "Object"}
+      "taken": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
     }
   },
   "dailyTimes": "يومياً في أوقات محددة",
@@ -147,19 +205,36 @@
   "dashboardLowStockTitle": "المخزون يوشك على النفاد",
   "dashboardLowStockDescription": "وصلت كمية هذه الأدوية إلى حد إعادة التزويد أو أقل.",
   "dashboardStockAmount": "المتبقي {quantity} {unit} · التنبيه عند {threshold}",
-  "@dashboardStockAmount": {"placeholders": {"quantity": {"type": "String"}, "unit": {"type": "String"}, "threshold": {"type": "String"}}},
+  "@dashboardStockAmount": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
   "dashboardManageStock": "إدارة المخزون",
   "dashboardStockCheckUnavailable": "تعذّر التحقق من مخزون الأدوية.",
   "dashboardRetryStockCheck": "إعادة فحص المخزون",
   "dashboardMoreLowStock": "+{count} أخرى",
-  "@dashboardMoreLowStock": {"placeholders": {"count": {"type": "int"}}},
+  "@dashboardMoreLowStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lowStockThreshold": "حد التنبيه عند نقص الكمية",
   "notes": "ملاحظات أو تعليمات خاصة",
   "photoPath": "مسار أو رابط صورة الدواء",
   "savedSuccessfully": "تم حفظ الدواء بنجاح!",
   "saveFailed": "فشل الحفظ",
   "inventoryAndStock": "مخزون الأدوية",
-  "editStock": "تعديل الكمية",
   "saveStock": "حفظ الكمية",
   "cancel": "إلغاء",
   "noInventory": "لا توجد أدوية في المخزون حالياً.",
@@ -231,10 +306,17 @@
   "alarmSetupIncomplete": "لم يكتمل الإعداد. يمكنك مراجعة صلاحيات المنبه من الإعدادات.",
   "doseAlertTitle": "موعد جرعة الدواء",
   "doseAtTime": "موعدها {time}",
-  "@doseAtTime": {"placeholders": {"time": {"type": "String"}}},
+  "@doseAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "alarmDoseUnavailable": "تعذر تحميل تفاصيل الجرعة. ارجع إلى التطبيق وراجع جدولك.",
+  "doseAlreadyRecorded": "تم تسجيل هذه الجرعة بالفعل.",
   "doseTakenConfirmation": "تم تسجيل الجرعة كمأخوذة.",
-  "doseSnoozedConfirmation": "تم تأجيل التذكير.",
+  "doseSnoozedConfirmation": "تم تأجيل التذكير لمدة {minutes} دقائق.",
   "alarmActionFailed": "تعذر تحديث الجرعة. حاول مرة أخرى.",
   "todaySummaryHeading": "جرعات اليوم",
   "fix": "إصلاح",
@@ -249,9 +331,21 @@
   "medCabinetTitle": "خزانة الأدوية",
   "medCabinetSubtitle": "الأدوية والمخزون",
   "medsRegisteredCount": "{count} أدوية مسجلة",
-  "@medsRegisteredCount": {"placeholders": {"count": {"type": "int"}}},
+  "@medsRegisteredCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockAlertCount": "تنبيه مخزون ({count})",
-  "@stockAlertCount": {"placeholders": {"count": {"type": "int"}}},
+  "@stockAlertCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "searchMedicineHint": "ابحث عن اسم الدواء...",
   "voiceSearch": "البحث الصوتي",
   "filterAll": "الكل",
@@ -265,7 +359,13 @@
   "refillRequest": "طلب إعادة صرف الدواء",
   "refillSent": "تم إرسال طلب إعادة الصرف للصيدلية الشريكة بنجاح",
   "remainingPillsOnly": "المتبقي: {count} حبات فقط",
-  "@remainingPillsOnly": {"placeholders": {"count": {"type": "String"}}},
+  "@remainingPillsOnly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "remainingDaysAlert": "يكفي لمدة يومين فقط! يُرجى إعادة الطلب",
   "monthlyDeliveryTitle": "خدمة التوصيل الشهري للأدوية",
   "monthlyDeliveryDesc": "يمكن لمرافقك الصحي ترتيب وصول أدوية الأمراض المزمنة إلى باب المنزل قبل نفادها تلقائياً.",
@@ -276,23 +376,62 @@
   "seniorGreetingAfternoon": "مساء الخير، يا عم أبو أحمد 🌸",
   "worksOffline": "يعمل بدون إنترنت",
   "heroNextDoseHeader": "الجرعة القادمة بعد {minutes} دقيقة • {time}",
-  "@heroNextDoseHeader": {"placeholders": {"minutes": {"type": "int"}, "time": {"type": "String"}}},
+  "@heroNextDoseHeader": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "heroNextDoseDue": "الجرعة المستحقة الآن • {time}",
-  "@heroNextDoseDue": {"placeholders": {"time": {"type": "String"}}},
-  "takeDoseNow": "✓ أخذت الجرعة الآن",
-  "snoozeMinutes": "تأجيل 15 دقيقة",
-  "skipDose": "تجاوز",
+  "@heroNextDoseDue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "takeDoseNow": "أخذت الجرعة",
+  "snoozeMinutes": "تأجيل {minutes} دقيقة",
+  "@snoozeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "skipDose": "تخطي",
+  "skipDoseConfirmTitle": "تخطي هذه الجرعة؟",
+  "skipDoseConfirmBody": "هل أنت متأكد؟ لن يتم تسجيل هذه الجرعة.",
   "todayProgressCount": "أخذت {taken} من {total} جرعات اليوم",
-  "@todayProgressCount": {"placeholders": {"taken": {"type": "int"}, "total": {"type": "int"}}},
+  "@todayProgressCount": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "todayProgressPraiseAll": "ما شاء الله! أتممت جميع جرعات اليوم بنجاح وسلامة 🌟",
   "todayProgressPraisePart": "بداية ممتازة، متبقي {remaining} ليكتمل يومك بصحة وعافية!",
-  "@todayProgressPraisePart": {"placeholders": {"remaining": {"type": "String"}}},
+  "@todayProgressPraisePart": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
   "caregiverSyncBar": "مشارك مع ابنك أحمد (المرافق) • تم التحقق",
   "caregiverSyncOffline": "البيانات محفوظة على جهازك وتتم المزامنة تلقائياً",
-  "instructionMealAfter": "بعد الأكل مباشرة 🍽️",
-  "instructionMealBefore": "قبل الأكل بـ 30 دقيقة 🍽️",
-  "instructionMealWith": "مع الأكل 🍽️",
-  "instructionNone": "مع كأس ماء 💧",
+  "instructionMealAfter": "بعد الأكل مباشرة",
+  "instructionMealBefore": "قبل الأكل بـ 30 دقيقة",
+  "instructionMealWith": "مع الأكل",
+  "instructionNone": "مع كأس ماء",
   "doseCategoryDiabetes": "تنظيم السكري",
   "doseCategoryHypertension": "ضغط الدم",
   "doseCategoryHeart": "صحة القلب",
@@ -304,12 +443,24 @@
   "notSet": "لم يتم التحديد",
   "saveName": "حفظ الاسم",
   "greetingWithName": "صباح الخير، {name} 🌸",
-  "@greetingWithName": {"placeholders": {"name": {"type": "String"}}},
+  "@greetingWithName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "greetingWithNameAfternoon": "مساء الخير، {name} 🌸",
-  "@greetingWithNameAfternoon": {"placeholders": {"name": {"type": "String"}}},
+  "@greetingWithNameAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "noCaregiversLinked": "أضف مرافقاً لمتابعة أدويتك والاطمئنان عليك",
   "addCaregiverAction": "إضافة مرافق",
-  "waterGuidance": "مع كأس ماء 💧",
+  "waterGuidance": "مع كأس ماء",
   "localDataSecure": "البيانات محفوظة على هذا الجهاز بأمان 🔒",
   "quickSuggestions": "أدوية شائعة للاختيار السريع:",
   "mealTimingPrompt": "توقيت الجرعة مع الطعام",
@@ -317,16 +468,47 @@
   "incrementDose": "زيادة الجرعة",
   "alarmSoundActive": "صوت التنبيه يعمل 🔔",
   "alarmVibrateActive": "الاهتزاز مفعل 📳",
-  "alarmDueNow": "• حان موعد دوائك الآن",
+  "alarmDueNow": "حان موعد دوائك الآن",
   "alarmCaregiverReassurance": "في حال عدم الرد خلال 30 دقيقة، سيتم إشعار المرافق تلقائياً",
   "alarmCaregiverEscalationTitle": "حماية إضافية لك ولعائلتك",
   "alarmRecordAndStop": "تسجيل الجرعة وإيقاف التنبيه",
-  "alarmSnoozeSub": "سأقوم بتناوله بعد قليل",
-  "alarmPillShapeBadge": "قرص بيضاوي صلب",
-  "alarmDelightTakenTitle": "عافية وصحة دائمة! 🌸",
+  "alarmSnoozeSub": "سيتم تذكيرك بعد {minutes} دقائق",
+  "@alarmSnoozeSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "alarmDelightTakenTitle": "عافية وصحة دائمة!",
   "alarmDelightTakenBody": "تم تسجيل الجرعة بنجاح وإيقاف التنبيه.",
   "alarmDelightDone": "حسناً، تم",
-  "homeLocationGuidance": "مكان وشكل الدواء بالمنزل:",
+  "alarmLeaveTitle": "مغادرة دون اختيار؟",
+  "alarmLeaveBody": "لم تختر إجراءً بعد. ستبقى الجرعة غير مسجلة.",
+  "leave": "مغادرة",
+  "homeLocationGuidance": "ملاحظات",
+  "doseOfToday": "الجرعة {current} من {total} اليوم",
+  "@doseOfToday": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stockRemaining": "المتبقي: {amount} {unit}",
+  "@stockRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "linkPatientOrCaregiver": "ربط مريض أو مرافق",
   "enterInviteCodeHelp": "أدخل رمز الدعوة المكون من 6 إلى 8 أحرف وأرقام:",
   "linkNow": "ربط الآن",
@@ -418,6 +600,12 @@
   "signedOutMessage": "تم تسجيل الخروج بنجاح",
   "cloudAccountVerified": "الحساب السحابي الموثّق",
   "accountAndSyncTitle": "الحساب والمزامنة",
-  "localAccountTapToSignIn": "حساب محلي • اضغط لتسجيل الدخول أو إنشاء حساب"
+  "localAccountTapToSignIn": "حساب محلي • اضغط لتسجيل الدخول أو إنشاء حساب",
+  "@doseSnoozedConfirmation": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }
-

@@ -139,6 +139,7 @@ Future<void> notificationTapBackground(
             ? 'meds_critical_v1'
             : 'meds_normal_v1',
         payload: eventId,
+        snoozeMinutes: snoozeMinutes,
       );
     }
   } on Exception catch (error, stackTrace) {
@@ -347,6 +348,7 @@ class NotificationService {
     required DateTime scheduledDate,
     required String channelId,
     String? payload,
+    int? snoozeMinutes,
   }) async {
     await initialize();
 
@@ -364,6 +366,10 @@ class NotificationService {
     if (scheduledTzDate.isBefore(tz.TZDateTime.now(location))) {
       return;
     }
+
+    // The snooze action must show the medication's real snooze
+    // interval (10 minutes today); a hardcoded "15 min" would lie.
+    final snoozeLabelMinutes = snoozeMinutes ?? 10;
 
     var notificationChannelId = channelId;
     if (alarmSoundUri != null && Platform.isAndroid) {
@@ -397,11 +403,13 @@ class NotificationService {
       actions: <AndroidNotificationAction>[
         AndroidNotificationAction(
           'taken',
-          _languageCode == 'ar' ? 'تم التناول' : 'Taken',
+          _languageCode == 'ar' ? 'أخذت الجرعة' : 'I took it',
         ),
         AndroidNotificationAction(
           'snooze',
-          _languageCode == 'ar' ? 'غفوة' : 'Snooze',
+          _languageCode == 'ar'
+              ? 'تأجيل $snoozeLabelMinutes دقيقة'
+              : 'Snooze $snoozeLabelMinutes min',
         ),
         AndroidNotificationAction(
           'skip',

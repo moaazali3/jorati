@@ -42,6 +42,26 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
     }
   }
 
+  /// Snoozes a dose: the bloc re-schedules its reminder using the
+  /// medication's real snooze interval, and a short confirmation is
+  /// shown so the user knows when it will ring again.
+  void _snoozeDose(
+    BuildContext context,
+    String eventId,
+    int snoozeMinutes,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    _bloc.add(
+      TodayScheduleEvent.updateStatus(
+        eventId: eventId,
+        status: EventStatus.snoozed,
+      ),
+    );
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.doseSnoozedConfirmation(snoozeMinutes))),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -108,7 +128,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                         ),
                       ),
                     ),
-                    loaded: (events, medications, _) {
+                    loaded: (events, medications, _, _) {
                       final takenCount = events
                           .where((e) => e.status == EventStatus.taken)
                           .length;
@@ -285,6 +305,14 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
     Map<String, Medication> medications,
   ) {
     final medication = medications[event.medicationId];
+    final state = context.watch<TodayScheduleBloc>().state;
+    final schedules = state.maybeWhen(
+      loaded: (events, medications, selectedDate, medicationSchedules) =>
+          medicationSchedules,
+      orElse: () => null,
+    );
+    final snoozeMinutes =
+        schedules?[event.medicationId]?.snoozeMinutes ?? 10;
     final colors = Theme.of(context).colorScheme;
     return Card(
       key: ValueKey(event.id),
@@ -352,7 +380,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                 );
               },
               icon: const Icon(Icons.check_rounded),
-              label: Text(l10n.taken),
+              label: Text(l10n.takeDoseNow),
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(56),
                 backgroundColor: colors.onPrimary,
@@ -453,6 +481,14 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
     required bool isLast,
   }) {
     final medication = medications[event.medicationId];
+    final state = context.watch<TodayScheduleBloc>().state;
+    final schedules = state.maybeWhen(
+      loaded: (events, medications, selectedDate, medicationSchedules) =>
+          medicationSchedules,
+      orElse: () => null,
+    );
+    final snoozeMinutes =
+        schedules?[event.medicationId]?.snoozeMinutes ?? 10;
     final colors = Theme.of(context).colorScheme;
     Color statusColor;
     IconData statusIcon;
@@ -581,8 +617,11 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
 
           const SizedBox(height: 12),
 
-          // Status Chip and Actions
+          // Status Chip and Actions. The buttons live in a Wrap so the
+          // three actions never overflow on narrow phones — they flow
+          // onto a second line instead of clipping.
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -605,59 +644,80 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                   ],
                 ),
               ),
-              const Spacer(),
               if (event.status == EventStatus.pending) ...[
-                OutlinedButton.icon(
-                  onPressed: () => _bloc.add(
-                    TodayScheduleEvent.updateStatus(
-                      eventId: event.id,
-                      status: EventStatus.skipped,
-                    ),
-                  ),
-                  icon: const Icon(Icons.close_rounded, size: 16, color: AppDesignTokens.danger),
-                  label: Text(
-                    l10n.skip,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppDesignTokens.danger,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    minimumSize: const Size(0, 36),
-                    side: BorderSide(
-                      color: AppDesignTokens.danger.withValues(alpha: 0.35),
-                    ),
-                    backgroundColor: AppDesignTokens.danger.withValues(alpha: isDark ? 0.2 : 0.08),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(9999),
-                    ),
-                  ),
-                ),
                 const SizedBox(width: 8),
-                FilledButton.tonalIcon(
-                  onPressed: () => _bloc.add(
-                    TodayScheduleEvent.updateStatus(
-                      eventId: event.id,
-                      status: EventStatus.taken,
-                    ),
-                  ),
-                  icon: const Icon(Icons.check_rounded, size: 18),
-                  label: Text(
-                    l10n.taken,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: colors.onPrimary,
-                    ),
-                  ),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.primary,
-                    foregroundColor: colors.onPrimary,
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                    minimumSize: const Size(0, 36),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(9999),
-                    ),
+                Expanded(
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.end,
+                    children: [
+                      // Taken first and largest, then Snooze, then Skip
+                      // last and smallest — the destructive action is
+                      // never first in reading order.
+                      FilledButton.tonalIcon(
+                        onPressed: () => _bloc.add(
+                          TodayScheduleEvent.updateStatus(
+                            eventId: event.id,
+                            status: EventStatus.taken,
+                          ),
+                        ),
+                        icon: const Icon(Icons.check_rounded, size: 18),
+                        label: Text(
+                          l10n.takeDoseNow,
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: colors.onPrimary,
+                          ),
+                        ),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: colors.primary,
+                          foregroundColor: colors.onPrimary,
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                          minimumSize: const Size(0, 36),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(9999),
+                          ),
+                        ),
+                      ),
+                      TextButton.icon(
+                        onPressed: () =>
+                            _snoozeDose(context, event.id, snoozeMinutes),
+                        icon: const Icon(Icons.snooze_rounded, size: 16),
+                        label: Text(l10n.snoozeMinutes(snoozeMinutes)),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          minimumSize: const Size(0, 36),
+                        ),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => _bloc.add(
+                          TodayScheduleEvent.updateStatus(
+                            eventId: event.id,
+                            status: EventStatus.skipped,
+                          ),
+                        ),
+                        icon: const Icon(Icons.close_rounded, size: 16, color: AppDesignTokens.danger),
+                        label: Text(
+                          l10n.skip,
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: AppDesignTokens.danger,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          minimumSize: const Size(0, 36),
+                          side: BorderSide(
+                            color: AppDesignTokens.danger.withValues(alpha: 0.35),
+                          ),
+                          backgroundColor: AppDesignTokens.danger.withValues(alpha: isDark ? 0.2 : 0.08),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(9999),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

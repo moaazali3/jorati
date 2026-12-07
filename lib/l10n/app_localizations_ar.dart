@@ -713,10 +713,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر تحميل تفاصيل الجرعة. ارجع إلى التطبيق وراجع جدولك.';
 
   @override
+  String get doseAlreadyRecorded => 'تم تسجيل هذه الجرعة بالفعل.';
+
+  @override
   String get doseTakenConfirmation => 'تم تسجيل الجرعة كمأخوذة.';
 
   @override
-  String get doseSnoozedConfirmation => 'تم تأجيل التذكير.';
+  String doseSnoozedConfirmation(int minutes) {
+    return 'تم تأجيل التذكير لمدة $minutes دقائق.';
+  }
 
   @override
   String get alarmActionFailed => 'تعذر تحديث الجرعة. حاول مرة أخرى.';
@@ -849,13 +854,22 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get takeDoseNow => '✓ أخذت الجرعة الآن';
+  String get takeDoseNow => 'أخذت الجرعة';
 
   @override
-  String get snoozeMinutes => 'تأجيل 15 دقيقة';
+  String snoozeMinutes(int minutes) {
+    return 'تأجيل $minutes دقيقة';
+  }
 
   @override
-  String get skipDose => 'تجاوز';
+  String get skipDose => 'تخطي';
+
+  @override
+  String get skipDoseConfirmTitle => 'تخطي هذه الجرعة؟';
+
+  @override
+  String get skipDoseConfirmBody =>
+      'هل أنت متأكد؟ لن يتم تسجيل هذه الجرعة.';
 
   @override
   String todayProgressCount(int taken, int total) {
@@ -879,16 +893,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'البيانات محفوظة على جهازك وتتم المزامنة تلقائياً';
 
   @override
-  String get instructionMealAfter => 'بعد الأكل مباشرة 🍽️';
+  String get instructionMealAfter => 'بعد الأكل مباشرة';
 
   @override
-  String get instructionMealBefore => 'قبل الأكل بـ 30 دقيقة 🍽️';
+  String get instructionMealBefore => 'قبل الأكل بـ 30 دقيقة';
 
   @override
-  String get instructionMealWith => 'مع الأكل 🍽️';
+  String get instructionMealWith => 'مع الأكل';
 
   @override
-  String get instructionNone => 'مع كأس ماء 💧';
+  String get instructionNone => 'مع كأس ماء';
 
   @override
   String get doseCategoryDiabetes => 'تنظيم السكري';
@@ -938,7 +952,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addCaregiverAction => 'إضافة مرافق';
 
   @override
-  String get waterGuidance => 'مع كأس ماء 💧';
+  String get waterGuidance => 'مع كأس ماء';
 
   @override
   String get localDataSecure => 'البيانات محفوظة على هذا الجهاز بأمان 🔒';
@@ -962,7 +976,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alarmVibrateActive => 'الاهتزاز مفعل 📳';
 
   @override
-  String get alarmDueNow => '• حان موعد دوائك الآن';
+  String get alarmDueNow => 'حان موعد دوائك الآن';
 
   @override
   String get alarmCaregiverReassurance =>
@@ -975,13 +989,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alarmRecordAndStop => 'تسجيل الجرعة وإيقاف التنبيه';
 
   @override
-  String get alarmSnoozeSub => 'سأقوم بتناوله بعد قليل';
+  String alarmSnoozeSub(int minutes) {
+    return 'سيتم تذكيرك بعد $minutes دقائق';
+  }
 
   @override
-  String get alarmPillShapeBadge => 'قرص بيضاوي صلب';
-
-  @override
-  String get alarmDelightTakenTitle => 'عافية وصحة دائمة! 🌸';
+  String get alarmDelightTakenTitle => 'عافية وصحة دائمة!';
 
   @override
   String get alarmDelightTakenBody => 'تم تسجيل الجرعة بنجاح وإيقاف التنبيه.';
@@ -990,7 +1003,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alarmDelightDone => 'حسناً، تم';
 
   @override
-  String get homeLocationGuidance => 'مكان وشكل الدواء بالمنزل:';
+  String get alarmLeaveTitle => 'مغادرة دون اختيار؟';
+
+  @override
+  String get alarmLeaveBody =>
+      'لم تختر إجراءً بعد. ستبقى الجرعة غير مسجلة.';
+
+  @override
+  String get leave => 'مغادرة';
+
+  @override
+  String get homeLocationGuidance => 'ملاحظات';
+
+  @override
+  String doseOfToday(int current, int total) {
+    return 'الجرعة $current من $total اليوم';
+  }
+
+  @override
+  String stockRemaining(String amount, String unit) {
+    return 'المتبقي: $amount $unit';
+  }
 
   @override
   String get linkPatientOrCaregiver => 'ربط مريض أو مرافق';

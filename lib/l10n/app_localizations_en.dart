@@ -704,7 +704,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Setup could not finish. You can review alarm access in Settings.';
 
   @override
-  String get doseAlertTitle => 'Medication dose';
+  String get doseAlertTitle => 'Time for your dose';
 
   @override
   String doseAtTime(String time) {
@@ -716,10 +716,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Dose details are unavailable. Return to the app and check your schedule.';
 
   @override
+  String get doseAlreadyRecorded => 'This dose was already recorded.';
+
+  @override
   String get doseTakenConfirmation => 'Dose marked as taken.';
 
   @override
-  String get doseSnoozedConfirmation => 'Reminder snoozed.';
+  String doseSnoozedConfirmation(int minutes) {
+    return 'Reminder snoozed for $minutes minutes.';
+  }
 
   @override
   String get alarmActionFailed =>
@@ -853,13 +858,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get takeDoseNow => '✓ Took dose now';
+  String get takeDoseNow => 'I took it';
 
   @override
-  String get snoozeMinutes => 'Snooze 15 min';
+  String snoozeMinutes(int minutes) {
+    return 'Snooze $minutes min';
+  }
 
   @override
   String get skipDose => 'Skip';
+
+  @override
+  String get skipDoseConfirmTitle => 'Skip this dose?';
+
+  @override
+  String get skipDoseConfirmBody =>
+      'Are you sure? This dose will not be recorded.';
 
   @override
   String todayProgressCount(int taken, int total) {
@@ -883,16 +897,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Data saved on your device and syncs automatically';
 
   @override
-  String get instructionMealAfter => 'Right after meal 🍽️';
+  String get instructionMealAfter => 'Right after meal';
 
   @override
-  String get instructionMealBefore => '30 min before meal 🍽️';
+  String get instructionMealBefore => '30 min before meal';
 
   @override
-  String get instructionMealWith => 'With food 🍽️';
+  String get instructionMealWith => 'With food';
 
   @override
-  String get instructionNone => 'With a glass of water 💧';
+  String get instructionNone => 'With a glass of water';
 
   @override
   String get doseCategoryDiabetes => 'Diabetes Management';
@@ -943,7 +957,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addCaregiverAction => 'Add Caregiver';
 
   @override
-  String get waterGuidance => 'With a glass of water 💧';
+  String get waterGuidance => 'With a glass of water';
 
   @override
   String get localDataSecure => 'Data is securely stored on this device 🔒';
@@ -967,7 +981,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alarmVibrateActive => 'Vibration active 📳';
 
   @override
-  String get alarmDueNow => '• Time to take your medication';
+  String get alarmDueNow => 'Time to take your medication';
 
   @override
   String get alarmCaregiverReassurance =>
@@ -981,13 +995,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alarmRecordAndStop => 'Record dose & stop alarm';
 
   @override
-  String get alarmSnoozeSub => 'Will take it in a few moments';
+  String alarmSnoozeSub(int minutes) {
+    return 'Remind me again in $minutes min';
+  }
 
   @override
-  String get alarmPillShapeBadge => 'Solid tablet';
-
-  @override
-  String get alarmDelightTakenTitle => 'Good health & wellness! 🌸';
+  String get alarmDelightTakenTitle => 'Good health & wellness!';
 
   @override
   String get alarmDelightTakenBody =>
@@ -997,7 +1010,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alarmDelightDone => 'All done';
 
   @override
-  String get homeLocationGuidance => 'Location & appearance at home:';
+  String get alarmLeaveTitle => 'Leave without choosing?';
+
+  @override
+  String get alarmLeaveBody =>
+      'You haven\'t chosen an action yet. The dose will stay unrecorded.';
+
+  @override
+  String get leave => 'Leave';
+
+  @override
+  String get homeLocationGuidance => 'Notes';
+
+  @override
+  String doseOfToday(int current, int total) {
+    return 'Dose $current of $total today';
+  }
+
+  @override
+  String stockRemaining(String amount, String unit) {
+    return 'Remaining: $amount $unit';
+  }
 
   @override
   String get linkPatientOrCaregiver => 'Link Patient or Caregiver';

@@ -1379,7 +1379,7 @@ abstract class AppLocalizations {
   /// No description provided for @doseAlertTitle.
   ///
   /// In en, this message translates to:
-  /// **'Medication dose'**
+  /// **'Time for your dose'**
   String get doseAlertTitle;
 
   /// No description provided for @doseAtTime.
@@ -1394,6 +1394,12 @@ abstract class AppLocalizations {
   /// **'Dose details are unavailable. Return to the app and check your schedule.'**
   String get alarmDoseUnavailable;
 
+  /// No description provided for @doseAlreadyRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'This dose was already recorded.'**
+  String get doseAlreadyRecorded;
+
   /// No description provided for @doseTakenConfirmation.
   ///
   /// In en, this message translates to:
@@ -1403,8 +1409,8 @@ abstract class AppLocalizations {
   /// No description provided for @doseSnoozedConfirmation.
   ///
   /// In en, this message translates to:
-  /// **'Reminder snoozed.'**
-  String get doseSnoozedConfirmation;
+  /// **'Reminder snoozed for {minutes} minutes.'**
+  String doseSnoozedConfirmation(int minutes);
 
   /// No description provided for @alarmActionFailed.
   ///
@@ -1643,20 +1649,32 @@ abstract class AppLocalizations {
   /// No description provided for @takeDoseNow.
   ///
   /// In en, this message translates to:
-  /// **'✓ Took dose now'**
+  /// **'I took it'**
   String get takeDoseNow;
 
   /// No description provided for @snoozeMinutes.
   ///
   /// In en, this message translates to:
-  /// **'Snooze 15 min'**
-  String get snoozeMinutes;
+  /// **'Snooze {minutes} min'**
+  String snoozeMinutes(int minutes);
 
   /// No description provided for @skipDose.
   ///
   /// In en, this message translates to:
   /// **'Skip'**
   String get skipDose;
+
+  /// No description provided for @skipDoseConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this dose?'**
+  String get skipDoseConfirmTitle;
+
+  /// No description provided for @skipDoseConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure? This dose will not be recorded.'**
+  String get skipDoseConfirmBody;
 
   /// No description provided for @todayProgressCount.
   ///
@@ -1691,25 +1709,25 @@ abstract class AppLocalizations {
   /// No description provided for @instructionMealAfter.
   ///
   /// In en, this message translates to:
-  /// **'Right after meal 🍽️'**
+  /// **'Right after meal'**
   String get instructionMealAfter;
 
   /// No description provided for @instructionMealBefore.
   ///
   /// In en, this message translates to:
-  /// **'30 min before meal 🍽️'**
+  /// **'30 min before meal'**
   String get instructionMealBefore;
 
   /// No description provided for @instructionMealWith.
   ///
   /// In en, this message translates to:
-  /// **'With food 🍽️'**
+  /// **'With food'**
   String get instructionMealWith;
 
   /// No description provided for @instructionNone.
   ///
   /// In en, this message translates to:
-  /// **'With a glass of water 💧'**
+  /// **'With a glass of water'**
   String get instructionNone;
 
   /// No description provided for @doseCategoryDiabetes.
@@ -1799,7 +1817,7 @@ abstract class AppLocalizations {
   /// No description provided for @waterGuidance.
   ///
   /// In en, this message translates to:
-  /// **'With a glass of water 💧'**
+  /// **'With a glass of water'**
   String get waterGuidance;
 
   /// No description provided for @localDataSecure.
@@ -1847,7 +1865,7 @@ abstract class AppLocalizations {
   /// No description provided for @alarmDueNow.
   ///
   /// In en, this message translates to:
-  /// **'• Time to take your medication'**
+  /// **'Time to take your medication'**
   String get alarmDueNow;
 
   /// No description provided for @alarmCaregiverReassurance.
@@ -1871,19 +1889,13 @@ abstract class AppLocalizations {
   /// No description provided for @alarmSnoozeSub.
   ///
   /// In en, this message translates to:
-  /// **'Will take it in a few moments'**
-  String get alarmSnoozeSub;
-
-  /// No description provided for @alarmPillShapeBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Solid tablet'**
-  String get alarmPillShapeBadge;
+  /// **'Remind me again in {minutes} min'**
+  String alarmSnoozeSub(int minutes);
 
   /// No description provided for @alarmDelightTakenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Good health & wellness! 🌸'**
+  /// **'Good health & wellness!'**
   String get alarmDelightTakenTitle;
 
   /// No description provided for @alarmDelightTakenBody.
@@ -1898,11 +1910,41 @@ abstract class AppLocalizations {
   /// **'All done'**
   String get alarmDelightDone;
 
+  /// No description provided for @alarmLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without choosing?'**
+  String get alarmLeaveTitle;
+
+  /// No description provided for @alarmLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven't chosen an action yet. The dose will stay unrecorded.'**
+  String get alarmLeaveBody;
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leave;
+
   /// No description provided for @homeLocationGuidance.
   ///
   /// In en, this message translates to:
-  /// **'Location & appearance at home:'**
+  /// **'Notes'**
   String get homeLocationGuidance;
+
+  /// No description provided for @doseOfToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose {current} of {total} today'**
+  String doseOfToday(int current, int total);
+
+  /// No description provided for @stockRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {amount} {unit}'**
+  String stockRemaining(String amount, String unit);
 
   /// No description provided for @linkPatientOrCaregiver.
   ///
