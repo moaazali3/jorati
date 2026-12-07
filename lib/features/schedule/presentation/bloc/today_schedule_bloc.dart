@@ -6,6 +6,7 @@ import 'package:medication_reminder/features/medication/domain/entities/medicati
 import 'package:medication_reminder/features/medication/domain/repositories/medication_repository.dart';
 import 'package:medication_reminder/features/schedule/domain/entities/dose_event.dart';
 import 'package:medication_reminder/features/schedule/domain/repositories/dose_event_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 part 'today_schedule_bloc.freezed.dart';
 
@@ -94,21 +95,27 @@ class TodayScheduleBloc extends Bloc<TodayScheduleEvent, TodayScheduleState> {
     Emitter<TodayScheduleState> emit,
   ) async {
     DoseEvent? eventToResolve;
+    Medication? medication;
     final currentState = state;
     if (currentState is _Loaded) {
       for (final doseEvent in currentState.events) {
         if (doseEvent.id == event.eventId) {
           eventToResolve = doseEvent;
+          medication = currentState.medications[doseEvent.medicationId];
           break;
         }
       }
     }
 
+    final now = DateTime.now();
+    // Undoing back to pending clears the resolution instead of stamping
+    // a new one; every other transition records when it happened.
+    final isUndoToPending = event.status == EventStatus.pending;
     final result = await _repository.updateEventStatus(
       event.eventId,
       event.status,
-      resolvedAt: DateTime.now(),
-      resolvedBy: 'User',
+      resolvedAt: isUndoToPending ? null : now,
+      resolvedBy: isUndoToPending ? null : 'User',
     );
 
     if (result.isLeft()) {
@@ -123,10 +130,37 @@ class TodayScheduleBloc extends Bloc<TodayScheduleEvent, TodayScheduleState> {
     if (notificationId != null) {
       try {
         await _notificationService.cancelNotification(notificationId);
+        if (medication != null && eventToResolve != null) {
+          if (event.status == EventStatus.snoozed) {
+            // Snoozing only cancels the old reminder unless a new one
+            // is scheduled; reuse the medication's snooze interval,
+            // exactly like the alarm screen does.
+            final scheduleResult = await _medicationRepository
+                .getScheduleForMedication(medication.id);
+            final snoozeMinutes = scheduleResult.fold(
+              (_) => 10,
+              (schedule) => schedule?.snoozeMinutes ?? 10,
+            );
+            await _scheduleReminder(
+              event: eventToResolve,
+              medication: medication,
+              scheduledAt: now.add(Duration(minutes: snoozeMinutes)),
+            );
+          } else if (isUndoToPending &&
+              eventToResolve.scheduledAt.isAfter(now)) {
+            // Undoing a taken/skipped dose restores its reminder for
+            // the original time, when that time is still ahead.
+            await _scheduleReminder(
+              event: eventToResolve,
+              medication: medication,
+              scheduledAt: eventToResolve.scheduledAt,
+            );
+          }
+        }
       } on Exception catch (error) {
         emit(
           TodayScheduleState.error(
-            'Dose status was saved, but its reminder could not be cancelled: $error',
+            'Dose status was saved, but its reminder could not be updated: $error',
           ),
         );
         return;
@@ -137,5 +171,32 @@ class TodayScheduleBloc extends Bloc<TodayScheduleEvent, TodayScheduleState> {
     if (updatedState is _Loaded) {
       add(TodayScheduleEvent.loadTodayEvents(updatedState.selectedDate));
     }
+  }
+
+  /// Schedules (or re-schedules) the reminder for a dose event, using
+  /// the same title, body and channel rules as the alarm screen and
+  /// the notification-action handler.
+  Future<void> _scheduleReminder({
+    required DoseEvent event,
+    required Medication medication,
+    required DateTime scheduledAt,
+  }) async {
+    final preferences = await SharedPreferences.getInstance();
+    final languageCode = preferences.getString('app_language_code') ?? 'en';
+    await _notificationService.scheduleDoseNotification(
+      id: event.notificationId!,
+      title: medicationReminderTitle(medication.name, languageCode),
+      body: await medicationReminderBody(
+        medication.doseAmount,
+        medication.doseUnit,
+        languageCode,
+        scheduledAt,
+      ),
+      scheduledDate: scheduledAt,
+      channelId: medication.isCritical
+          ? 'meds_critical_v1'
+          : 'meds_normal_v1',
+      payload: event.id,
+    );
   }
 }

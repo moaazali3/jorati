@@ -7,6 +7,7 @@ import 'package:medication_reminder/app/injection.dart';
 import 'package:medication_reminder/app/router.dart';
 import 'package:medication_reminder/core/background/health_check_worker.dart';
 import 'package:medication_reminder/core/notifications/notification_service.dart';
+import 'package:medication_reminder/features/schedule/domain/repositories/dose_event_repository.dart';
 import 'package:medication_reminder/features/schedule/domain/usecases/reminder_planner.dart';
 import 'package:medication_reminder/features/settings/presentation/cubit/settings_cubit.dart';
 
@@ -71,6 +72,36 @@ Future<void> _runStartupMaintenance() async {
   } catch (error, stackTrace) {
     log(
       'Failed to refresh scheduled medication reminders: $error',
+      stackTrace: stackTrace,
+    );
+  }
+
+  // Doses whose time passed without any action are now missed, so
+  // adherence stats and caregiver alerts reflect reality instead of
+  // leaving them pending forever.
+  try {
+    final missedResult = await getIt<DoseEventRepository>()
+        .markOverdueEventsMissed();
+    await missedResult.fold(
+      (failure) async => log(
+        'Failed to mark overdue doses as missed: ${failure.message}',
+      ),
+      (missed) async {
+        final notifications = getIt<NotificationService>();
+        for (final event in missed) {
+          final notificationId = event.notificationId;
+          if (notificationId != null) {
+            await notifications.cancelNotification(notificationId);
+          }
+        }
+        if (missed.isNotEmpty) {
+          log('Marked ${missed.length} overdue dose(s) as missed');
+        }
+      },
+    );
+  } catch (error, stackTrace) {
+    log(
+      'Failed to mark overdue doses as missed: $error',
       stackTrace: stackTrace,
     );
   }
