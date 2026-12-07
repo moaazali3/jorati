@@ -34,6 +34,53 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
     _bloc.add(TodayScheduleEvent.loadTodayEvents(_selectedDate));
   }
 
+  /// Updates a dose status and confirms it with a snackbar. Taken and
+  /// skipped doses can be undone from the snackbar, which simply sends
+  /// the dose back to its previous status (the repository only allows
+  /// reverting a taken dose shortly after it was resolved).
+  void _updateStatus(DoseEvent event, EventStatus status) {
+    final previousStatus = event.status;
+    _bloc.add(
+      TodayScheduleEvent.updateStatus(eventId: event.id, status: status),
+    );
+
+    final l10n = AppLocalizations.of(context)!;
+    final String? message;
+    switch (status) {
+      case EventStatus.taken:
+        message = l10n.doseTakenConfirmation;
+      case EventStatus.skipped:
+        message = l10n.doseSkippedConfirmation;
+      case EventStatus.snoozed:
+        message = l10n.doseSnoozedConfirmation;
+      case EventStatus.pending:
+      case EventStatus.missed:
+        message = null;
+    }
+    if (message == null || !mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(message),
+        duration: const Duration(seconds: 5),
+        action:
+            status == EventStatus.taken || status == EventStatus.skipped
+            ? SnackBarAction(
+                label: l10n.undo,
+                onPressed: () => _bloc.add(
+                  TodayScheduleEvent.updateStatus(
+                    eventId: event.id,
+                    status: previousStatus,
+                  ),
+                ),
+              )
+            : null,
+      ),
+    );
+  }
+
   Future<void> _openAddMedication() async {
     final result = await context.push<bool>('/medications/add') ?? false;
     if (!mounted) return;
@@ -343,20 +390,26 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
             ],
             const SizedBox(height: 20),
             FilledButton.icon(
-              onPressed: () {
-                _bloc.add(
-                  TodayScheduleEvent.updateStatus(
-                    eventId: event.id,
-                    status: EventStatus.taken,
-                  ),
-                );
-              },
+              onPressed: () => _updateStatus(event, EventStatus.taken),
               icon: const Icon(Icons.check_rounded),
               label: Text(l10n.taken),
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(56),
                 backgroundColor: colors.onPrimary,
                 foregroundColor: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () => _updateStatus(event, EventStatus.snoozed),
+              icon: const Icon(Icons.snooze_rounded),
+              label: Text(l10n.snooze),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+                foregroundColor: colors.onPrimary,
+                side: BorderSide(
+                  color: colors.onPrimary.withValues(alpha: 0.6),
+                ),
               ),
             ),
           ],
@@ -581,7 +634,7 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
 
           const SizedBox(height: 12),
 
-          // Status Chip and Actions
+          // Status Chip
           Row(
             children: [
               Container(
@@ -605,15 +658,39 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                   ],
                 ),
               ),
-              const Spacer(),
-              if (event.status == EventStatus.pending) ...[
+            ],
+          ),
+
+          // Actions (pending doses only). A Wrap is used so the three
+          // buttons never overflow on narrow phones.
+          if (event.status == EventStatus.pending) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
                 OutlinedButton.icon(
-                  onPressed: () => _bloc.add(
-                    TodayScheduleEvent.updateStatus(
-                      eventId: event.id,
-                      status: EventStatus.skipped,
+                  onPressed: () =>
+                      _updateStatus(event, EventStatus.snoozed),
+                  icon: const Icon(Icons.snooze_rounded, size: 16),
+                  label: Text(
+                    l10n.snooze,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    minimumSize: const Size(0, 36),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(9999),
+                    ),
+                  ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      _updateStatus(event, EventStatus.skipped),
                   icon: const Icon(Icons.close_rounded, size: 16, color: AppDesignTokens.danger),
                   label: Text(
                     l10n.skip,
@@ -634,14 +711,8 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
                 FilledButton.tonalIcon(
-                  onPressed: () => _bloc.add(
-                    TodayScheduleEvent.updateStatus(
-                      eventId: event.id,
-                      status: EventStatus.taken,
-                    ),
-                  ),
+                  onPressed: () => _updateStatus(event, EventStatus.taken),
                   icon: const Icon(Icons.check_rounded, size: 18),
                   label: Text(
                     l10n.taken,
@@ -661,8 +732,8 @@ class _TodayTimelineScreenState extends State<TodayTimelineScreen> {
                   ),
                 ),
               ],
-            ],
-          ),
+            ),
+          ],
         ],
       ),
     );

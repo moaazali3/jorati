@@ -562,6 +562,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taken => 'Taken';
 
   @override
+  String get undo => 'Undo';
+
+  @override
   String get skip => 'Skip';
 
   @override
@@ -717,6 +720,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doseTakenConfirmation => 'Dose marked as taken.';
+
+  @override
+  String get doseSkippedConfirmation => 'Dose marked as skipped.';
 
   @override
   String get doseSnoozedConfirmation => 'Reminder snoozed.';

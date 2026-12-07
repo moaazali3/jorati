@@ -1124,6 +1124,12 @@ abstract class AppLocalizations {
   /// **'Taken'**
   String get taken;
 
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
   /// No description provided for @skip.
   ///
   /// In en, this message translates to:
@@ -1399,6 +1405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dose marked as taken.'**
   String get doseTakenConfirmation;
+
+  /// No description provided for @doseSkippedConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose marked as skipped.'**
+  String get doseSkippedConfirmation;
 
   /// No description provided for @doseSnoozedConfirmation.
   ///

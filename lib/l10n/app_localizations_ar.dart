@@ -559,6 +559,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taken => 'تم التناول';
 
   @override
+  String get undo => 'تراجع';
+
+  @override
   String get skip => 'تخطي';
 
   @override
@@ -714,6 +717,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get doseTakenConfirmation => 'تم تسجيل الجرعة كمأخوذة.';
+
+  @override
+  String get doseSkippedConfirmation => 'تم تخطي الجرعة.';
 
   @override
   String get doseSnoozedConfirmation => 'تم تأجيل التذكير.';
